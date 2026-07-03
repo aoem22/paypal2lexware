@@ -1,0 +1,14 @@
+# OS junk
+.DS_Store
+
+# Local tooling / agent config
+.claude/
+.codex/
+
+# Node
+node_modules/
+
+# Env / secrets (keep *.example)
+.env
+.env.local
+.env.*.local

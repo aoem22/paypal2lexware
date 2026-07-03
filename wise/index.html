@@ -48,7 +48,7 @@
                 { "@type": "Question", "name": "Kann Wise direkt mit Lexware verbunden werden?", "acceptedAnswer": { "@type": "Answer", "text": "Wenn keine stabile direkte Bankanbindung verfügbar ist, bleibt ein CSV-Workflow über ein Offline-Konto die sauberste Alternative." } },
                 { "@type": "Question", "name": "Wie importiere ich Wise-Umsätze in Lexware?", "acceptedAnswer": { "@type": "Answer", "text": "Exportieren Sie Wise-Kontoauszüge als CSV, normalisieren Sie Datum, Betrag, Währung und Verwendungszweck und importieren Sie die Datei in ein Lexware Offline-Konto." } },
                 { "@type": "Question", "name": "Was ist bei Wise-Fremdwährungen wichtig?", "acceptedAnswer": { "@type": "Answer", "text": "Fremdwährungen, Umrechnungen und Wise-Gebühren sollten getrennt geprüft werden, damit Lexware-Buchungen und Salden nachvollziehbar bleiben." } },
-                { "@type": "Question", "name": "Kann Bank2Lexware Wise-CSV unterstützen?", "acceptedAnswer": { "@type": "Answer", "text": "Ein konkreter Wise-CSV-Importpfad kann anhand eines anonymisierten Beispielexports geprüft und ergänzt werden." } }
+                { "@type": "Question", "name": "Kann Bank2Lexware Wise-CSV unterstützen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Bank2Lexware enthält einen kostenlosen, lokalen Wise-Konverter, der den Wise Statement-Export (CSV) automatisch in eine Lexware-CSV umwandelt – inklusive Fremdwährungsumrechnung zum EZB-Kurs und getrennter Gebührenzeilen." } }
             ]
         },
         {
@@ -75,6 +75,9 @@
 
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
+
+    <!-- Cookie consent gate: loads Google Analytics only after opt-in. See /shared/consent.js -->
+    <script src="/shared/consent.js" defer></script>
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-900">
@@ -93,7 +96,8 @@
                 Wise-CSV der pragmatische Workaround.
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
-                <a href="../offline-konto-lexware/" class="inline-flex items-center rounded-2xl bg-[#003087] px-5 py-3 text-sm font-semibold text-white hover:bg-[#002569]">Offline-Konto anlegen</a>
+                <a href="../#wise" class="inline-flex items-center rounded-2xl bg-[#163300] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0A1F00]">Zum Wise-Konverter</a>
+                <a href="../offline-konto-lexware/" class="inline-flex items-center rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-white">Offline-Konto anlegen</a>
                 <a href="../revolut/" class="inline-flex items-center rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-white">Revolut-Import vergleichen</a>
             </div>
         </section>

@@ -123,7 +123,7 @@
                     "name": "Welche Banken und Zahlungsanbieter werden unterstützt?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Aktuell werden PayPal, Revolut, Deutsche Bank, Shopify Sammelbelege und Amazon-Gebühren direkt als Browsertools unterstützt. Für Stripe, eBay, Etsy, Klarna, Mollie und Wise gibt es ergänzende Workflow-Seiten; konkrete Importformate können mit anonymisierter Beispieldatei angefragt werden."
+                        "text": "Aktuell werden PayPal, Revolut, Deutsche Bank, Shopify Sammelbelege, Amazon-Gebühren, eBay und Wise direkt als Browsertools unterstützt. Für Stripe, Etsy, Klarna und Mollie gibt es ergänzende Workflow-Seiten; konkrete Importformate können mit anonymisierter Beispieldatei angefragt werden."
                     }
                 },
                 {
@@ -175,14 +175,57 @@
     </script>
 </head>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-P6FESMHBQ1"></script>
+<!-- Cookie consent gate: loads Google Analytics (G-P6FESMHBQ1) only after opt-in. See /shared/consent.js -->
+<script src="/shared/consent.js" defer></script>
 <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+    // ── Converter usage tracking ──────────────────────────────────
+    // One GA4 event per tool so the Events report shows which converter
+    // is actually used. action is 'open' | 'conversion' | 'error', e.g.
+    // trackTool('shopify', 'conversion', { rows_generated: 42 })
+    // → event name "shopify_lexware_conversion" (+ converter param).
+    function trackTool(converter, action, params) {
+        if (typeof gtag !== 'function' || !converter || !action) return;
+        var key = String(converter).replace(/-/g, '_');
+        var data = { event_category: 'tool_usage', converter: key };
+        if (params) {
+            for (var k in params) {
+                if (Object.prototype.hasOwnProperty.call(params, k)) data[k] = params[k];
+            }
+        }
+        gtag('event', key + '_lexware_' + action, data);
 
-    gtag('config', 'G-P6FESMHBQ1');
+        // On a successful conversion, ping our Telegram notifier. This sits
+        // after the consent guard above, so it only fires for visitors who
+        // accepted — and it carries no PII, just the converter + row count.
+        if (action === 'conversion') notifyConversion(key, params && params.rows_generated);
+    }
+
+    // Telegram conversion alert via our Cloudflare Worker (see
+    // telegram-notify-worker/). While the URL is empty this is a no-op, so
+    // nothing breaks before the Worker is deployed and configured.
+    var CONVERSION_NOTIFY_URL = '';
+    function notifyConversion(converter, rows) {
+        if (!CONVERSION_NOTIFY_URL) return;
+        try {
+            fetch(CONVERSION_NOTIFY_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ converter: converter, rows: (rows != null ? rows : null) }),
+                keepalive: true
+            }).catch(function () {});
+        } catch (e) {}
+    }
+
+    // Fire a single *_lexware_open per real tool open (deduped: the SPA
+    // calls setActiveView twice per navigation via the hashchange echo,
+    // and 'home' is never a tool).
+    var __lastToolOpenView = null;
+    function trackToolOpen(view) {
+        if (view === __lastToolOpenView) return;
+        __lastToolOpenView = view;
+        if (!view || view === 'home') return;
+        trackTool(view, 'open');
+    }
 </script>
 
 <body class="b2l-hub bg-gray-50 text-gray-800 font-sans min-h-screen p-4">
@@ -389,6 +432,38 @@
                             <div class="converter-card__chips">
                                 <span class="converter-chip bg-gray-100 text-gray-600">Verkaufsgebühren</span>
                                 <span class="converter-chip bg-gray-100 text-gray-600">Auszahlungen</span>
+                                <span class="converter-chip bg-gray-100 text-gray-600">Lexware-CSV</span>
+                            </div>
+                            <div class="converter-card__action">
+                                <div class="converter-card__action-inner">
+                                    <span class="text-sm font-semibold">Konverter öffnen</span>
+                                    <span aria-hidden="true" class="text-2xl leading-none">→</span>
+                                </div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openTool('wise')"
+                        class="converter-card surface-card group hover:-translate-y-1 hover:border-[#163300]/30 hover:bg-[#9FE870]/20 focus:outline-none focus:ring-2 focus:ring-[#163300]/20">
+                        <div class="converter-card__header">
+                            <div class="converter-card__brand">
+                                <img src="assets/logos/wise.svg" alt="Wise Logo"
+                                    class="brand-logo brand-logo--wise group-hover:scale-105" />
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-[#163300]/10 px-3 py-1 text-xs font-semibold text-[#163300]">Live</span>
+                        </div>
+                        <div class="converter-card__body">
+                            <div class="converter-card__title">
+                                <h2 class="text-2xl font-bold text-gray-800">Wise</h2>
+                            </div>
+                            <p class="converter-card__description text-sm text-gray-600">
+                                Wise-Kontoauszüge (Statement CSV) lokal für Lexware aufbereiten, inklusive
+                                Fremdwährungen, Gebühren und Kartenumsätzen.
+                            </p>
+                            <div class="converter-card__chips">
+                                <span class="converter-chip bg-gray-100 text-gray-600">Mehrwährung</span>
+                                <span class="converter-chip bg-gray-100 text-gray-600">Gebühren</span>
                                 <span class="converter-chip bg-gray-100 text-gray-600">Lexware-CSV</span>
                             </div>
                             <div class="converter-card__action">
@@ -1080,7 +1155,7 @@ VISUALIZE customers TYPE line</textarea>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                     <h3 class="font-bold text-gray-800 mb-2">Welche Banken und Zahlungsanbieter werden unterstützt?</h3>
-                    <p class="text-sm text-gray-600">Aktuell werden PayPal, Revolut, Deutsche Bank, Shopify Sammelbelege, Amazon-Gebühren und eBay direkt als Browsertools unterstützt. Für Stripe, Etsy, Klarna, Mollie und Wise gibt es ergänzende Workflow-Seiten; konkrete Importformate können mit anonymisierter Beispieldatei angefragt werden.</p>
+                    <p class="text-sm text-gray-600">Aktuell werden PayPal, Revolut, Deutsche Bank, Shopify Sammelbelege, Amazon-Gebühren, eBay und Wise direkt als Browsertools unterstützt. Für Stripe, Etsy, Klarna und Mollie gibt es ergänzende Workflow-Seiten; konkrete Importformate können mit anonymisierter Beispieldatei angefragt werden.</p>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                     <h3 class="font-bold text-gray-800 mb-2">Muss ich mich registrieren oder ein Konto erstellen?</h3>
@@ -1586,6 +1661,173 @@ VISUALIZE customers TYPE line</textarea>
             </section>
         </div>
 
+        <!-- Wise View -->
+        <div id="wise-view" class="hidden">
+            <div class="max-w-3xl mx-auto text-left mb-8">
+                <button type="button" onclick="showHub()"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-[#163300] hover:text-[#0A1F00] transition-colors">
+                    <span>←</span>
+                    <span>Zur Übersicht</span>
+                </button>
+            </div>
+
+            <header class="text-center">
+                <div class="inline-flex items-center space-x-2 text-green-600 bg-green-50 px-3 py-1 rounded-full text-xs font-medium mb-4">
+                    <span>🔒</span>
+                    <span>Konverter lokal & privat - Importdateien bleiben im Browser</span>
+                </div>
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-2 tracking-tight">
+                    <span class="text-[#163300]">Wise</span><span class="text-gray-300 mx-2">2</span><span class="text-[#C40029]">Lexware</span>
+                </h2>
+            </header>
+
+            <section class="mt-12 max-w-3xl mx-auto text-center">
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    <span class="font-semibold text-[#163300] block mb-2">Wise-Kontoauszüge blitzschnell für Lexware aufbereiten.</span>
+                    Laden Sie hier Ihren Wise Statement-Export (CSV) hoch. Generieren Sie daraus automatisch eine CSV-Datei, die Sie direkt in Lexware importieren können.
+                </p>
+                <div id="wise-drop-zone"
+                    class="border-2 border-dashed border-gray-300 rounded-xl p-8 sm:p-16 text-center transition-all hover:border-[#163300] hover:bg-[#9FE870]/20 cursor-pointer bg-white shadow-sm group">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">📂</div>
+                    <p class="text-xl font-medium text-gray-700 group-hover:text-[#163300] transition-colors">Wise CSV-Statement hier ablegen</p>
+                    <p class="text-sm text-gray-400 mt-3">oder klicken zum Auswählen</p>
+                    <input type="file" id="wise-fileInput" accept=".csv" class="hidden" />
+                </div>
+
+                <div id="wise-date-selection-container" class="hidden mt-8 bg-white p-6 rounded-xl shadow-sm border border-gray-200 max-w-xl mx-auto text-left">
+                    <button onclick="WISE.toggleDateSelection()" class="flex items-center justify-between w-full text-left group focus:outline-none">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-700 group-hover:text-[#163300] transition-colors">Zeitraum anpassen (Optional)</h3>
+                            <p class="text-sm text-gray-500 mt-1">Standardmäßig wird der gesamte Zeitraum der Datei konvertiert.</p>
+                        </div>
+                        <span id="wise-date-selection-icon" class="text-2xl text-gray-400 group-hover:text-[#163300] transition-transform transform">▼</span>
+                    </button>
+                    <div id="wise-date-selection-content" class="hidden mt-6 transition-all duration-300 ease-in-out">
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label for="wise-startDate" class="block text-sm font-medium text-gray-700 mb-1">Von</label>
+                                <input type="date" id="wise-startDate" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#163300] focus:ring focus:ring-[#163300] focus:ring-opacity-50">
+                            </div>
+                            <div>
+                                <label for="wise-endDate" class="block text-sm font-medium text-gray-700 mb-1">Bis</label>
+                                <input type="date" id="wise-endDate" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#163300] focus:ring focus:ring-[#163300] focus:ring-opacity-50">
+                            </div>
+                        </div>
+                        <button onclick="WISE.startConversion()" class="w-full px-6 py-3 rounded-lg bg-[#163300] text-white font-bold shadow-md hover:bg-[#0A1F00] transition-all transform hover:-translate-y-0.5">
+                            Zeitraum anwenden & Konvertieren
+                        </button>
+                    </div>
+                </div>
+
+                <div id="wise-loading-indicator" class="hidden mt-8 max-w-md mx-auto">
+                    <div class="flex justify-between mb-1">
+                        <span class="text-sm font-medium text-[#163300]">Verarbeite Daten...</span>
+                        <span id="wise-progress-text" class="text-sm font-medium text-[#163300]">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div id="wise-progress-bar" class="bg-[#163300] h-2.5 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-500 animate-pulse">Lade Wechselkurse & verarbeite Transaktionen...</p>
+                </div>
+
+                <div id="wise-status" class="hidden mt-6 p-4 rounded-xl text-sm font-medium border-l-4"></div>
+
+                <div id="wise-download-area" class="hidden mt-8">
+                    <a id="wise-downloadLink" class="inline-block px-10 py-4 rounded-lg bg-[#163300] text-white font-bold shadow-md hover:bg-[#0A1F00] transition-all transform hover:-translate-y-0.5">
+                        Lexware CSV herunterladen
+                    </a>
+                </div>
+            </section>
+
+            <section>
+                <div id="wise-conversion-details-container" class="hidden mt-8 text-left max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden transition-all">
+                    <button onclick="WISE.toggleDetails()" class="flex items-center justify-between w-full p-6 text-left group focus:outline-none hover:bg-gray-50 transition-colors">
+                        <div>
+                            <h3 id="wise-details-title" class="text-lg font-bold text-gray-800 group-hover:text-[#163300] transition-colors">Umrechnungsdetails</h3>
+                            <p id="wise-details-subtitle" class="text-sm text-gray-500 mt-1">Hier sehen Sie alle durchgeführten Währungsumrechnungen und Gebühren.</p>
+                        </div>
+                        <span id="wise-details-icon" class="text-2xl text-gray-400 group-hover:text-[#163300] transition-transform transform">▼</span>
+                    </button>
+                    <div id="wise-conversion-details-content" class="hidden border-t border-gray-100">
+                        <div class="overflow-x-auto bg-white">
+                            <table class="min-w-full text-sm text-left text-gray-500">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b">
+                                    <tr>
+                                        <th class="px-4 py-3">Datum</th>
+                                        <th class="px-4 py-3">Beschreibung</th>
+                                        <th class="px-4 py-3">Währung</th>
+                                        <th class="px-4 py-3">Kurs</th>
+                                        <th class="px-4 py-3">Gebühr (EUR)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="wise-conversion-table-body" class="divide-y divide-gray-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Was dieses Tool leistet</h2>
+                <div class="grid gap-6 md:grid-cols-2">
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#163300]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">🌍</span> Fremdwährungen</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">USD-, GBP- und andere Fremdwährungsbuchungen werden automatisch mit dem offiziellen EZB-Referenzkurs des Buchungstages in EUR umgerechnet. Steuerlich korrekt.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#163300]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">📊</span> Gebühren-Splitting</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Wise-Gebühren (Spalte „Total fees") werden als separate Buchungszeile ausgewiesen. Die Summe bleibt zum Saldo passend.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#163300]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">🧾</span> Karten & Transfers</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Kartenzahlungen, Einzahlungen, Überweisungen und Lastschriften werden anhand des Transaktionstyps sauber kategorisiert - unabhängig von der Sprache des Exports.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#163300]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">🔒</span> 100% Lokal & Privat</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Ihre Finanzdaten verlassen niemals Ihren Computer. Die gesamte Verarbeitung findet lokal in Ihrem Browser statt. Kein Upload, kein Server.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Anleitung: Wise CSV in Lexware importieren</h2>
+                <ol class="list-decimal list-inside space-y-3 text-sm text-gray-600 leading-relaxed">
+                    <li>Loggen Sie sich in Ihr <strong>Wise-Konto</strong> ein (Web oder App).</li>
+                    <li>Öffnen Sie <strong>Konten</strong> bzw. den gewünschten Währungssaldo.</li>
+                    <li>Wählen Sie <strong>Kontoauszug / Statement</strong> und den gewünschten Zeitraum.</li>
+                    <li>Wählen Sie als Format <strong>CSV</strong> (Statement, nicht PDF) und laden Sie die Datei herunter.</li>
+                    <li>Ziehen Sie die CSV oben in das Feld.</li>
+                    <li>Laden Sie die konvertierte Datei herunter und importieren Sie sie in Lexware.</li>
+                </ol>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Häufig gestellte Fragen (FAQ)</h2>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Welche Wise-Datei brauche ich?</h3>
+                        <p class="text-sm text-gray-600">Den <strong>Statement-Export als CSV</strong> (die Datei mit Spalten wie „TransferWise ID", „Amount", „Running Balance"). Pro Währungssaldo eine Datei. PDF-Auszüge werden nicht unterstützt.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Werden meine Daten gespeichert?</h3>
+                        <p class="text-sm text-gray-600">Nein. Die Verarbeitung erfolgt zu 100% lokal in Ihrem Browser. Ihre Finanzdaten verlassen niemals Ihren Computer.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Wie werden Fremdwährungen umgerechnet?</h3>
+                        <p class="text-sm text-gray-600">Buchungen in Fremdwährung werden mit dem offiziellen EZB-Referenzkurs des Buchungstages in EUR umgerechnet. Der bei Wise verwendete Interbanken-Kurs kann geringfügig abweichen; für die deutsche Buchhaltung ist der EZB-Kurs maßgeblich.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Was passiert mit Wise-Gebühren?</h3>
+                        <p class="text-sm text-gray-600">Enthält eine Buchung eine Gebühr (Spalte „Total fees"), wird sie als eigene Zeile ausgewiesen. Die Summe aus Hauptbuchung und Gebühr bleibt identisch zum tatsächlichen Betrag, sodass der Saldo weiterhin stimmt.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Warum tauchen manche Zeilen nicht auf?</h3>
+                        <p class="text-sm text-gray-600">Reine Info-Buchungen ohne Betrag (z. B. das Aktivieren des Anlage-/Zins-Features mit 0,00 €) werden übersprungen, da sie den Kontostand nicht verändern.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
         <!-- Footer -->
         <footer class="footer-rail mt-20 text-gray-500 text-sm">
             <div class="max-w-4xl mx-auto px-2 pt-8">
@@ -1625,7 +1867,7 @@ VISUALIZE customers TYPE line</textarea>
             });
         })();
 
-        var ALL_VIEWS = ['home', 'paypal', 'deutsche-bank', 'revolut', 'shopify', 'amazon-fees', 'ebay'];
+        var ALL_VIEWS = ['home', 'paypal', 'deutsche-bank', 'revolut', 'shopify', 'amazon-fees', 'ebay', 'wise'];
 
         function setActiveView(view, updateHash = true) {
             ALL_VIEWS.forEach(function(v) {
@@ -1641,6 +1883,8 @@ VISUALIZE customers TYPE line</textarea>
                     history.replaceState(null, '', window.location.pathname + window.location.search);
                 }
             }
+
+            trackToolOpen(view);
         }
 
         function openTool(tool) {
@@ -2368,6 +2612,7 @@ VISUALIZE customers TYPE line</textarea>
                     state.activeYear = null;
                     renderResult();
                     setStatus(months.length + ' Monate verarbeitet. Felder können jetzt einzeln kopiert werden.', 'success');
+                    trackTool('shopify', 'conversion', { event_label: 'conversion_success', months: months.length });
                 } catch (error) {
                     console.error(error);
                     setStatus(error.message || 'Shopify-Daten konnten nicht verarbeitet werden.', 'error');
@@ -2378,6 +2623,7 @@ VISUALIZE customers TYPE line</textarea>
                 const status = el('status');
                 status.textContent = message;
                 status.className = 'shopify-status is-' + (type || 'info');
+                if (type === 'error') trackTool('shopify', 'error', { event_label: String(message).slice(0, 80) });
             }
 
             function updateFileLabel(kind) {
@@ -3066,6 +3312,7 @@ VISUALIZE customers TYPE line</textarea>
                     state.activeYear = null;
                     renderResult();
                     setStatus(months.length + ' Monate verarbeitet. Gebührenfelder können jetzt kopiert werden.', 'success');
+                    trackTool('amazon-fees', 'conversion', { event_label: 'conversion_success', months: months.length });
                 } catch (error) {
                     console.error(error);
                     setStatus(error.message || 'Amazon-Daten konnten nicht verarbeitet werden.', 'error');
@@ -3076,6 +3323,7 @@ VISUALIZE customers TYPE line</textarea>
                 const status = el('status');
                 status.textContent = message;
                 status.className = 'shopify-status is-' + (type || 'info');
+                if (type === 'error') trackTool('amazon-fees', 'error', { event_label: String(message).slice(0, 80) });
             }
 
             function updateFileLabel() {
@@ -3224,12 +3472,7 @@ VISUALIZE customers TYPE line</textarea>
             document.getElementById('loading-indicator').classList.add('hidden');
             document.getElementById('conversion-details-container').classList.add('hidden');
 
-            if (typeof gtag === 'function') {
-                gtag('event', 'paypal_lexware_error', {
-                    event_category: 'tool_usage',
-                    event_label: message.slice(0, 80) // kurz halten, kein PII
-                });
-            }
+            trackTool('paypal', 'error', { event_label: String(message).slice(0, 80) }); // kurz halten, kein PII
         }
 
 
@@ -3658,13 +3901,7 @@ VISUALIZE customers TYPE line</textarea>
             }, 600);
 
             // 🔹 GA4 Event: user successfully transformed data
-            if (typeof gtag === 'function') {
-                gtag('event', 'paypal_lexware_conversion', {
-                    event_category: 'tool_usage',
-                    event_label: 'conversion_success',
-                    rows_generated: outputRows.length
-                });
-            }
+            trackTool('paypal', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length });
         }
 
         function processConflictCases(rows, rates, outputRows, conversionLogs) {
@@ -4226,6 +4463,7 @@ VISUALIZE customers TYPE line</textarea>
                 statusEl.classList.remove('hidden');
                 el('loading-indicator').classList.add('hidden');
                 el('conversion-details-container').classList.add('hidden');
+                trackTool('deutsche-bank', 'error', { event_label: String(message).slice(0, 80) });
             }
 
             function resetUI() {
@@ -4518,6 +4756,7 @@ VISUALIZE customers TYPE line</textarea>
                     showStatus(statusMsg, "success");
                     renderConversionDetails(outputRows);
                 }, 400);
+                trackTool('deutsche-bank', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length });
             }
 
             // Init drag/drop
@@ -4576,6 +4815,7 @@ VISUALIZE customers TYPE line</textarea>
                 statusEl.classList.remove('hidden');
                 el('loading-indicator').classList.add('hidden');
                 el('conversion-details-container').classList.add('hidden');
+                trackTool('revolut', 'error', { event_label: String(message).slice(0, 80) });
             }
 
             function resetUI() {
@@ -4962,6 +5202,7 @@ VISUALIZE customers TYPE line</textarea>
                     showStatus(outputRows.length + ' Zeilen erfolgreich generiert.', "success");
                     renderConversionDetails(conversionLogs);
                 }, 600);
+                trackTool('revolut', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length });
             }
 
             // Init drag/drop
@@ -5026,6 +5267,7 @@ VISUALIZE customers TYPE line</textarea>
                 statusEl.classList.remove('hidden');
                 el('loading-indicator').classList.add('hidden');
                 el('conversion-details-container').classList.add('hidden');
+                trackTool('ebay', 'error', { event_label: String(message).slice(0, 80) });
             }
 
             function resetUI() {
@@ -5540,13 +5782,7 @@ VISUALIZE customers TYPE line</textarea>
                     renderConversionDetails(conversionLogs);
                 }, 600);
 
-                if (typeof gtag === 'function') {
-                    gtag('event', 'ebay_lexware_conversion', {
-                        event_category: 'tool_usage',
-                        event_label: 'conversion_success',
-                        rows_generated: outputRows.length
-                    });
-                }
+                trackTool('ebay', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length });
             }
 
             // Init drag/drop
@@ -5558,6 +5794,523 @@ VISUALIZE customers TYPE line</textarea>
             dropZone.addEventListener('drop', function(e) {
                 e.preventDefault();
                 dropZone.classList.remove('border-[#0064D2]', 'bg-blue-50/30');
+                if (e.dataTransfer.files.length) { resetUI(); parseCSV(e.dataTransfer.files[0]); }
+            });
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files.length) { resetUI(); parseCSV(e.target.files[0]); }
+            });
+
+            return { toggleDetails: toggleDetails, toggleDateSelection: toggleDateSelection, startConversion: startConversion };
+        })();
+
+        // ═══════════════════════════════════════════════
+        // WISE CONVERTER (namespaced)
+        // ═══════════════════════════════════════════════
+        window.WISE = (function() {
+            function el(id) { return document.getElementById('wise-' + id); }
+
+            var rawCSVData = [];
+            var progressInterval;
+            var BRAND = '#163300';
+            var fxUnconverted = 0;
+
+            function showStatus(message, type) {
+                type = type || 'info';
+                var statusEl = el('status');
+                if (type === 'success') {
+                    statusEl.classList.add('hidden');
+                    var container = el('conversion-details-container');
+                    var title = el('details-title');
+                    var subtitle = el('details-subtitle');
+                    container.classList.remove('hidden');
+                    container.className = "mt-8 text-left max-w-4xl mx-auto bg-green-50 rounded-xl shadow-sm border border-green-200 overflow-hidden transition-all";
+                    title.innerHTML = '✅ ' + message;
+                    title.className = "text-lg font-bold text-green-800 flex items-center";
+                    subtitle.textContent = "Hier klicken für Umrechnungsdetails & Gebühren";
+                    subtitle.className = "text-sm text-green-600 mt-1";
+                } else {
+                    statusEl.textContent = message;
+                    statusEl.className = 'mt-6 p-4 rounded-xl text-sm font-medium bg-blue-50 border-l-4';
+                    statusEl.style.color = BRAND;
+                    statusEl.style.borderLeftColor = BRAND;
+                    statusEl.classList.remove('hidden');
+                    if (type === 'info') el('conversion-details-container').classList.add('hidden');
+                }
+            }
+
+            function showError(message) {
+                var statusEl = el('status');
+                statusEl.textContent = "⚠️ " + message;
+                statusEl.className = 'mt-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-[#C40029] border-l-4 border-[#C40029]';
+                statusEl.style.color = '';
+                statusEl.style.borderLeftColor = '';
+                statusEl.classList.remove('hidden');
+                el('loading-indicator').classList.add('hidden');
+                el('conversion-details-container').classList.add('hidden');
+                trackTool('wise', 'error', { event_label: String(message).slice(0, 80) });
+            }
+
+            function resetUI() {
+                el('status').classList.add('hidden');
+                el('download-area').classList.add('hidden');
+                el('date-selection-container').classList.add('hidden');
+                el('date-selection-content').classList.add('hidden');
+                el('date-selection-icon').style.transform = 'rotate(0deg)';
+                el('loading-indicator').classList.add('hidden');
+                stopProgress();
+                el('conversion-details-container').classList.add('hidden');
+                el('conversion-details-content').classList.add('hidden');
+                el('details-icon').style.transform = 'rotate(0deg)';
+                el('conversion-table-body').innerHTML = '';
+            }
+
+            function toggleDetails() {
+                var content = el('conversion-details-content');
+                var icon = el('details-icon');
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    content.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            }
+
+            function toggleDateSelection() {
+                var content = el('date-selection-content');
+                var icon = el('date-selection-icon');
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    content.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            }
+
+            function renderConversionDetails(logs) {
+                var tbody = el('conversion-table-body');
+                tbody.innerHTML = '';
+                if (logs.length === 0) {
+                    var tr = document.createElement('tr');
+                    tr.innerHTML = '<td colspan="5" class="px-4 py-3 text-center text-gray-500">Keine Währungsumrechnungen oder Gebührenanpassungen erforderlich.</td>';
+                    tbody.appendChild(tr);
+                } else {
+                    logs.forEach(function(log) {
+                        var tr = document.createElement('tr');
+                        tr.className = "bg-white hover:bg-gray-50 transition-colors";
+                        tr.innerHTML =
+                            '<td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">' + log.date + '</td>' +
+                            '<td class="px-4 py-3 text-gray-600">' + (log.description || '-') + '</td>' +
+                            '<td class="px-4 py-3 text-gray-600">' + log.currency + '</td>' +
+                            '<td class="px-4 py-3 text-gray-600">' + log.rate + '</td>' +
+                            '<td class="px-4 py-3 font-medium ' + (log.fee > 0 ? 'text-red-600' : 'text-gray-400') + '">' +
+                                (log.fee > 0 ? '-' + log.fee.toFixed(2).replace('.', ',') + ' €' : '-') + '</td>';
+                        tbody.appendChild(tr);
+                    });
+                }
+            }
+
+            function startProgress() {
+                var bar = el('progress-bar');
+                var text = el('progress-text');
+                var width = 0;
+                bar.style.width = '0%';
+                text.textContent = '0%';
+                clearInterval(progressInterval);
+                progressInterval = setInterval(function() {
+                    if (width >= 90) { clearInterval(progressInterval); return; }
+                    width += Math.random() * 10;
+                    if (width > 90) width = 90;
+                    bar.style.width = width + '%';
+                    text.textContent = Math.round(width) + '%';
+                }, 200);
+            }
+
+            function stopProgress() { clearInterval(progressInterval); }
+
+            function completeProgress() {
+                clearInterval(progressInterval);
+                el('progress-bar').style.width = '100%';
+                el('progress-text').textContent = '100%';
+            }
+
+            function normalizeKey(value) {
+                return String(value || '').replace(/^﻿/, '').trim().toLowerCase();
+            }
+
+            function getVal(row) {
+                var keys = Array.prototype.slice.call(arguments, 1);
+                var normalizedKeys = keys.map(normalizeKey);
+                var foundKey = Object.keys(row).find(function(k) {
+                    return normalizedKeys.indexOf(normalizeKey(k)) !== -1;
+                });
+                return foundKey ? (row[foundKey] || '').trim() : '';
+            }
+
+            function parseWiseAmount(value) {
+                var raw = String(value || '').trim();
+                if (!raw) return NaN;
+                raw = raw.replace(/\s/g, '');
+                var lastComma = raw.lastIndexOf(',');
+                var lastDot = raw.lastIndexOf('.');
+                if (lastComma !== -1 && lastDot !== -1) {
+                    raw = lastComma > lastDot
+                        ? raw.replace(/\./g, '').replace(',', '.')
+                        : raw.replace(/,/g, '');
+                } else if (lastComma !== -1) {
+                    raw = raw.replace(/\./g, '').replace(',', '.');
+                }
+                return parseFloat(raw);
+            }
+
+            function sanitizeLexwareField(value) {
+                return String(value || '')
+                    .replace(/€/g, 'EUR')
+                    .replace(/[„“”]/g, "'")
+                    .replace(/[‘’]/g, "'")
+                    .replace(/[–—]/g, '-')
+                    .replace(/…/g, '...')
+                    .replace(/;/g, ',')
+                    .replace(/"/g, '')
+                    .replace(/[\r\n]+/g, ' ')
+                    .replace(/[^\u0000-\u00FF]/g, '')
+                    .trim();
+            }
+
+            // Wise CSV dates are day-first (DD-MM-YYYY) in the machine columns,
+            // regardless of the export language. We also accept /, . and ISO,
+            // and disambiguate by value where possible.
+            function extractISODate(row) {
+                var dateStr = getVal(row, 'Date', 'Datum');
+                if (!dateStr) {
+                    var dt = getVal(row, 'Date Time', 'Datum Uhrzeit');
+                    if (dt) dateStr = dt.split(' ')[0];
+                }
+                if (!dateStr) return null;
+                dateStr = dateStr.trim();
+
+                var iso = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
+                if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3];
+
+                var dmy = dateStr.match(/^(\d{1,2})[.\-\/](\d{1,2})[.\-\/](\d{4})/);
+                if (dmy) {
+                    var a = parseInt(dmy[1], 10);
+                    var b = parseInt(dmy[2], 10);
+                    var day, month;
+                    if (a > 12) { day = a; month = b; }        // unambiguous day-first
+                    else if (b > 12) { month = a; day = b; }   // unambiguous month-first
+                    else { day = a; month = b; }               // Wise default: day-first
+                    return dmy[3] + '-' + ('0' + month).slice(-2) + '-' + ('0' + day).slice(-2);
+                }
+                return null;
+            }
+
+            function isoToGermanDate(isoDate) {
+                var parts = isoDate.split('-');
+                return parts[2] + '.' + parts[1] + '.' + parts[0];
+            }
+
+            function toGerman(num) { return num.toFixed(2).replace('.', ','); }
+
+            // Categorize from the language-independent Details/Type columns, so a
+            // German, English or any-language export all map to the same label.
+            var detailsCategory = {
+                'card': 'Kartenzahlung', 'deposit': 'Einzahlung', 'money_added': 'Einzahlung',
+                'transfer': 'Überweisung', 'send': 'Überweisung', 'direct_debit': 'Lastschrift',
+                'conversion': 'Umtausch', 'exchange': 'Umtausch', 'interest': 'Zinsen',
+                'cashback': 'Cashback', 'reward': 'Belohnung', 'fee': 'Gebühr', 'atm': 'Geldautomat',
+                'investment_trade_order': 'Anlage', 'refund': 'Rückerstattung'
+            };
+            function categorize(detailsType, txnType) {
+                var key = normalizeKey(detailsType);
+                if (detailsCategory[key]) return detailsCategory[key];
+                var t = normalizeKey(txnType);
+                if (t === 'debit') return 'Belastung';
+                if (t === 'credit') return 'Gutschrift';
+                return 'Sonstiges';
+            }
+
+            // Wise has no single counterparty field; pick the most meaningful one
+            // for the direction of the flow.
+            function counterparty(row, txnType) {
+                var merchant = getVal(row, 'Merchant');
+                if (merchant) return merchant;
+                var t = normalizeKey(txnType);
+                var payer = getVal(row, 'Payer Name');
+                var payee = getVal(row, 'Payee Name');
+                if (t === 'credit' && payer) return payer;
+                if (t === 'debit' && payee) return payee;
+                return payer || payee || 'Wise';
+            }
+
+            function convertToEUR(value, rate, currency) {
+                return (rate && currency !== 'EUR') ? value / rate : value;
+            }
+
+            // Fetch all requested currencies for one date in a single call, retrying
+            // with exponential backoff (same approach as the Revolut converter).
+            async function fetchExchangeRatesForDate(date, currencies, attempts) {
+                attempts = attempts || 3;
+                var url = 'https://api.frankfurter.dev/v1/' + date + '?from=EUR&to=' + currencies.join(',');
+                var lastErr;
+                for (var attempt = 0; attempt < attempts; attempt++) {
+                    try {
+                        var response = await fetch(url);
+                        if (!response.ok) throw new Error('API Error: ' + response.status);
+                        var data = await response.json();
+                        return (data && data.rates) ? data.rates : {};
+                    } catch (e) {
+                        lastErr = e;
+                        if (attempt < attempts - 1) {
+                            await new Promise(function(resolve) { setTimeout(resolve, 400 * Math.pow(2, attempt)); });
+                        }
+                    }
+                }
+                throw lastErr;
+            }
+
+            async function fetchNeededRates(data) {
+                var neededByDate = new Map();
+                data.forEach(function(row) {
+                    var currency = getVal(row, 'Currency', 'Währung', 'Waehrung');
+                    if (currency && currency !== 'EUR') {
+                        var isoDate = extractISODate(row);
+                        if (isoDate) {
+                            if (!neededByDate.has(isoDate)) neededByDate.set(isoDate, new Set());
+                            neededByDate.get(isoDate).add(currency);
+                        }
+                    }
+                });
+
+                var rates = {};
+                var jobs = [];
+                neededByDate.forEach(function(set, date) {
+                    jobs.push({ date: date, currencies: Array.from(set) });
+                });
+
+                var index = 0;
+                async function runNext() {
+                    while (index < jobs.length) {
+                        var job = jobs[index++];
+                        try {
+                            var fetched = await fetchExchangeRatesForDate(job.date, job.currencies);
+                            job.currencies.forEach(function(currency) {
+                                var rate = fetched[currency];
+                                if (Number.isFinite(rate) && rate > 0) {
+                                    rates[job.date + '_' + currency] = rate;
+                                }
+                            });
+                        } catch (e) {
+                            console.warn('Could not fetch rates for ' + job.date + ' (' + job.currencies.join(', ') + ')', e);
+                        }
+                    }
+                }
+                var pool = [];
+                var poolSize = Math.min(5, jobs.length);
+                for (var i = 0; i < poolSize; i++) pool.push(runNext());
+                await Promise.all(pool);
+
+                return rates;
+            }
+
+            function showDateSelection(data) {
+                var minDate = null, maxDate = null;
+                data.forEach(function(row) {
+                    var isoDate = extractISODate(row);
+                    if (isoDate) {
+                        if (!minDate || isoDate < minDate) minDate = isoDate;
+                        if (!maxDate || isoDate > maxDate) maxDate = isoDate;
+                    }
+                });
+                if (minDate && maxDate) {
+                    el('startDate').value = minDate;
+                    el('endDate').value = maxDate;
+                    el('startDate').min = minDate;
+                    el('startDate').max = maxDate;
+                    el('endDate').min = minDate;
+                    el('endDate').max = maxDate;
+                }
+                el('date-selection-container').classList.remove('hidden');
+                startConversion();
+            }
+
+            function parseCSV(file) {
+                Papa.parse(file, {
+                    header: true, skipEmptyLines: true, encoding: "UTF-8",
+                    complete: async function(results) {
+                        if (results.errors.length > 0 && results.data.length === 0) {
+                            showError("Fehler beim Lesen der CSV-Datei: " + results.errors[0].message);
+                            return;
+                        }
+                        var fields = (results.meta && results.meta.fields)
+                            ? results.meta.fields.map(normalizeKey) : [];
+                        function hasField() {
+                            for (var i = 0; i < arguments.length; i++) {
+                                if (fields.indexOf(normalizeKey(arguments[i])) !== -1) return true;
+                            }
+                            return false;
+                        }
+                        var looksWise = hasField('TransferWise ID', 'Wise ID') ||
+                            (hasField('Amount') && hasField('Running Balance') && hasField('Transaction Type'));
+                        if (!looksWise) {
+                            showError("Diese Datei scheint kein Wise Statement-CSV zu sein.");
+                            return;
+                        }
+                        rawCSVData = results.data;
+                        showDateSelection(rawCSVData);
+                    },
+                    error: function(err) { showError("Parsing Fehler: " + err.message); }
+                });
+            }
+
+            async function startConversion() {
+                var startDate = el('startDate').value;
+                var endDate = el('endDate').value;
+                if (!startDate || !endDate) { showError("Bitte Start- und Enddatum wählen."); return; }
+                el('status').classList.add('hidden');
+                el('loading-indicator').classList.remove('hidden');
+                startProgress();
+                var filteredData = rawCSVData.filter(function(row) {
+                    var isoDate = extractISODate(row);
+                    if (!isoDate) return false;
+                    return isoDate >= startDate && isoDate <= endDate;
+                });
+                if (filteredData.length === 0) { showError("Keine Transaktionen im gewählten Zeitraum gefunden."); return; }
+                try {
+                    var rates = await fetchNeededRates(filteredData);
+                    processData(filteredData, rates);
+                } catch (err) {
+                    console.error(err);
+                    showError("Fehler bei der Verarbeitung: " + err.message);
+                    stopProgress();
+                }
+            }
+
+            function processData(data, rates) {
+                var outputRows = [];
+                var conversionLogs = [];
+                fxUnconverted = 0;
+
+                for (var i = 0; i < data.length; i++) {
+                    var row = data[i];
+                    var isoDate = extractISODate(row);
+                    if (!isoDate) continue;
+
+                    var amount = parseWiseAmount(getVal(row, 'Amount', 'Betrag'));
+                    if (isNaN(amount)) continue;
+                    var feeRaw = parseWiseAmount(getVal(row, 'Total fees', 'Gebühren', 'Gebuehren'));
+                    var feeMag = isFinite(feeRaw) ? Math.abs(feeRaw) : 0;
+
+                    // Skip pure info rows that don't move the balance (e.g. the
+                    // "Anlage-/Zins-Feature aktiviert" 0,00 € marker).
+                    if (Math.abs(amount) < 0.005 && feeMag < 0.005) continue;
+
+                    var currency = getVal(row, 'Currency', 'Währung', 'Waehrung') || 'EUR';
+                    var description = getVal(row, 'Description', 'Beschreibung');
+                    var reference = getVal(row, 'Payment Reference', 'Reference');
+                    var txnType = getVal(row, 'Transaction Type');
+                    var detailsType = getVal(row, 'Transaction Details Type');
+                    var germanDate = isoToGermanDate(isoDate);
+                    var cat = categorize(detailsType, txnType);
+                    var party = counterparty(row, txnType);
+
+                    var vz = description || cat;
+                    if (reference && vz.toLowerCase().indexOf(reference.toLowerCase()) === -1) {
+                        vz += ' | Ref: ' + reference;
+                    }
+
+                    var rate = null;
+                    if (currency && currency !== 'EUR') {
+                        rate = rates[isoDate + '_' + currency] || null;
+                        if (!rate) fxUnconverted++;
+                    }
+
+                    // Fee split that preserves the total: principal + fee = amount.
+                    var feeSignedNative = feeMag > 0.005 ? -feeMag : 0;
+                    var principalNative = amount - feeSignedNative;
+
+                    var vzMain = vz;
+                    if (rate && currency !== 'EUR') {
+                        vzMain += ' (' + currency + ' ' + toGerman(principalNative) + ' | EZB-Kurs: ' + rate + ')';
+                        conversionLogs.push({ date: germanDate, currency: currency, rate: rate, fee: 0, description: description || cat });
+                    } else if (currency !== 'EUR' && !rate) {
+                        vzMain += ' (' + currency + ' - kein EZB-Kurs gefunden)';
+                    }
+
+                    outputRows.push({
+                        "Buchungsdatum": germanDate,
+                        "Auftraggeber/Empfänger": party,
+                        "Verwendungszweck": vzMain,
+                        "Betrag": toGerman(convertToEUR(principalNative, rate, currency)),
+                        "Zusatzinfo": cat
+                    });
+
+                    if (feeMag > 0.005) {
+                        var feeEUR = convertToEUR(feeSignedNative, rate, currency);
+                        outputRows.push({
+                            "Buchungsdatum": germanDate,
+                            "Auftraggeber/Empfänger": "Wise",
+                            "Verwendungszweck": 'Wise-Gebühr zu "' + (description || party) + '"',
+                            "Betrag": toGerman(feeEUR),
+                            "Zusatzinfo": "Gebühr"
+                        });
+                        conversionLogs.push({ date: germanDate, currency: currency, rate: rate || '-', fee: Math.abs(feeEUR), description: 'Gebühr: ' + (description || party) });
+                    }
+                }
+
+                outputRows.sort(function(a, b) {
+                    var dateA = a["Buchungsdatum"].split('.').reverse().join('-');
+                    var dateB = b["Buchungsdatum"].split('.').reverse().join('-');
+                    return dateA.localeCompare(dateB);
+                });
+
+                if (outputRows.length === 0) { showError("Keine gültigen Transaktionen gefunden."); stopProgress(); return; }
+
+                var sanitized = outputRows.map(function(row) {
+                    var clean = {};
+                    for (var key in row) clean[key] = sanitizeLexwareField(row[key]);
+                    return clean;
+                });
+                var csvContent = Papa.unparse(sanitized, { delimiter: ";", quotes: false });
+                var bytes = new Uint8Array(csvContent.length);
+                for (var j = 0; j < csvContent.length; j++) bytes[j] = csvContent.charCodeAt(j) & 0xFF;
+                var blob = new Blob([bytes], { type: 'text/csv;charset=iso-8859-1;' });
+                var url = URL.createObjectURL(blob);
+                var downloadLink = el('downloadLink');
+                downloadLink.href = url;
+                var filenameDatePart = "export";
+                if (outputRows.length > 0) {
+                    var fp = outputRows[0]["Buchungsdatum"].split('.');
+                    var lp = outputRows[outputRows.length - 1]["Buchungsdatum"].split('.');
+                    var firstDate = fp[2] + '-' + fp[1] + '-' + fp[0];
+                    var lastDate = lp[2] + '-' + lp[1] + '-' + lp[0];
+                    filenameDatePart = firstDate === lastDate ? firstDate : firstDate + '_bis_' + lastDate;
+                }
+                downloadLink.download = filenameDatePart + '_wise_lexware_import.csv';
+                completeProgress();
+                var successMsg = outputRows.length + ' Zeilen erfolgreich generiert.';
+                if (fxUnconverted > 0) {
+                    successMsg += ' Achtung: ' + fxUnconverted + ' Fremdwährungszeile(n) ohne EZB-Kurs - bitte manuell prüfen.';
+                }
+                setTimeout(function() {
+                    el('download-area').classList.remove('hidden');
+                    el('loading-indicator').classList.add('hidden');
+                    showStatus(successMsg, "success");
+                    renderConversionDetails(conversionLogs);
+                }, 600);
+                trackTool('wise', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length });
+            }
+
+            // Init drag/drop
+            var dropZone = el('drop-zone');
+            var fileInput = el('fileInput');
+            dropZone.addEventListener('click', function() { fileInput.click(); });
+            dropZone.addEventListener('dragover', function(e) { e.preventDefault(); dropZone.classList.add('border-[#163300]', 'bg-[#9FE870]/20'); });
+            dropZone.addEventListener('dragleave', function() { dropZone.classList.remove('border-[#163300]', 'bg-[#9FE870]/20'); });
+            dropZone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                dropZone.classList.remove('border-[#163300]', 'bg-[#9FE870]/20');
                 if (e.dataTransfer.files.length) { resetUI(); parseCSV(e.dataTransfer.files[0]); }
             });
             fileInput.addEventListener('change', function(e) {
