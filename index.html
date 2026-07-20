@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bank2Lexware – CSV, Stripe & Shopify für Lexware vorbereiten (2026)</title>
     <meta name="description"
-        content="PayPal, Stripe, Shopify, Amazon, eBay, Etsy, Wise, Revolut & Bankauszüge für Lexware vorbereiten. CSV-Workflows für Nachimporte.">
+        content="Sparkasse, PayPal, Stripe, Shopify, Amazon, eBay, Etsy, Wise, Revolut & Bankauszüge für Lexware vorbereiten. CSV-Workflows für Nachimporte.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="color-scheme" content="light dark">
@@ -24,7 +24,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Bank2Lexware – CSV, Stripe & Shopify für Lexware vorbereiten (2026)">
     <meta property="og:description"
-        content="PayPal, Stripe, Shopify, Amazon, eBay, Etsy, Wise, Revolut & Bankauszüge für Lexware vorbereiten. CSV-Workflows für Nachimporte.">
+        content="Sparkasse, PayPal, Stripe, Shopify, Amazon, eBay, Etsy, Wise, Revolut & Bankauszüge für Lexware vorbereiten. CSV-Workflows für Nachimporte.">
     <meta property="og:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Bank2Lexware – CSV, Stripe & Shopify für Lexware vorbereiten (2026)">
     <meta name="twitter:description"
-        content="PayPal, Stripe, Shopify, Amazon, eBay, Etsy, Wise, Revolut & Bankauszüge für Lexware vorbereiten. CSV-Workflows für Nachimporte.">
+        content="Sparkasse, PayPal, Stripe, Shopify, Amazon, eBay, Etsy, Wise, Revolut & Bankauszüge für Lexware vorbereiten. CSV-Workflows für Nachimporte.">
     <meta name="twitter:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
 
     <!-- Structured Data -->
@@ -55,7 +55,7 @@
             "url": "https://www.bank2lexware.de/",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Any",
-            "description": "Lokales Tool zur Konvertierung von PayPal-, Revolut- und Bankauszügen sowie zur Erstellung von Shopify-Sammelbelegen und Stripe-Gebührenbelegen für Lexware.",
+            "description": "Lokales Tool zur Konvertierung von Sparkassen-, PayPal-, Revolut- und Bankauszügen sowie zur Erstellung von Shopify-Sammelbelegen und Stripe-Gebührenbelegen für Lexware.",
             "offers": {
                 "@type": "Offer",
                 "price": "0",
@@ -115,7 +115,7 @@
                     "name": "Welches Format benötigt Lexware?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Lexware benötigt ein spezifisches CSV-Format (DATEV-kompatibel). Dieses Tool erstellt dieses Format automatisch aus PayPal-, Revolut- und unterstützten Bankexporten."
+                        "text": "Lexware benötigt ein spezifisches CSV-Format (DATEV-kompatibel). Dieses Tool erstellt dieses Format automatisch aus Sparkassen-, PayPal-, Revolut- und unterstützten Bankexporten."
                     }
                 },
                 {
@@ -123,7 +123,7 @@
                     "name": "Welche Banken und Zahlungsanbieter werden unterstützt?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Aktuell werden PayPal, Revolut, Deutsche Bank, Shopify Sammelbelege, Amazon-Gebühren, eBay und Wise direkt als Browsertools unterstützt. Für Stripe, Etsy, Klarna und Mollie gibt es ergänzende Workflow-Seiten; konkrete Importformate können mit anonymisierter Beispieldatei angefragt werden."
+                        "text": "Aktuell werden Sparkasse, PayPal, Revolut, Deutsche Bank, Shopify Sammelbelege, Amazon-Gebühren, eBay und Wise direkt als Browsertools unterstützt. Für Stripe, Etsy, Klarna und Mollie gibt es ergänzende Workflow-Seiten; konkrete Importformate können mit anonymisierter Beispieldatei angefragt werden."
                     }
                 },
                 {
@@ -305,6 +305,38 @@
                             <div class="converter-card__chips">
                                 <span class="converter-chip bg-gray-100 text-gray-600">Kontoauszug</span>
                                 <span class="converter-chip bg-gray-100 text-gray-600">Betragsformat</span>
+                                <span class="converter-chip bg-gray-100 text-gray-600">Lexware-CSV</span>
+                            </div>
+                            <div class="converter-card__action">
+                                <div class="converter-card__action-inner">
+                                    <span class="text-sm font-semibold">Konverter öffnen</span>
+                                    <span aria-hidden="true" class="text-2xl leading-none">→</span>
+                                </div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openTool('sparkasse')"
+                        class="converter-card surface-card group hover:-translate-y-1 hover:border-[#FF0000]/30 hover:bg-red-50/30 focus:outline-none focus:ring-2 focus:ring-[#FF0000]/20">
+                        <div class="converter-card__header">
+                            <div class="converter-card__brand">
+                                <img src="assets/logos/sparkasse.svg" alt="Sparkasse Logo"
+                                    class="brand-logo brand-logo--sparkasse group-hover:scale-105" />
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-[#FF0000]/10 px-3 py-1 text-xs font-semibold text-[#FF0000]">Live</span>
+                        </div>
+                        <div class="converter-card__body">
+                            <div class="converter-card__title">
+                                <h2 class="text-2xl font-bold text-gray-800">Sparkasse</h2>
+                            </div>
+                            <p class="converter-card__description text-sm text-gray-600">
+                                Sparkassen-Umsätze aus dem CSV-CAMT-Export lokal für Lexware aufbereiten - inklusive
+                                Umlaut- und Betragskorrektur.
+                            </p>
+                            <div class="converter-card__chips">
+                                <span class="converter-chip bg-gray-100 text-gray-600">CAMT.052</span>
+                                <span class="converter-chip bg-gray-100 text-gray-600">Umlaute sicher</span>
                                 <span class="converter-chip bg-gray-100 text-gray-600">Lexware-CSV</span>
                             </div>
                             <div class="converter-card__action">
@@ -573,6 +605,7 @@
                     <a href="paypal-csv-lexware/" class="topic-link">PayPal CSV in Lexware importieren</a>
                     <a href="fehlende-umsaetze-lexware-importieren/" class="topic-link">Fehlende Umsätze importieren</a>
                     <a href="offline-konto-lexware/" class="topic-link">Offline-Konto vorbereiten</a>
+                    <a href="sparkasse/" class="topic-link">Sparkasse CSV importieren</a>
                     <a href="deutsche-bank/" class="topic-link">Deutsche Bank CSV importieren</a>
                     <a href="revolut/" class="topic-link">Revolut CSV importieren</a>
                     <a href="stripe/" class="topic-link">Stripe Gebühren buchen</a>
@@ -1163,7 +1196,7 @@ VISUALIZE customers TYPE line</textarea>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                     <h3 class="font-bold text-gray-800 mb-2">Welche Banken und Zahlungsanbieter werden unterstützt?</h3>
-                    <p class="text-sm text-gray-600">Aktuell werden PayPal, Revolut, Deutsche Bank, Shopify Sammelbelege, Amazon-Gebühren, eBay und Wise direkt als Browsertools unterstützt. Für Stripe, Etsy, Klarna und Mollie gibt es ergänzende Workflow-Seiten; konkrete Importformate können mit anonymisierter Beispieldatei angefragt werden.</p>
+                    <p class="text-sm text-gray-600">Aktuell werden Sparkasse, PayPal, Revolut, Deutsche Bank, Shopify Sammelbelege, Amazon-Gebühren, eBay und Wise direkt als Browsertools unterstützt. Für Stripe, Etsy, Klarna und Mollie gibt es ergänzende Workflow-Seiten; konkrete Importformate können mit anonymisierter Beispieldatei angefragt werden.</p>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                     <h3 class="font-bold text-gray-800 mb-2">Muss ich mich registrieren oder ein Konto erstellen?</h3>
@@ -1334,6 +1367,168 @@ VISUALIZE customers TYPE line</textarea>
                     <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                         <h3 class="font-bold text-gray-800 mb-2">Warum werden manche Zeilen übersprungen?</h3>
                         <p class="text-sm text-gray-600">Zeilen ohne Verwendungszweck oder ohne Betrag werden übersprungen, da Lexware diese Pflichtfelder erfordert.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sparkasse View -->
+        <div id="sparkasse-view" class="hidden">
+            <div class="max-w-3xl mx-auto text-left mb-8">
+                <button type="button" onclick="showHub()"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-[#FF0000] hover:text-[#CC0000] transition-colors">
+                    <span>←</span>
+                    <span>Zur Übersicht</span>
+                </button>
+            </div>
+
+            <header class="text-center">
+                <div class="inline-flex items-center space-x-2 text-green-600 bg-green-50 px-3 py-1 rounded-full text-xs font-medium mb-4">
+                    <span>🔒</span>
+                    <span>Konverter lokal & privat - Importdateien bleiben im Browser</span>
+                </div>
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-2 tracking-tight">
+                    <span class="text-[#FF0000]">Sparkasse</span><span class="text-gray-300 mx-2">2</span><span class="text-[#C40029]">Lexware</span>
+                </h2>
+            </header>
+
+            <section class="mt-12 max-w-3xl mx-auto text-center">
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    <span class="font-semibold text-[#FF0000] block mb-2">Sparkassen-Umsätze aus dem CAMT-Export für Lexware aufbereiten.</span>
+                    Laden Sie hier Ihre Sparkassen-CSV hoch (CAMT.052 oder klassischer Umsatzexport). Daraus entsteht automatisch eine CSV-Datei, die Sie direkt in Lexware importieren können.
+                </p>
+                <div id="spk-drop-zone"
+                    class="border-2 border-dashed border-gray-300 rounded-xl p-8 sm:p-16 text-center transition-all hover:border-[#FF0000] hover:bg-red-50/30 cursor-pointer bg-white shadow-sm group">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🏦</div>
+                    <p class="text-xl font-medium text-gray-700 group-hover:text-[#FF0000] transition-colors">Sparkassen CSV-Datei hier ablegen</p>
+                    <p class="text-sm text-gray-400 mt-3">oder klicken zum Auswählen</p>
+                    <input type="file" id="spk-fileInput" accept=".csv,.CSV" class="hidden" />
+                </div>
+
+                <div id="spk-date-selection-container" class="hidden mt-8 bg-white p-6 rounded-xl shadow-sm border border-gray-200 max-w-xl mx-auto text-left">
+                    <button onclick="SPK.toggleDateSelection()" class="flex items-center justify-between w-full text-left group focus:outline-none">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-700 group-hover:text-[#FF0000] transition-colors">Zeitraum anpassen (Optional)</h3>
+                            <p class="text-sm text-gray-500 mt-1">Standardmäßig wird der gesamte Zeitraum der Datei konvertiert.</p>
+                        </div>
+                        <span id="spk-date-selection-icon" class="text-2xl text-gray-400 group-hover:text-[#FF0000] transition-transform transform">▼</span>
+                    </button>
+                    <div id="spk-date-selection-content" class="hidden mt-6 transition-all duration-300 ease-in-out">
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label for="spk-startDate" class="block text-sm font-medium text-gray-700 mb-1">Von</label>
+                                <input type="date" id="spk-startDate" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#FF0000] focus:ring focus:ring-[#FF0000] focus:ring-opacity-50">
+                            </div>
+                            <div>
+                                <label for="spk-endDate" class="block text-sm font-medium text-gray-700 mb-1">Bis</label>
+                                <input type="date" id="spk-endDate" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#FF0000] focus:ring focus:ring-[#FF0000] focus:ring-opacity-50">
+                            </div>
+                        </div>
+                        <button onclick="SPK.startConversion()" class="w-full px-6 py-3 rounded-lg bg-[#FF0000] text-white font-bold shadow-md hover:bg-[#CC0000] transition-all transform hover:-translate-y-0.5">
+                            Zeitraum anwenden & Konvertieren
+                        </button>
+                    </div>
+                </div>
+
+                <div id="spk-loading-indicator" class="hidden mt-8 max-w-md mx-auto">
+                    <div class="flex justify-between mb-1">
+                        <span class="text-sm font-medium text-[#FF0000]">Verarbeite Daten...</span>
+                        <span id="spk-progress-text" class="text-sm font-medium text-[#FF0000]">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div id="spk-progress-bar" class="bg-[#FF0000] h-2.5 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-500 animate-pulse">Konvertiere Buchungen...</p>
+                </div>
+
+                <div id="spk-status" class="hidden mt-6 p-4 rounded-xl text-sm font-medium border-l-4"></div>
+
+                <div id="spk-download-area" class="hidden mt-8">
+                    <a id="spk-downloadLink" class="inline-block px-10 py-4 rounded-lg bg-[#FF0000] text-white font-bold shadow-md hover:bg-[#CC0000] transition-all transform hover:-translate-y-0.5">
+                        Lexware CSV herunterladen
+                    </a>
+                </div>
+            </section>
+
+            <section>
+                <div id="spk-conversion-details-container" class="hidden mt-8 text-left max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden transition-all">
+                    <button onclick="SPK.toggleDetails()" class="flex items-center justify-between w-full p-6 text-left group focus:outline-none hover:bg-gray-50 transition-colors">
+                        <div>
+                            <h3 id="spk-details-title" class="text-lg font-bold text-gray-800 group-hover:text-[#FF0000] transition-colors">Konvertierungsdetails</h3>
+                            <p id="spk-details-subtitle" class="text-sm text-gray-500 mt-1">Hier sehen Sie eine Vorschau der konvertierten Buchungen.</p>
+                        </div>
+                        <span id="spk-details-icon" class="text-2xl text-gray-400 group-hover:text-[#FF0000] transition-transform transform">▼</span>
+                    </button>
+                    <div id="spk-conversion-details-content" class="hidden border-t border-gray-100">
+                        <div class="overflow-x-auto bg-white max-h-96">
+                            <table class="min-w-full text-sm text-left text-gray-500">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b sticky top-0">
+                                    <tr>
+                                        <th class="px-4 py-3">Datum</th>
+                                        <th class="px-4 py-3">Auftraggeber/Empfänger</th>
+                                        <th class="px-4 py-3">Verwendungszweck</th>
+                                        <th class="px-4 py-3">Art</th>
+                                        <th class="px-4 py-3 text-right">Betrag</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="spk-conversion-table-body" class="divide-y divide-gray-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Was dieses Tool leistet</h2>
+                <div class="grid gap-6 md:grid-cols-2">
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#FF0000]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">🧾</span> CAMT-Spalten erkannt</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Buchungstag, Verwendungszweck und Begünstigter/Zahlungspflichtiger werden aus der 17-spaltigen CAMT.052-Datei automatisch den Lexware-Feldern zugeordnet.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#FF0000]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">💶</span> Beträge sauber gerundet</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Die Sparkasse exportiert Beträge verkürzt ("832,9" oder "-190"). Sie werden auf zwei Nachkommastellen im deutschen Format normalisiert.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#FF0000]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">🔤</span> Umlaute bleiben erhalten</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Sparkassen-Exporte sind meist ISO-8859-1-kodiert. Die Kodierung wird automatisch erkannt, damit aus "Müller GmbH" kein "M?ller GmbH" wird.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#FF0000]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">⏳</span> Vorgemerkte Umsätze raus</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Zeilen mit "Umsatz vorgemerkt" sind noch nicht gebucht. Sie werden übersprungen, damit sie nach der Buchung nicht doppelt in Lexware landen.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Anleitung: Sparkassen CSV in Lexware importieren</h2>
+                <ol class="list-decimal list-inside space-y-3 text-sm text-gray-600 leading-relaxed">
+                    <li>Melden Sie sich im <strong>Online-Banking Ihrer Sparkasse</strong> an.</li>
+                    <li>Öffnen Sie <strong>"Umsätze"</strong> und wählen Sie den gewünschten Zeitraum.</li>
+                    <li>Klicken Sie auf <strong>"Exportieren"</strong> und wählen Sie das Format <strong>CSV-CAMT-Format</strong>.</li>
+                    <li>Ziehen Sie die heruntergeladene Datei oben in das Feld.</li>
+                    <li>Laden Sie die erzeugte Lexware-CSV herunter und importieren Sie sie unter <strong>Bankkonto &rarr; Umsätze importieren</strong>.</li>
+                </ol>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Häufig gestellte Fragen (FAQ)</h2>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Funktioniert das mit jeder Sparkasse?</h3>
+                        <p class="text-sm text-gray-600">Ja. Alle Sparkassen nutzen dieselbe Finanz-Informatik-Plattform und damit denselben CSV-CAMT-Export - egal ob Berlin, Köln, München oder eine kleine Kreissparkasse.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Welches Exportformat soll ich wählen?</h3>
+                        <p class="text-sm text-gray-600">Nehmen Sie das <strong>CSV-CAMT-Format</strong>. Der klassische Umsatzexport wird ebenfalls erkannt, enthält aber weniger Felder. MT940 und PDF können nicht verarbeitet werden.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Werden meine Daten gespeichert?</h3>
+                        <p class="text-sm text-gray-600">Nein. Die Verarbeitung erfolgt zu 100% lokal in Ihrem Browser. Ihre Kontoumsätze verlassen niemals Ihren Computer.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Warum fehlen einzelne Zeilen im Ergebnis?</h3>
+                        <p class="text-sm text-gray-600">Übersprungen werden nur Zeilen ohne Buchungstag oder ohne Betrag sowie vorgemerkte (noch nicht gebuchte) Umsätze. Die Anzahl steht nach der Konvertierung in der Statusmeldung.</p>
                     </div>
                 </div>
             </section>
@@ -1875,7 +2070,7 @@ VISUALIZE customers TYPE line</textarea>
             });
         })();
 
-        var ALL_VIEWS = ['home', 'paypal', 'deutsche-bank', 'revolut', 'shopify', 'amazon-fees', 'ebay', 'wise'];
+        var ALL_VIEWS = ['home', 'paypal', 'deutsche-bank', 'sparkasse', 'revolut', 'shopify', 'amazon-fees', 'ebay', 'wise'];
 
         function setActiveView(view, updateHash = true) {
             ALL_VIEWS.forEach(function(v) {
@@ -4776,6 +4971,473 @@ VISUALIZE customers TYPE line</textarea>
             dropZone.addEventListener('drop', function(e) {
                 e.preventDefault();
                 dropZone.classList.remove('border-[#0018A8]', 'bg-blue-50/30');
+                if (e.dataTransfer.files.length) { resetUI(); parseCSV(e.dataTransfer.files[0]); }
+            });
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files.length) { resetUI(); parseCSV(e.target.files[0]); }
+            });
+
+            return { toggleDetails: toggleDetails, toggleDateSelection: toggleDateSelection, startConversion: startConversion };
+        })();
+
+        // ═══════════════════════════════════════════════
+        // SPARKASSE CONVERTER (namespaced)
+        // Handles the CSV-CAMT (camt.052) export every Sparkasse produces via
+        // Finanz Informatik, plus the older/shorter "Umsatz" export.
+        // ═══════════════════════════════════════════════
+        window.SPK = (function() {
+            function el(id) { return document.getElementById('spk-' + id); }
+
+            var rawCSVData = [];
+            var progressInterval;
+            var BRAND = '#FF0000';
+            var skippedPending = 0;
+            var skippedInvalid = 0;
+            var foreignCurrency = 0;
+
+            function showStatus(message, type) {
+                type = type || 'info';
+                var statusEl = el('status');
+                if (type === 'success') {
+                    statusEl.classList.add('hidden');
+                    var container = el('conversion-details-container');
+                    var title = el('details-title');
+                    var subtitle = el('details-subtitle');
+                    container.classList.remove('hidden');
+                    container.className = "mt-8 text-left max-w-4xl mx-auto bg-green-50 rounded-xl shadow-sm border border-green-200 overflow-hidden transition-all";
+                    title.innerHTML = '✅ ' + message;
+                    title.className = "text-lg font-bold text-green-800 flex items-center";
+                    subtitle.textContent = "Hier klicken für Buchungsvorschau";
+                    subtitle.className = "text-sm text-green-600 mt-1";
+                } else {
+                    statusEl.textContent = message;
+                    statusEl.className = 'mt-6 p-4 rounded-xl text-sm font-medium bg-blue-50 border-l-4';
+                    statusEl.style.color = BRAND;
+                    statusEl.style.borderLeftColor = BRAND;
+                    statusEl.classList.remove('hidden');
+                    if (type === 'info') el('conversion-details-container').classList.add('hidden');
+                }
+            }
+
+            function showError(message) {
+                var statusEl = el('status');
+                statusEl.textContent = "⚠️ " + message;
+                statusEl.className = 'mt-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-[#C40029] border-l-4 border-[#C40029]';
+                statusEl.style.color = '';
+                statusEl.style.borderLeftColor = '';
+                statusEl.classList.remove('hidden');
+                el('loading-indicator').classList.add('hidden');
+                el('conversion-details-container').classList.add('hidden');
+                trackTool('sparkasse', 'error', { event_label: String(message).slice(0, 80) });
+            }
+
+            function resetUI() {
+                el('status').classList.add('hidden');
+                el('download-area').classList.add('hidden');
+                el('date-selection-container').classList.add('hidden');
+                el('date-selection-content').classList.add('hidden');
+                el('date-selection-icon').style.transform = 'rotate(0deg)';
+                el('loading-indicator').classList.add('hidden');
+                stopProgress();
+                el('conversion-details-container').classList.add('hidden');
+                el('conversion-details-content').classList.add('hidden');
+                el('details-icon').style.transform = 'rotate(0deg)';
+                el('conversion-table-body').innerHTML = '';
+                skippedPending = 0;
+                skippedInvalid = 0;
+                foreignCurrency = 0;
+            }
+
+            function toggleDetails() {
+                var content = el('conversion-details-content');
+                var icon = el('details-icon');
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    content.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            }
+
+            function toggleDateSelection() {
+                var content = el('date-selection-content');
+                var icon = el('date-selection-icon');
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    content.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            }
+
+            function escapeHTML(value) {
+                return String(value == null ? '' : value)
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            }
+
+            function renderConversionDetails(rows) {
+                var tbody = el('conversion-table-body');
+                tbody.innerHTML = '';
+                if (rows.length === 0) {
+                    var tr = document.createElement('tr');
+                    tr.innerHTML = '<td colspan="5" class="px-4 py-3 text-center text-gray-500">Keine Buchungen gefunden.</td>';
+                    tbody.appendChild(tr);
+                    return;
+                }
+                rows.slice(0, 50).forEach(function(row) {
+                    var tr = document.createElement('tr');
+                    tr.className = "bg-white hover:bg-gray-50 transition-colors";
+                    var betrag = row['Betrag'] || '';
+                    var betragClass = betrag.indexOf('-') === 0 ? 'text-red-600 font-medium' : 'text-green-600 font-medium';
+                    tr.innerHTML =
+                        '<td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">' + escapeHTML(row['Buchungsdatum'] || '-') + '</td>' +
+                        '<td class="px-4 py-3 text-gray-600 max-w-xs truncate">' + escapeHTML(row['Auftraggeber/Empfänger'] || '-') + '</td>' +
+                        '<td class="px-4 py-3 text-gray-600 max-w-sm truncate">' + escapeHTML(row['Verwendungszweck'] || '-') + '</td>' +
+                        '<td class="px-4 py-3 text-gray-500 whitespace-nowrap">' + escapeHTML(row['Zusatzinfo'] || '-') + '</td>' +
+                        '<td class="px-4 py-3 text-right ' + betragClass + '">' + escapeHTML(betrag || '-') + '</td>';
+                    tbody.appendChild(tr);
+                });
+                if (rows.length > 50) {
+                    var tr2 = document.createElement('tr');
+                    tr2.innerHTML = '<td colspan="5" class="px-4 py-3 text-center text-gray-500 italic">... und ' + (rows.length - 50) + ' weitere Buchungen</td>';
+                    tbody.appendChild(tr2);
+                }
+            }
+
+            function startProgress() {
+                var bar = el('progress-bar');
+                var text = el('progress-text');
+                var width = 0;
+                bar.style.width = '0%';
+                text.textContent = '0%';
+                clearInterval(progressInterval);
+                progressInterval = setInterval(function() {
+                    if (width >= 90) { clearInterval(progressInterval); return; }
+                    width += Math.random() * 15;
+                    if (width > 90) width = 90;
+                    bar.style.width = width + '%';
+                    text.textContent = Math.round(width) + '%';
+                }, 100);
+            }
+
+            function stopProgress() { clearInterval(progressInterval); }
+
+            function completeProgress() {
+                clearInterval(progressInterval);
+                el('progress-bar').style.width = '100%';
+                el('progress-text').textContent = '100%';
+            }
+
+            // Sparkasse ships two header spellings for the same columns: the
+            // CAMT export transliterates umlauts ("Beguenstigter", "Waehrung"),
+            // the older export uses real ones. Folding them here lets a single
+            // lookup name match both files.
+            function normalizeKey(value) {
+                return String(value || '')
+                    .replace(/^﻿/, '')
+                    .trim()
+                    .toLowerCase()
+                    .replace(/\u00e4/g, 'ae')
+                    .replace(/\u00f6/g, 'oe')
+                    .replace(/\u00fc/g, 'ue')
+                    .replace(/\u00df/g, 'ss');
+            }
+
+            function getVal(row) {
+                var keys = Array.prototype.slice.call(arguments, 1).map(normalizeKey);
+                var foundKey = Object.keys(row).find(function(k) {
+                    return keys.indexOf(normalizeKey(k)) !== -1;
+                });
+                return foundKey ? String(row[foundKey] == null ? '' : row[foundKey]).trim() : '';
+            }
+
+            // Sparkasse exports are usually ISO-8859-1. Decoding those bytes as
+            // UTF-8 turns every umlaut into U+FFFD, so detect that and re-decode
+            // as windows-1252 (a superset of ISO-8859-1).
+            function decodeBuffer(buffer) {
+                var bytes = new Uint8Array(buffer);
+                if (bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) {
+                    return new TextDecoder('utf-8').decode(bytes.subarray(3));
+                }
+                var asUTF8 = new TextDecoder('utf-8').decode(bytes);
+                if (asUTF8.indexOf('�') === -1) return asUTF8;
+                return new TextDecoder('windows-1252').decode(bytes);
+            }
+
+            // "15.07.2026" and the older two-digit "15.07.26" both occur.
+            function toISODate(dateStr) {
+                if (!dateStr) return null;
+                var raw = String(dateStr).trim();
+                var dmy = raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/);
+                if (dmy) {
+                    var year = dmy[3].length === 2 ? '20' + dmy[3] : dmy[3];
+                    return year + '-' + ('0' + dmy[2]).slice(-2) + '-' + ('0' + dmy[1]).slice(-2);
+                }
+                var iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+                if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3];
+                return null;
+            }
+
+            function isoToGermanDate(isoDate) {
+                var p = isoDate.split('-');
+                return p[2] + '.' + p[1] + '.' + p[0];
+            }
+
+            // The Betrag column is German-formatted but not zero-padded: the same
+            // file contains "-190", "832,9" and "-1.234,56".
+            function parseAmount(value) {
+                var raw = String(value == null ? '' : value).trim();
+                if (!raw) return NaN;
+                raw = raw.replace(/\s/g, '').replace(/€/g, '').replace(/EUR/gi, '');
+                // A few exports trail the sign instead of leading it ("190,00-").
+                var negative = /^-/.test(raw) || /-$/.test(raw);
+                raw = raw.replace(/-/g, '');
+                var lastComma = raw.lastIndexOf(',');
+                var lastDot = raw.lastIndexOf('.');
+                if (lastComma !== -1 && lastDot !== -1) {
+                    // Whichever separator comes last is the decimal one.
+                    raw = lastComma > lastDot
+                        ? raw.replace(/\./g, '').replace(',', '.')
+                        : raw.replace(/,/g, '');
+                } else if (lastComma !== -1) {
+                    raw = raw.slice(0, lastComma).replace(/,/g, '') + '.' + raw.slice(lastComma + 1);
+                } else if (/^\d+(\.\d{3})+$/.test(raw)) {
+                    // Decimals are always written with a comma here, so a lone dot
+                    // splitting exact groups of three ("1.234") is a thousands mark.
+                    raw = raw.replace(/\./g, '');
+                }
+                var num = parseFloat(raw);
+                if (isNaN(num)) return NaN;
+                return negative ? -num : num;
+            }
+
+            function toGerman(num) { return num.toFixed(2).replace('.', ','); }
+
+            // Buchungstext is SCREAMING CASE and abbreviated; map it to something
+            // readable for the Zusatzinfo column. Order matters: RUECKLASTSCHRIFT
+            // must win over LASTSCHRIFT, GUTSCHRIFT over UEBERWEISUNG.
+            function bookingLabel(text) {
+                var t = String(text || '').toUpperCase()
+                    .replace(/\u00c4/g, 'AE').replace(/\u00d6/g, 'OE')
+                    .replace(/\u00dc/g, 'UE').replace(/\u00df/g, 'SS');
+                if (!t) return '';
+                if (t.indexOf('RUECKLASTSCHRIFT') !== -1 || t.indexOf('RUECKBELASTUNG') !== -1) return 'Rücklastschrift';
+                if (t.indexOf('LASTSCHRIFT') !== -1) return 'Lastschrift';
+                if (t.indexOf('DAUERAUFTRAG') !== -1) return 'Dauerauftrag';
+                if (t.indexOf('GUTSCHRIFT') !== -1) return 'Gutschrift';
+                if (t.indexOf('UEBERWEISUNG') !== -1) return 'Überweisung';
+                if (t.indexOf('KARTENZAHLUNG') !== -1 || t.indexOf('DEBITK') !== -1 || t.indexOf('KREDITKARTE') !== -1) return 'Kartenzahlung';
+                if (t.indexOf('BARGELD') !== -1 || t.indexOf('GELDAUTOMAT') !== -1 || t.indexOf('AUSZAHLUNG') !== -1) return 'Bargeldauszahlung';
+                if (t.indexOf('ENTGELT') !== -1 || t.indexOf('ABSCHLUSS') !== -1 || t.indexOf('GEBUEHR') !== -1) return 'Entgelt';
+                if (t.indexOf('ZINS') !== -1) return 'Zinsen';
+                if (t.indexOf('LOHN') !== -1 || t.indexOf('GEHALT') !== -1 || t.indexOf('RENTE') !== -1) return 'Lohn/Gehalt';
+                // Unknown type: title-case it rather than shouting in Lexware.
+                return String(text).trim().toLowerCase().replace(/(^|[\s\-\/])([a-z\u00e0-\u00ff])/g, function(m, sep, ch) {
+                    return sep + ch.toUpperCase();
+                });
+            }
+
+            function sanitizeLexwareField(value) {
+                return String(value || '')
+                    .replace(/€/g, 'EUR')
+                    .replace(/[„“”]/g, "'")
+                    .replace(/[‘’]/g, "'")
+                    .replace(/[–—]/g, '-')
+                    .replace(/…/g, '...')
+                    .replace(/;/g, ',')
+                    .replace(/"/g, '')
+                    .replace(/[\r\n]+/g, ' ')
+                    .replace(/\s{2,}/g, ' ')
+                    .replace(/[^\u0000-\u00FF]/g, '')
+                    .trim();
+            }
+
+            function showDateSelection(data) {
+                var minDate = null, maxDate = null;
+                data.forEach(function(row) {
+                    var isoDate = toISODate(getVal(row, 'Buchungstag', 'Buchungsdatum', 'Valutadatum'));
+                    if (!isoDate) return;
+                    if (!minDate || isoDate < minDate) minDate = isoDate;
+                    if (!maxDate || isoDate > maxDate) maxDate = isoDate;
+                });
+                if (minDate && maxDate) {
+                    el('startDate').value = minDate;
+                    el('endDate').value = maxDate;
+                    el('startDate').min = minDate;
+                    el('startDate').max = maxDate;
+                    el('endDate').min = minDate;
+                    el('endDate').max = maxDate;
+                }
+                el('date-selection-container').classList.remove('hidden');
+                startConversion();
+            }
+
+            function parseCSV(file) {
+                var reader = new FileReader();
+                reader.onerror = function() { showError("Die Datei konnte nicht gelesen werden."); };
+                reader.onload = function(e) {
+                    var text;
+                    try {
+                        text = decodeBuffer(e.target.result);
+                    } catch (err) {
+                        showError("Die Datei konnte nicht dekodiert werden: " + err.message);
+                        return;
+                    }
+                    // Some online-banking skins prepend account/meta lines before
+                    // the header. Only slice when we actually found one, so the
+                    // common case keeps quoted multi-line fields intact.
+                    var headerIndex = -1;
+                    var lines = text.split(/\r\n|\r|\n/);
+                    for (var i = 0; i < lines.length && i < 25; i++) {
+                        if (/Buchungstag/i.test(lines[i])) { headerIndex = i; break; }
+                    }
+                    if (headerIndex === -1) {
+                        showError("Keine gültige Sparkassen-CSV erkannt. Die Spalte 'Buchungstag' wurde nicht gefunden - bitte den CSV-CAMT-Export verwenden.");
+                        return;
+                    }
+                    var csvContent = headerIndex === 0 ? text : lines.slice(headerIndex).join('\n');
+                    Papa.parse(csvContent, {
+                        header: true, skipEmptyLines: true, delimiter: ';',
+                        complete: function(results) {
+                            if (results.errors.length > 0 && results.data.length === 0) {
+                                showError("Fehler beim Lesen der CSV-Datei: " + results.errors[0].message);
+                                return;
+                            }
+                            var fields = (results.meta && results.meta.fields)
+                                ? results.meta.fields.map(normalizeKey) : [];
+                            if (fields.indexOf('betrag') === -1) {
+                                showError("Diese Datei scheint kein Sparkassen-Umsatzexport zu sein - die Spalte 'Betrag' fehlt.");
+                                return;
+                            }
+                            rawCSVData = results.data;
+                            showDateSelection(rawCSVData);
+                        },
+                        error: function(err) { showError("Parsing Fehler: " + err.message); }
+                    });
+                };
+                reader.readAsArrayBuffer(file);
+            }
+
+            function startConversion() {
+                var startDate = el('startDate').value;
+                var endDate = el('endDate').value;
+                el('status').classList.add('hidden');
+                el('loading-indicator').classList.remove('hidden');
+                startProgress();
+                var filteredData = rawCSVData;
+                // Rows the range filter drops for having no parseable date still
+                // have to be reported, otherwise they vanish silently.
+                var undated = 0;
+                if (startDate && endDate) {
+                    filteredData = rawCSVData.filter(function(row) {
+                        var isoDate = toISODate(getVal(row, 'Buchungstag', 'Buchungsdatum', 'Valutadatum'));
+                        if (!isoDate) { undated++; return false; }
+                        return isoDate >= startDate && isoDate <= endDate;
+                    });
+                }
+                if (filteredData.length === 0) {
+                    showError("Keine Transaktionen im gewählten Zeitraum gefunden.");
+                    stopProgress();
+                    return;
+                }
+                setTimeout(function() { processData(filteredData, undated); }, 100);
+            }
+
+            function processData(data, undatedCount) {
+                var outputRows = [];
+                skippedPending = 0;
+                skippedInvalid = undatedCount || 0;
+                foreignCurrency = 0;
+
+                data.forEach(function(row) {
+                    // "Umsatz vorgemerkt" rows are not booked yet; importing them
+                    // duplicates the booking once the real one arrives.
+                    var info = getVal(row, 'Info');
+                    if (/vorgemerkt/i.test(info)) { skippedPending++; return; }
+
+                    var isoDate = toISODate(getVal(row, 'Buchungstag', 'Buchungsdatum', 'Valutadatum'));
+                    var amount = parseAmount(getVal(row, 'Betrag'));
+                    if (!isoDate || isNaN(amount)) { skippedInvalid++; return; }
+
+                    var currency = getVal(row, 'Waehrung', 'Währung');
+                    if (currency && currency.toUpperCase() !== 'EUR') foreignCurrency++;
+
+                    var buchungstext = getVal(row, 'Buchungstext');
+                    var counterparty = getVal(row, 'Beguenstigter/Zahlungspflichtiger', 'Begünstigter/Zahlungspflichtiger', 'Beguenstigter', 'Zahlungspflichtiger');
+                    var purpose = getVal(row, 'Verwendungszweck');
+                    var label = bookingLabel(buchungstext);
+
+                    // Bank-internal bookings (fees, interest) carry no counterparty.
+                    if (!counterparty) counterparty = label || 'Sparkasse';
+                    if (!purpose) purpose = label || 'Keine Angabe';
+
+                    outputRows.push({
+                        "Buchungsdatum": isoToGermanDate(isoDate),
+                        "Auftraggeber/Empfänger": counterparty,
+                        "Verwendungszweck": purpose,
+                        "Betrag": toGerman(amount),
+                        "Zusatzinfo": label
+                    });
+                });
+
+                if (outputRows.length === 0) {
+                    showError("Keine gültigen Transaktionen gefunden.");
+                    stopProgress();
+                    return;
+                }
+
+                outputRows.sort(function(a, b) {
+                    var dateA = a["Buchungsdatum"].split('.').reverse().join('-');
+                    var dateB = b["Buchungsdatum"].split('.').reverse().join('-');
+                    return dateA.localeCompare(dateB);
+                });
+
+                var sanitized = outputRows.map(function(row) {
+                    var clean = {};
+                    for (var key in row) clean[key] = sanitizeLexwareField(row[key]);
+                    return clean;
+                });
+                var csvContent = Papa.unparse(sanitized, { delimiter: ";", quotes: false });
+                var bytes = new Uint8Array(csvContent.length);
+                for (var j = 0; j < csvContent.length; j++) bytes[j] = csvContent.charCodeAt(j) & 0xFF;
+                var blob = new Blob([bytes], { type: 'text/csv;charset=iso-8859-1;' });
+                var downloadLink = el('downloadLink');
+                downloadLink.href = URL.createObjectURL(blob);
+
+                var fp = outputRows[0]["Buchungsdatum"].split('.');
+                var lp = outputRows[outputRows.length - 1]["Buchungsdatum"].split('.');
+                var firstDate = fp[2] + '-' + fp[1] + '-' + fp[0];
+                var lastDate = lp[2] + '-' + lp[1] + '-' + lp[0];
+                var filenameDatePart = firstDate === lastDate ? firstDate : firstDate + '_bis_' + lastDate;
+                downloadLink.download = 'Sparkasse_' + filenameDatePart + '_lexware_import.csv';
+
+                completeProgress();
+                var statusMsg = outputRows.length + ' Buchungen erfolgreich konvertiert.';
+                if (skippedPending > 0) statusMsg += ' ' + skippedPending + ' vorgemerkte(r) Umsatz/Umsätze übersprungen.';
+                if (skippedInvalid > 0) statusMsg += ' ' + skippedInvalid + ' Zeile(n) ohne Datum/Betrag übersprungen.';
+                if (foreignCurrency > 0) statusMsg += ' Achtung: ' + foreignCurrency + ' Zeile(n) nicht in EUR - bitte manuell prüfen.';
+
+                setTimeout(function() {
+                    el('download-area').classList.remove('hidden');
+                    el('loading-indicator').classList.add('hidden');
+                    showStatus(statusMsg, "success");
+                    renderConversionDetails(outputRows);
+                }, 400);
+                trackTool('sparkasse', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length });
+            }
+
+            // Init drag/drop
+            var dropZone = el('drop-zone');
+            var fileInput = el('fileInput');
+            dropZone.addEventListener('click', function() { fileInput.click(); });
+            dropZone.addEventListener('dragover', function(e) { e.preventDefault(); dropZone.classList.add('border-[#FF0000]', 'bg-red-50/30'); });
+            dropZone.addEventListener('dragleave', function() { dropZone.classList.remove('border-[#FF0000]', 'bg-red-50/30'); });
+            dropZone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                dropZone.classList.remove('border-[#FF0000]', 'bg-red-50/30');
                 if (e.dataTransfer.files.length) { resetUI(); parseCSV(e.dataTransfer.files[0]); }
             });
             fileInput.addEventListener('change', function(e) {

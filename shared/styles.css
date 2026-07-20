@@ -74,12 +74,14 @@ html.theme-dark .converter-card__action-inner { color: #bfdbfe; }
 .brand-logo--shopify { filter: drop-shadow(0 10px 18px rgba(94, 142, 62, 0.14)); }
 .brand-logo--ebay { filter: drop-shadow(0 10px 18px rgba(0, 100, 210, 0.10)); }
 .brand-logo--wise { filter: drop-shadow(0 10px 18px rgba(22, 51, 0, 0.12)); }
+.brand-logo--sparkasse { filter: drop-shadow(0 10px 18px rgba(255, 0, 0, 0.10)); }
 html.theme-dark .brand-logo--paypal { filter: brightness(1.28) saturate(1.18) drop-shadow(0 0 20px rgba(96, 165, 250, 0.18)); }
 html.theme-dark .brand-logo--deutsche { filter: brightness(1.36) saturate(1.2) drop-shadow(0 0 20px rgba(96, 165, 250, 0.16)); }
 html.theme-dark .brand-logo--revolut { filter: brightness(0) saturate(100%) invert(91%) sepia(10%) saturate(470%) hue-rotate(181deg) brightness(100%) contrast(94%) drop-shadow(0 0 20px rgba(148, 163, 184, 0.12)); }
 html.theme-dark .brand-logo--shopify { filter: brightness(1.06) saturate(1.08) drop-shadow(0 0 20px rgba(190, 242, 100, 0.18)); }
 html.theme-dark .brand-logo--ebay { filter: brightness(1.18) saturate(1.12) drop-shadow(0 0 20px rgba(96, 165, 250, 0.16)); }
 html.theme-dark .brand-logo--wise { filter: brightness(0) saturate(100%) invert(82%) sepia(38%) saturate(560%) hue-rotate(42deg) brightness(97%) contrast(88%) drop-shadow(0 0 20px rgba(159, 232, 112, 0.20)); }
+html.theme-dark .brand-logo--sparkasse { filter: brightness(1.12) saturate(0.86) drop-shadow(0 0 20px rgba(252, 165, 165, 0.20)); }
 
 .surface-chip {
     --chip-border: rgba(148, 163, 184, 0.18); --chip-surface: var(--surface-muted); --chip-surface-hover: var(--surface-strong);
@@ -95,6 +97,7 @@ html.theme-dark .brand-logo--wise { filter: brightness(0) saturate(100%) invert(
 .surface-chip--revolut { --chip-border-hover: rgba(25, 28, 31, 0.22); --chip-text-hover: #111827; }
 .surface-chip--shopify { --chip-border-hover: rgba(94, 142, 62, 0.34); --chip-text-hover: #3f6f2a; }
 .surface-chip--amazon { --chip-border-hover: rgba(255, 153, 0, 0.36); --chip-text-hover: #8a4b00; }
+.surface-chip--sparkasse { --chip-border-hover: rgba(255, 0, 0, 0.28); --chip-text-hover: #CC0000; }
 
 html.theme-dark .surface-chip { --chip-border: rgba(148, 163, 184, 0.16); --chip-surface: rgba(15, 23, 42, 0.56); --chip-surface-hover: rgba(30, 41, 59, 0.82); --chip-text: var(--ink-soft); --chip-text-hover: var(--ink); }
 html.theme-dark .surface-chip--paypal { --chip-border-hover: rgba(147, 197, 253, 0.34); --chip-text-hover: #bfdbfe; }
@@ -104,6 +107,7 @@ html.theme-dark .surface-chip--deutsche { --chip-border-hover: rgba(147, 197, 25
 html.theme-dark .surface-chip--revolut { --chip-border-hover: rgba(148, 163, 184, 0.34); --chip-text-hover: #e2e8f0; }
 html.theme-dark .surface-chip--shopify { --chip-border-hover: rgba(190, 242, 100, 0.34); --chip-text-hover: #d9f99d; }
 html.theme-dark .surface-chip--amazon { --chip-border-hover: rgba(251, 191, 36, 0.38); --chip-text-hover: #fde68a; }
+html.theme-dark .surface-chip--sparkasse { --chip-border-hover: rgba(252, 165, 165, 0.34); --chip-text-hover: #fecaca; }
 
 /* Quiet text-link directory ("Weitere Anleitungen", under the tool cards) */
 .topic-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; }
@@ -1522,3 +1526,36 @@ html.theme-dark .hover\:border-\[\#163300\]:hover,
 html.theme-dark .hover\:border-\[\#163300\]\/30:hover{border-color:rgba(159,232,112,.34) !important}
 html.theme-dark .hover\:text-\[\#163300\]:hover,
 html.theme-dark .group:hover .group-hover\:text-\[\#163300\]{color:#9fe870 !important}
+
+/* ── Sparkasse accent (#FF0000 / hover #CC0000) ─────────────────────────
+   Same rationale as the eBay and Wise blocks above. Sparkasse is the one
+   brand whose colour collides with the Lexware red (#C40029) it sits beside
+   in the "Sparkasse2Lexware" wordmark, so the vivid brand red is kept rather
+   than darkened — the tonal gap between vivid #FF0000 and deep #C40029 is
+   what keeps the two halves legible as separate words. In dark mode it maps
+   to red-300 (#fca5a5), distinct from the rose-400 Lexware red resolves to. */
+.bg-\[\#FF0000\]{--tw-bg-opacity:1;background-color:rgb(255 0 0/var(--tw-bg-opacity,1))}
+.bg-\[\#FF0000\]\/10{background-color:rgba(255,0,0,.1)}
+.text-\[\#FF0000\]{--tw-text-opacity:1;color:rgb(255 0 0/var(--tw-text-opacity,1))}
+.border-\[\#FF0000\]{--tw-border-opacity:1;border-color:rgb(255 0 0/var(--tw-border-opacity,1))}
+.hover\:bg-\[\#CC0000\]:hover{--tw-bg-opacity:1;background-color:rgb(204 0 0/var(--tw-bg-opacity,1))}
+.hover\:text-\[\#CC0000\]:hover{--tw-text-opacity:1;color:rgb(204 0 0/var(--tw-text-opacity,1))}
+.hover\:bg-red-50\/30:hover{background-color:rgba(254,242,242,.3)}
+.hover\:border-\[\#FF0000\]:hover{--tw-border-opacity:1;border-color:rgb(255 0 0/var(--tw-border-opacity,1))}
+.hover\:border-\[\#FF0000\]\/30:hover{border-color:rgba(255,0,0,.3)}
+.hover\:text-\[\#FF0000\]:hover{--tw-text-opacity:1;color:rgb(255 0 0/var(--tw-text-opacity,1))}
+.focus\:border-\[\#FF0000\]:focus{--tw-border-opacity:1;border-color:rgb(255 0 0/var(--tw-border-opacity,1))}
+.focus\:ring-\[\#FF0000\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(255 0 0/var(--tw-ring-opacity,1))}
+.focus\:ring-\[\#FF0000\]\/20:focus{--tw-ring-color:rgba(255,0,0,.2)}
+.group:hover .group-hover\:text-\[\#FF0000\]{--tw-text-opacity:1;color:rgb(255 0 0/var(--tw-text-opacity,1))}
+html.theme-dark .text-\[\#FF0000\]{color:#fca5a5 !important}
+html.theme-dark .bg-\[\#FF0000\]{background-color:#dc2626 !important}
+html.theme-dark .bg-\[\#FF0000\]\/10{background-color:rgba(252,165,165,.14) !important}
+html.theme-dark .border-\[\#FF0000\]{border-color:#dc2626 !important}
+html.theme-dark .hover\:bg-\[\#CC0000\]:hover{background-color:#b91c1c !important}
+html.theme-dark .hover\:text-\[\#CC0000\]:hover{color:#fca5a5 !important}
+html.theme-dark .hover\:bg-red-50\/30:hover{background-color:rgba(248,113,113,.12) !important}
+html.theme-dark .hover\:border-\[\#FF0000\]:hover,
+html.theme-dark .hover\:border-\[\#FF0000\]\/30:hover{border-color:rgba(252,165,165,.34) !important}
+html.theme-dark .hover\:text-\[\#FF0000\]:hover,
+html.theme-dark .group:hover .group-hover\:text-\[\#FF0000\]{color:#fca5a5 !important}
