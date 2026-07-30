@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="light dark">
     <title>Wise Konto in Lexware importieren – CSV Workaround | Bank2Lexware</title>
     <meta name="description"
-        content="Wise Business Kontoauszüge per CSV für Lexware vorbereiten. Workaround für nicht angebundene Konten, Fremdwährungen und historische Umsätze.">
+        content="Wise-Konto in Lexware oder Lexware Office (früher lexoffice) importieren: CSV-Workaround über ein Offline-Konto, Fremdwährungen und Wise-Gebühren korrekt behandeln.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -28,50 +28,132 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/wise/">
-    <meta property="article:modified_time" content="2026-05-10">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
 
     <script type="application/ld+json">
-    [
+[
         {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "Wise Konto in Lexware importieren",
-            "url": "https://www.bank2lexware.de/wise/",
-            "description": "CSV-Workaround für Wise Business, Fremdwährungen und Lexware Offline-Konten.",
-            "isPartOf": { "@type": "WebSite", "name": "Bank2Lexware", "url": "https://www.bank2lexware.de/" }
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": "Wise Konto in Lexware importieren",
+                "url": "https://www.bank2lexware.de/wise/",
+                "description": "Wise-Konto in Lexware oder Lexware Office (früher lexoffice) importieren: CSV-Workaround über ein Offline-Konto, Fremdwährungen und Wise-Gebühren korrekt behandeln.",
+                "isPartOf": {
+                        "@type": "WebSite",
+                        "name": "Bank2Lexware",
+                        "url": "https://www.bank2lexware.de/"
+                }
         },
         {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                { "@type": "Question", "name": "Kann Wise direkt mit Lexware verbunden werden?", "acceptedAnswer": { "@type": "Answer", "text": "Wenn keine stabile direkte Bankanbindung verfügbar ist, bleibt ein CSV-Workflow über ein Offline-Konto die sauberste Alternative." } },
-                { "@type": "Question", "name": "Wie importiere ich Wise-Umsätze in Lexware?", "acceptedAnswer": { "@type": "Answer", "text": "Exportieren Sie Wise-Kontoauszüge als CSV, normalisieren Sie Datum, Betrag, Währung und Verwendungszweck und importieren Sie die Datei in ein Lexware Offline-Konto." } },
-                { "@type": "Question", "name": "Was ist bei Wise-Fremdwährungen wichtig?", "acceptedAnswer": { "@type": "Answer", "text": "Fremdwährungen, Umrechnungen und Wise-Gebühren sollten getrennt geprüft werden, damit Lexware-Buchungen und Salden nachvollziehbar bleiben." } },
-                { "@type": "Question", "name": "Kann Bank2Lexware Wise-CSV unterstützen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Bank2Lexware enthält einen kostenlosen, lokalen Wise-Konverter, der den Wise Statement-Export (CSV) automatisch in eine Lexware-CSV umwandelt – inklusive Fremdwährungsumrechnung zum EZB-Kurs und getrennter Gebührenzeilen." } }
-            ]
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Kann Wise direkt mit Lexware verbunden werden?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Wenn keine stabile direkte Bankanbindung verfügbar ist, bleibt ein CSV-Workflow über ein Offline-Konto die sauberste Alternative."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie importiere ich Wise-Umsätze in Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Exportieren Sie Wise-Kontoauszüge als CSV, normalisieren Sie Datum, Betrag, Währung und Verwendungszweck und importieren Sie die Datei in ein Lexware Offline-Konto."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Was ist bei Wise-Fremdwährungen wichtig?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Fremdwährungen, Umrechnungen und Wise-Gebühren sollten getrennt geprüft werden, damit Lexware-Buchungen und Salden nachvollziehbar bleiben."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Kann Bank2Lexware Wise-CSV unterstützen?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja. Bank2Lexware enthält einen kostenlosen, lokalen Wise-Konverter, der den Wise Statement-Export (CSV) automatisch in eine Lexware-CSV umwandelt – inklusive Fremdwährungsumrechnung zum EZB-Kurs und getrennter Gebührenzeilen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Brauche ich pro Wise-Währung ein eigenes Konto?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja. Wise führt je Währung einen eigenen Bestand mit eigenem Saldo. Ein Lexware-Konto, das mehrere Währungen vermischt, hat einen Stand, der keinem echten Kontostand entspricht und sich nicht abstimmen lässt."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie buche ich eine Umrechnung innerhalb von Wise?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Als Abgang im Ausgangskonto und Zugang im Zielkonto, plus die getrennt ausgewiesene Gebühr als Aufwand. Weil Wise zum Mittelkurs umrechnet, steckt die Gebühr nicht im Kurs und muss nicht herausgerechnet werden."
+                                }
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Bank2Lexware", "item": "https://www.bank2lexware.de/" },
-                { "@type": "ListItem", "position": 2, "name": "Wise in Lexware", "item": "https://www.bank2lexware.de/wise/" }
-            ]
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Wise in Lexware",
+                                "item": "https://www.bank2lexware.de/wise/"
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            "name": "Wise-CSV für Lexware vorbereiten",
-            "step": [
-                { "@type": "HowToStep", "name": "Wise-CSV exportieren", "text": "Exportieren Sie die Kontoauszüge aus Wise Business für den gewünschten Zeitraum." },
-                { "@type": "HowToStep", "name": "Offline-Konto anlegen", "text": "Legen Sie in Lexware ein separates Offline-Konto für Wise an." },
-                { "@type": "HowToStep", "name": "CSV normalisieren", "text": "Prüfen Sie Datum, Betrag, Währung, Empfänger und Verwendungszweck." },
-                { "@type": "HowToStep", "name": "Salden abstimmen", "text": "Importieren Sie die Datei und gleichen Sie den Wise-Saldo mit Lexware ab." }
-            ]
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Wise-CSV für Lexware vorbereiten",
+                "step": [
+                        {
+                                "@type": "HowToStep",
+                                "name": "Wise-CSV exportieren",
+                                "text": "Exportieren Sie die Kontoauszüge aus Wise Business für den gewünschten Zeitraum."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Offline-Konto anlegen",
+                                "text": "Legen Sie in Lexware ein separates Offline-Konto für Wise an."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "CSV normalisieren",
+                                "text": "Prüfen Sie Datum, Betrag, Währung, Empfänger und Verwendungszweck."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Salden abstimmen",
+                                "text": "Importieren Sie die Datei und gleichen Sie den Wise-Saldo mit Lexware ab."
+                        }
+                ]
         }
-    ]
-    </script>
+]
+</script>
 
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
@@ -104,8 +186,7 @@
 
         <section class="grid gap-4 md:grid-cols-2">
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-bold text-slate-900">Suchintention</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">Nutzer suchen nach Wise Lexware, Wise Konto Lexware, Wise CSV Import und nicht angebundene Bank Lexware.</p>
+                <h2 class="text-lg font-bold text-slate-900">Wann Sie diese Seite brauchen</h2> <p class="mt-3 text-sm leading-7 text-slate-600">Ihr Wise-Konto führt mehrere Währungen, taucht aber im Bankabruf Ihrer Buchhaltung nicht auf – und Sie brauchen die Umsätze trotzdem sauber erfasst.</p>
             </article>
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 class="text-lg font-bold text-slate-900">Typischer Einsatz</h2>
@@ -134,6 +215,20 @@
         </section>
 
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Mehrere Währungen heißt mehrere Konten</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Der häufigste Fehler bei Wise ist, alle Währungen in ein einziges Konto in Lexware zu kippen. Wise führt je Währung einen eigenen Bestand mit eigenem Saldo – und ein Konto, das EUR und USD vermischt, hat einen Stand, der zu keinem echten Kontostand passt und sich deshalb nie abstimmen lässt.</p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Legen Sie stattdessen je Währung ein eigenes Konto an. Eine Umrechnung innerhalb von Wise ist dann ein Abgang aus dem einen und ein Zugang im anderen Konto – zusammen mit einer Kursdifferenz und einer Gebühr, die beide sichtbar bleiben, statt in einem Sammelsaldo zu verschwinden.</p>
+            <h3 class="mt-8 text-lg font-bold text-slate-900">Wises Gebührenmodell macht den Abgleich einfacher</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Anders als bei vielen Banken steckt die Gebühr nicht im Wechselkurs. Wise rechnet zum Mittelkurs um und weist die Gebühr getrennt aus. Für die Buchhaltung ist das ein Vorteil: Sie können die Gebühr direkt als Aufwand buchen, ohne sie aus einem ungünstigen Kurs herausrechnen zu müssen.</p>
+            <div class="mt-6 space-y-3 text-sm leading-7 text-slate-600">
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Umrechnung</span><strong class="shrink-0 text-slate-900">zum Mittelkurs</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Gebühr</span><strong class="shrink-0 text-slate-900">getrennt ausgewiesen</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Buchung</span><strong class="shrink-0 text-slate-900">Aufwand, direkt übernehmbar</strong></div>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Bleibt die Frage der Anbindung. Steht Wise in Ihrer Bankenliste nicht zur Verfügung, ist der CSV-Weg über ein Offline-Konto kein Notbehelf, sondern der reguläre Weg: Ein Offline-Konto verhält sich buchhalterisch wie jedes andere Konto, es wird nur per Import statt per Abruf befüllt. Prüfen Sie nach jedem Import den Endsaldo gegen den echten Wise-Kontostand der jeweiligen Währung.</p>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
             <h2 class="text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
             <div class="mt-6 space-y-4">
                 <div>
@@ -152,7 +247,8 @@
                     <h3 class="font-bold text-slate-900">Kann Bank2Lexware Wise-CSV unterstützen?</h3>
                     <p class="mt-2 text-sm leading-7 text-slate-600">Ja. Bank2Lexware enthält einen kostenlosen, lokalen Wise-Konverter, der den Wise Statement-Export (CSV) automatisch in eine Lexware-CSV umwandelt – inklusive Fremdwährungsumrechnung zum EZB-Kurs und getrennter Gebührenzeilen.</p>
                 </div>
-            </div>
+            
+                <div><h3 class="font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden.</p></div></div>
         </section>
 
         <section class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
@@ -162,8 +258,18 @@
                 <a href="../revolut/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">Revolut CSV in Lexware importieren</a>
                 <a href="../fehlende-umsaetze-lexware-importieren/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">Fehlende Umsätze nachimportieren</a>
                 <a href="../ratgeber/historische-bankdaten-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">Historische Bankdaten nachpflegen</a>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Brauche ich pro Wise-Währung ein eigenes Konto?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Ja. Wise führt je Währung einen eigenen Bestand mit eigenem Saldo. Ein Lexware-Konto, das mehrere Währungen vermischt, hat einen Stand, der keinem echten Kontostand entspricht und sich nicht abstimmen lässt.</p></div>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Wie buche ich eine Umrechnung innerhalb von Wise?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Als Abgang im Ausgangskonto und Zugang im Zielkonto, plus die getrennt ausgewiesene Gebühr als Aufwand. Weil Wise zum Mittelkurs umrechnet, steckt die Gebühr nicht im Kurs und muss nicht herausgerechnet werden.</p></div>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – dasselbe Cloud-Produkt. Viele Anleitungen und Foreneinträge nutzen weiter den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten.</p></div>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 </body>
 

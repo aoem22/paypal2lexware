@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="light dark">
     <title>Klarna &amp; Mollie in Lexware verbuchen – Gebühren | Bank2Lexware</title>
     <meta name="description"
-        content="Klarna- und Mollie-Zahlungen, Gebühren, Auszahlungen und Rückerstattungen für Lexware vorbereiten. Workflow für Zahlungsanbieter-Abrechnung.">
+        content="Klarna- und Mollie-Auszahlungen in Lexware Office (früher lexoffice) buchen: Gebühren trennen, Sammelzahlungen aufschlüsseln und den Bankabgleich stimmig halten.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -28,50 +28,132 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/klarna-mollie-lexware/">
-    <meta property="article:modified_time" content="2026-05-10">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
 
     <script type="application/ld+json">
-    [
+[
         {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "Klarna und Mollie in Lexware verbuchen",
-            "url": "https://www.bank2lexware.de/klarna-mollie-lexware/",
-            "description": "Praxisseite für Klarna, Mollie, Zahlungsanbieter-Gebühren und Lexware-Abgleich.",
-            "isPartOf": { "@type": "WebSite", "name": "Bank2Lexware", "url": "https://www.bank2lexware.de/" }
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": "Klarna und Mollie in Lexware verbuchen",
+                "url": "https://www.bank2lexware.de/klarna-mollie-lexware/",
+                "description": "Klarna- und Mollie-Auszahlungen in Lexware Office (früher lexoffice) buchen: Gebühren trennen, Sammelzahlungen aufschlüsseln und den Bankabgleich stimmig halten.",
+                "isPartOf": {
+                        "@type": "WebSite",
+                        "name": "Bank2Lexware",
+                        "url": "https://www.bank2lexware.de/"
+                }
         },
         {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                { "@type": "Question", "name": "Wie buche ich Klarna-Zahlungen in Lexware?", "acceptedAnswer": { "@type": "Answer", "text": "Klarna-Zahlungen sollten mit Auszahlungen, Gebühren und Rückerstattungen getrennt vorbereitet werden. Der Bankeingang allein erklärt die Buchung meist nicht ausreichend." } },
-                { "@type": "Question", "name": "Wie buche ich Mollie-Gebühren in Lexware?", "acceptedAnswer": { "@type": "Answer", "text": "Mollie-Gebühren sollten als eigene Kostenposition oder eigener Gebührenbeleg erfasst werden, statt sie mit Umsätzen zu verrechnen." } },
-                { "@type": "Question", "name": "Warum stehen Klarna und Mollie auf einer Seite?", "acceptedAnswer": { "@type": "Answer", "text": "Beide Zahlungsanbieter erzeugen ähnliche Abstimmungsfragen: Auszahlungen sind saldiert, Gebühren und Refunds müssen separat nachvollziehbar bleiben." } },
-                { "@type": "Question", "name": "Kann ich einen Anbieter-Export anfragen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Mit anonymisiertem Beispiel-CSV kann ein Importpfad für konkrete Klarna- oder Mollie-Exportformate geprüft werden." } }
-            ]
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Wie buche ich Klarna-Zahlungen in Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Klarna-Zahlungen sollten mit Auszahlungen, Gebühren und Rückerstattungen getrennt vorbereitet werden. Der Bankeingang allein erklärt die Buchung meist nicht ausreichend."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie buche ich Mollie-Gebühren in Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Mollie-Gebühren sollten als eigene Kostenposition oder eigener Gebührenbeleg erfasst werden, statt sie mit Umsätzen zu verrechnen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum stehen Klarna und Mollie auf einer Seite?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Beide Zahlungsanbieter erzeugen ähnliche Abstimmungsfragen: Auszahlungen sind saldiert, Gebühren und Refunds müssen separat nachvollziehbar bleiben."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Kann ich einen Anbieter-Export anfragen?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja. Mit anonymisiertem Beispiel-CSV kann ein Importpfad für konkrete Klarna- oder Mollie-Exportformate geprüft werden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Ist Klarna dasselbe wie ein Zahlungsdienstleister?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Nicht ganz. Mollie leitet eine Zahlung durch; Klarna gewährt dem Kunden einen Aufschub und tritt Ihnen gegenüber selbst als Schuldner auf. Ab dem Verkauf richtet sich Ihre Forderung gegen Klarna, nicht mehr gegen den Kunden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie buche ich eine Rücksendung, die nach der Auszahlung kommt?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Als Minderung des Klarna-Kontos, nicht als neue Ausgabe. Klarna verrechnet den Betrag mit der nächsten Abrechnung. Wer das als Aufwand bucht, weist am Jahresende Kosten aus, die nie entstanden sind."
+                                }
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Bank2Lexware", "item": "https://www.bank2lexware.de/" },
-                { "@type": "ListItem", "position": 2, "name": "Klarna und Mollie", "item": "https://www.bank2lexware.de/klarna-mollie-lexware/" }
-            ]
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Klarna und Mollie",
+                                "item": "https://www.bank2lexware.de/klarna-mollie-lexware/"
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            "name": "Zahlungsanbieter-Abrechnung für Lexware vorbereiten",
-            "step": [
-                { "@type": "HowToStep", "name": "Abrechnungszeitraum wählen", "text": "Monat oder Auszahlungsperiode des Zahlungsanbieters festlegen." },
-                { "@type": "HowToStep", "name": "Payout-Bericht exportieren", "text": "Auszahlungen, Gebühren, Refunds und Währung aus Klarna oder Mollie exportieren." },
-                { "@type": "HowToStep", "name": "Gebühren separat halten", "text": "Zahlungsanbieter-Gebühren nicht mit Umsatz saldieren." },
-                { "@type": "HowToStep", "name": "Bankabgleich durchführen", "text": "Vorbereitete Belege gegen den tatsächlichen Bankeingang abstimmen." }
-            ]
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Zahlungsanbieter-Abrechnung für Lexware vorbereiten",
+                "step": [
+                        {
+                                "@type": "HowToStep",
+                                "name": "Abrechnungszeitraum wählen",
+                                "text": "Monat oder Auszahlungsperiode des Zahlungsanbieters festlegen."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Payout-Bericht exportieren",
+                                "text": "Auszahlungen, Gebühren, Refunds und Währung aus Klarna oder Mollie exportieren."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Gebühren separat halten",
+                                "text": "Zahlungsanbieter-Gebühren nicht mit Umsatz saldieren."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Bankabgleich durchführen",
+                                "text": "Vorbereitete Belege gegen den tatsächlichen Bankeingang abstimmen."
+                        }
+                ]
         }
-    ]
-    </script>
+]
+</script>
 
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
@@ -103,8 +185,7 @@
 
         <section class="grid gap-4 md:grid-cols-2">
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-bold text-slate-900">Suchintention</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">Diese Seite zielt auf Klarna Lexware, Mollie Lexware, Zahlungsanbieter Gebühren buchen und Payouts in Lexware.</p>
+                <h2 class="text-lg font-bold text-slate-900">Wann Sie diese Seite brauchen</h2> <p class="mt-3 text-sm leading-7 text-slate-600">Bei Klarna zahlt der Kunde später, Sie bekommen Ihr Geld früher – und diese zeitliche Verschiebung ist genau das, was den Bankabgleich durcheinanderbringt.</p>
             </article>
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 class="text-lg font-bold text-slate-900">Typisches Problem</h2>
@@ -133,6 +214,20 @@
         </section>
 
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Warum Klarna zeitlich anders funktioniert</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Klarna verkauft dem Kunden einen Zahlungsaufschub und Ihnen die Sicherheit, trotzdem zügig bezahlt zu werden. Buchhalterisch heißt das: Der Umsatz entsteht beim Kauf, das Geld kommt zu einem anderen Zeitpunkt, und dazwischen liegt eine Forderung gegen Klarna – nicht gegen den Kunden.</p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Das ist der entscheidende Unterschied zu einem Zahlungsdienstleister wie Mollie, der lediglich eine Zahlung durchleitet. Bei Klarna wechselt der Schuldner. Ihre Forderung richtet sich ab dem Verkauf gegen Klarna, und ein Zahlungsausfall des Kunden ist – je nach Vereinbarung – nicht mehr Ihr Problem.</p>
+            <h3 class="mt-8 text-lg font-bold text-slate-900">Praktisch abbilden</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Führen Sie sowohl Klarna als auch Mollie in Lexware als eigenes Konto. Der Verkauf erhöht das jeweilige Anbieterkonto um den Bruttobetrag, die Gebühr mindert es als Aufwand, die spätere Überweisung aufs Girokonto ist eine reine Umbuchung. Der Saldo dieses Kontos entspricht dann jederzeit dem, was der Anbieter Ihnen noch schuldet.</p>
+            <div class="mt-6 space-y-3 text-sm leading-7 text-slate-600">
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Verkauf über Klarna</span><strong class="shrink-0 text-slate-900">Anbieterkonto + brutto</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Klarna-Gebühr</span><strong class="shrink-0 text-slate-900">Aufwand, Anbieterkonto −</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Auszahlung aufs Girokonto</span><strong class="shrink-0 text-slate-900">reine Umbuchung</strong></div>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Rücksendungen sind der Punkt, an dem es unübersichtlich wird: Storniert der Kunde nach der Auszahlung, holt sich Klarna den Betrag über die nächste Abrechnung zurück. Buchen Sie das als Minderung des Anbieterkontos, nicht als neue Ausgabe – sonst steht am Jahresende ein Aufwand in den Büchern, der nie einer war.</p>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
             <h2 class="text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
             <div class="mt-6 space-y-4">
                 <div>
@@ -151,7 +246,8 @@
                     <h3 class="font-bold text-slate-900">Kann ich einen Anbieter-Export anfragen?</h3>
                     <p class="mt-2 text-sm leading-7 text-slate-600">Ja. Mit anonymisiertem Beispiel-CSV kann ein Importpfad für konkrete Klarna- oder Mollie-Exportformate geprüft werden.</p>
                 </div>
-            </div>
+            
+                <div><h3 class="font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden.</p></div></div>
         </section>
 
         <section class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
@@ -161,8 +257,19 @@
                 <a href="../shopify-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">Shopify Payments in Lexware</a>
                 <a href="../paypal-csv-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">PayPal CSV in Lexware importieren</a>
                 <a href="../offline-konto-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">Offline-Konto vorbereiten</a>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Ist Klarna dasselbe wie ein Zahlungsdienstleister?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nicht ganz. Mollie leitet eine Zahlung durch; Klarna gewährt dem Kunden einen Aufschub und tritt Ihnen gegenüber selbst als Schuldner auf. Ab dem Verkauf richtet sich Ihre Forderung gegen Klarna, nicht mehr gegen den Kunden.</p></div>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Wie buche ich eine Rücksendung, die nach der Auszahlung kommt?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Als Minderung des Klarna-Kontos, nicht als neue Ausgabe. Klarna verrechnet den Betrag mit der nächsten Abrechnung. Wer das als Aufwand bucht, weist am Jahresende Kosten aus, die nie entstanden sind.</p></div>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – dasselbe Cloud-Produkt. Viele Anleitungen und Foreneinträge nutzen weiter den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten.</p></div>
+                <a href="../shopware-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Shopware mit Lexware verbinden</a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 </body>
 

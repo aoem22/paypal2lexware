@@ -31,7 +31,7 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/deutsche-bank/">
-    <meta property="article:modified_time" content="2026-03-09">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Deutsche Bank CSV in Lexware importieren – In 3 Schritten | Bank2Lexware">
     <meta name="twitter:description"
@@ -40,106 +40,136 @@
 
     <!-- Structured Data -->
     <script type="application/ld+json">
-    [
+[
         {
-            "@context": "https://schema.org",
-            "@type": "WebApplication",
-            "name": "DeutscheBank2Lexware Konverter",
-            "url": "https://www.bank2lexware.de/deutsche-bank/",
-            "applicationCategory": "BusinessApplication",
-            "operatingSystem": "Any",
-            "description": "Lokales Tool zum Konvertieren von Deutsche-Bank-CSV-Exporten in Lexware-kompatible CSV-Dateien.",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "EUR"
-            },
-            "featureList": [
-                "CSV Konvertierung",
-                "Automatische Datumsformatierung",
-                "Betrags-Splitting (Soll/Haben)",
-                "Lokale Verarbeitung"
-            ],
-            "author": {
-                "@type": "Person",
-                "name": "Alan Özalp"
-            }
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Ist das Tool wirklich kostenlos?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Ja, das Tool ist komplett kostenlos und Open Source. Es gibt keine versteckten Kosten oder Abos."
-                    }
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "DeutscheBank2Lexware Konverter",
+                "url": "https://www.bank2lexware.de/deutsche-bank/",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Any",
+                "description": "Lokales Tool zum Konvertieren von Deutsche-Bank-CSV-Exporten in Lexware-kompatible CSV-Dateien.",
+                "offers": {
+                        "@type": "Offer",
+                        "price": "0",
+                        "priceCurrency": "EUR"
                 },
-                {
-                    "@type": "Question",
-                    "name": "Werden meine Daten gespeichert?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Nein. Die Verarbeitung erfolgt zu 100% lokal in Ihrem Browser. Ihre Finanzdaten verlassen niemals Ihren Computer."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Welches Format benötigt Lexware?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Lexware benötigt ein spezifisches CSV-Format mit Datum, Auftraggeber/Empfänger, Verwendungszweck und Beträgen. Dieses Tool erstellt genau dieses Format automatisch aus Ihrem Deutsche Bank-Export."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Wie exportiere ich Deutsche Bank Umsätze als CSV?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Loggen Sie sich ins Deutsche Bank Online-Banking ein, gehen Sie zu Umsätze, wählen Sie den Zeitraum und klicken Sie auf CSV-Export."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Warum werden manche Zeilen übersprungen?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Zeilen ohne Verwendungszweck oder ohne Betrag werden übersprungen, da Lexware diese Pflichtfelder erfordert."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Wird das US-Datumsformat automatisch konvertiert?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Ja, das Tool erkennt das US-Format (M/D/YYYY) der Deutsche Bank CSV und wandelt es automatisch ins deutsche Format (DD.MM.YYYY) für Lexware um."
-                    }
+                "featureList": [
+                        "CSV Konvertierung",
+                        "Automatische Datumsformatierung",
+                        "Betrags-Splitting (Soll/Haben)",
+                        "Lokale Verarbeitung"
+                ],
+                "author": {
+                        "@type": "Person",
+                        "name": "Alan Özalp"
                 }
-            ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Bank2Lexware", "item": "https://www.bank2lexware.de/" },
-                { "@type": "ListItem", "position": 2, "name": "Deutsche Bank CSV importieren", "item": "https://www.bank2lexware.de/deutsche-bank/" }
-            ]
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Ist das Tool wirklich kostenlos?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja, das Tool ist komplett kostenlos und Open Source. Es gibt keine versteckten Kosten oder Abos."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Werden meine Daten gespeichert?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Nein. Die Verarbeitung erfolgt zu 100% lokal in Ihrem Browser. Ihre Finanzdaten verlassen niemals Ihren Computer."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welches Format benötigt Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Lexware benötigt ein spezifisches CSV-Format mit Datum, Auftraggeber/Empfänger, Verwendungszweck und Beträgen. Dieses Tool erstellt genau dieses Format automatisch aus Ihrem Deutsche Bank-Export."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie exportiere ich Deutsche Bank Umsätze als CSV?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Loggen Sie sich ins Deutsche Bank Online-Banking ein, gehen Sie zu Umsätze, wählen Sie den Zeitraum und klicken Sie auf CSV-Export."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum werden manche Zeilen übersprungen?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Zeilen ohne Verwendungszweck oder ohne Betrag werden übersprungen, da Lexware diese Pflichtfelder erfordert."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wird das US-Datumsformat automatisch konvertiert?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja, das Tool erkennt das US-Format (M/D/YYYY) der Deutsche Bank CSV und wandelt es automatisch ins deutsche Format (DD.MM.YYYY) für Lexware um."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen und Foreneinträge nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung und Lexware Financial Office. Die hier erzeugte CSV-Datei funktioniert mit beiden."
+                                }
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            "name": "Deutsche Bank CSV in Lexware importieren",
-            "description": "So importieren Sie Deutsche Bank Kontoauszüge in Lexware.",
-            "step": [
-                { "@type": "HowToStep", "name": "CSV exportieren", "text": "Im Deutsche Bank Online-Banking unter Umsätze den gewünschten Zeitraum wählen und als CSV exportieren." },
-                { "@type": "HowToStep", "name": "Datei konvertieren", "text": "Die CSV-Datei in den Bank2Lexware Deutsche-Bank-Konverter ziehen – Datum und Beträge werden automatisch angepasst." },
-                { "@type": "HowToStep", "name": "In Lexware importieren", "text": "Die erzeugte Lexware-CSV herunterladen und über den CSV-Import in Lexware einspielen." }
-            ]
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Deutsche Bank CSV importieren",
+                                "item": "https://www.bank2lexware.de/deutsche-bank/"
+                        }
+                ]
+        },
+        {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Deutsche Bank CSV in Lexware importieren",
+                "description": "So importieren Sie Deutsche Bank Kontoauszüge in Lexware.",
+                "step": [
+                        {
+                                "@type": "HowToStep",
+                                "name": "CSV exportieren",
+                                "text": "Im Deutsche Bank Online-Banking unter Umsätze den gewünschten Zeitraum wählen und als CSV exportieren."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Datei konvertieren",
+                                "text": "Die CSV-Datei in den Bank2Lexware Deutsche-Bank-Konverter ziehen – Datum und Beträge werden automatisch angepasst."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "In Lexware importieren",
+                                "text": "Die erzeugte Lexware-CSV herunterladen und über den CSV-Import in Lexware einspielen."
+                        }
+                ]
         }
-    ]
-    </script>
+]
+</script>
 
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
@@ -380,6 +410,10 @@
                     <p class="text-sm text-gray-600">Ja, das Tool erkennt das US-Format (M/D/YYYY) der Deutsche Bank
                         CSV und wandelt es automatisch ins deutsche Format (DD.MM.YYYY) für Lexware um.</p>
                 </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <h3 class="font-bold text-gray-800 mb-2">Heißt es lexoffice oder Lexware Office?</h3>
+                    <p class="text-sm text-gray-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen und Foreneinträge nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung und Lexware Financial Office. Die hier erzeugte CSV-Datei funktioniert mit beiden.</p>
+                </div>
             </div>
         </section>
 
@@ -456,6 +490,13 @@
             </div>
         </footer>
 
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 
     <script>

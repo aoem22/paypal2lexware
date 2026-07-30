@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="light dark">
     <title>Etsy Umsätze in Lexware verbuchen – Gebühren &amp; CSV | Bank2Lexware</title>
     <meta name="description"
-        content="Etsy-Umsätze, Gebühren, Zahlungsabwicklung und Auszahlungen für Lexware vorbereiten. CSV-Workflow für Shop-Buchhaltung und Nachimporte.">
+        content="Etsy-Umsätze in Lexware Office (früher lexoffice) verbuchen: Einstell-, Transaktions- und Zahlungsgebühren trennen und Auszahlungen sauber abstimmen.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -28,50 +28,132 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/etsy-lexware/">
-    <meta property="article:modified_time" content="2026-05-10">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
 
     <script type="application/ld+json">
-    [
+[
         {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "Etsy Umsätze in Lexware verbuchen",
-            "url": "https://www.bank2lexware.de/etsy-lexware/",
-            "description": "Praxisseite für Etsy-Verkäufe, Gebühren und Zahlungsabwicklung in Lexware.",
-            "isPartOf": { "@type": "WebSite", "name": "Bank2Lexware", "url": "https://www.bank2lexware.de/" }
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": "Etsy Umsätze in Lexware verbuchen",
+                "url": "https://www.bank2lexware.de/etsy-lexware/",
+                "description": "Etsy-Umsätze in Lexware Office (früher lexoffice) verbuchen: Einstell-, Transaktions- und Zahlungsgebühren trennen und Auszahlungen sauber abstimmen.",
+                "isPartOf": {
+                        "@type": "WebSite",
+                        "name": "Bank2Lexware",
+                        "url": "https://www.bank2lexware.de/"
+                }
         },
         {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                { "@type": "Question", "name": "Wie verbuche ich Etsy-Umsätze in Lexware?", "acceptedAnswer": { "@type": "Answer", "text": "Etsy-Umsätze sollten mit Gebühren, Erstattungen und Auszahlungen getrennt vorbereitet werden. Häufig ist ein monatlicher Sammelbeleg sinnvoll." } },
-                { "@type": "Question", "name": "Welche Etsy-Gebühren muss ich prüfen?", "acceptedAnswer": { "@type": "Answer", "text": "Wichtig sind Transaktionsgebühren, Zahlungsbearbeitungsgebühren, Listing-Gebühren, Versandpositionen, Werbekosten und Erstattungen." } },
-                { "@type": "Question", "name": "Warum ist die Etsy-Auszahlung nicht genug?", "acceptedAnswer": { "@type": "Answer", "text": "Die Auszahlung ist saldiert. Für Lexware müssen Erlöse und Kosten getrennt nachvollziehbar bleiben." } },
-                { "@type": "Question", "name": "Gibt es einen fertigen Etsy-Konverter?", "acceptedAnswer": { "@type": "Answer", "text": "Bank2Lexware beschreibt hier den Workflow. Ein konkretes Etsy-Exportformat kann mit anonymisierter Beispieldatei angefragt werden." } }
-            ]
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Wie verbuche ich Etsy-Umsätze in Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Etsy-Umsätze sollten mit Gebühren, Erstattungen und Auszahlungen getrennt vorbereitet werden. Häufig ist ein monatlicher Sammelbeleg sinnvoll."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welche Etsy-Gebühren muss ich prüfen?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Wichtig sind Transaktionsgebühren, Zahlungsbearbeitungsgebühren, Listing-Gebühren, Versandpositionen, Werbekosten und Erstattungen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum ist die Etsy-Auszahlung nicht genug?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Die Auszahlung ist saldiert. Für Lexware müssen Erlöse und Kosten getrennt nachvollziehbar bleiben."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Gibt es einen fertigen Etsy-Konverter?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Bank2Lexware beschreibt hier den Workflow. Ein konkretes Etsy-Exportformat kann mit anonymisierter Beispieldatei angefragt werden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Muss ich jede Etsy-Gebühr einzeln buchen?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Nein. Eine Summe je Abrechnungszeitraum auf einem Gebührenkonto genügt, solange der Etsy-Bericht als Beleg die Aufschlüsselung nach Einstell-, Transaktions- und Zahlungsgebühr enthält. Einzelbuchungen bringen nur bei sehr geringem Volumen einen Mehrwert."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie behandle ich Etsy-Verkäufe in Fremdwährung?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Mit dem Kurs am Tag der Leistung, nicht dem Kurs, zu dem Etsy später umrechnet. Die Differenz ist ein Kursgewinn oder -verlust und gehört auf ein eigenes Konto. Läuft sie in den Erlös, schwankt Ihr ausgewiesener Umsatz mit dem Wechselkurs."
+                                }
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Bank2Lexware", "item": "https://www.bank2lexware.de/" },
-                { "@type": "ListItem", "position": 2, "name": "Etsy in Lexware", "item": "https://www.bank2lexware.de/etsy-lexware/" }
-            ]
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Etsy in Lexware",
+                                "item": "https://www.bank2lexware.de/etsy-lexware/"
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            "name": "Etsy-Abrechnung für Lexware vorbereiten",
-            "step": [
-                { "@type": "HowToStep", "name": "Monat wählen", "text": "Etsy-Daten pro Monat oder Auszahlungszeitraum sichern." },
-                { "@type": "HowToStep", "name": "Shop-Berichte exportieren", "text": "Umsätze, Gebühren, Erstattungen und Auszahlungen aus Etsy exportieren." },
-                { "@type": "HowToStep", "name": "Positionen trennen", "text": "Erlöse, Etsy-Gebühren und Refunds separat vorbereiten." },
-                { "@type": "HowToStep", "name": "Lexware abgleichen", "text": "Sammelbelege mit Bankauszahlungen und Etsy-Berichten abstimmen." }
-            ]
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Etsy-Abrechnung für Lexware vorbereiten",
+                "step": [
+                        {
+                                "@type": "HowToStep",
+                                "name": "Monat wählen",
+                                "text": "Etsy-Daten pro Monat oder Auszahlungszeitraum sichern."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Shop-Berichte exportieren",
+                                "text": "Umsätze, Gebühren, Erstattungen und Auszahlungen aus Etsy exportieren."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Positionen trennen",
+                                "text": "Erlöse, Etsy-Gebühren und Refunds separat vorbereiten."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Lexware abgleichen",
+                                "text": "Sammelbelege mit Bankauszahlungen und Etsy-Berichten abstimmen."
+                        }
+                ]
         }
-    ]
-    </script>
+]
+</script>
 
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
@@ -103,8 +185,7 @@
 
         <section class="grid gap-4 md:grid-cols-2">
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-bold text-slate-900">Suchintention</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">Typische Keywords sind Etsy Lexware, Etsy Gebühren buchen, Etsy CSV Lexware und Etsy mit Lexware verbinden.</p>
+                <h2 class="text-lg font-bold text-slate-900">Wann Sie diese Seite brauchen</h2> <p class="mt-3 text-sm leading-7 text-slate-600">Etsy zieht gleich mehrere kleine Gebühren pro Verkauf ein – und wenn Sie in Fremdwährung verkaufen, kommt eine Umrechnung dazu, die den Abgleich zusätzlich verschiebt.</p>
             </article>
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 class="text-lg font-bold text-slate-900">Buchhaltungsproblem</h2>
@@ -133,6 +214,20 @@
         </section>
 
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Etsys Gebühren sind viele kleine, nicht eine große</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Der Unterschied zu anderen Marktplätzen liegt weniger in der Höhe als in der Zahl der Posten. An einem einzigen Verkauf hängen typischerweise mehrere getrennte Gebühren, die auch getrennt im Abrechnungsbericht stehen:</p>
+            <div class="mt-6 grid gap-4 md:grid-cols-3">
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">Einstellgebühr</h4><p class="mt-2 text-sm leading-7 text-slate-600">Fällt je Artikel beim Einstellen und beim Verlängern an.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">Transaktionsgebühr</h4><p class="mt-2 text-sm leading-7 text-slate-600">Prozentual auf den Verkaufspreis inklusive Versand.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">Zahlungsgebühr</h4><p class="mt-2 text-sm leading-7 text-slate-600">Für die Abwicklung über Etsy Payments.</p></article>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Dazu kommen bei aktivierter Werbung noch Anzeigenkosten. Für die Buchhaltung ist es unpraktisch, jeden dieser Posten einzeln zu buchen – sinnvoller ist eine Summe je Abrechnungszeitraum auf einem Gebührenkonto, solange der Bericht die Aufschlüsselung als Beleg trägt.</p>
+            <h3 class="mt-8 text-lg font-bold text-slate-900">Fremdwährung verschiebt den Abgleich</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Verkaufen Sie in einer anderen Währung als Ihr Bankkonto führt, rechnet Etsy vor der Auszahlung um. Für die Buchhaltung gilt: Maßgeblich ist der Kurs am Tag der Leistung, nicht der Kurs, zu dem Etsy später umrechnet. Die Differenz zwischen beiden ist ein Kursgewinn oder -verlust und gehört auf ein eigenes Konto – sie darf weder den Umsatz erhöhen noch die Gebühren verfälschen.</p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Wer diese Differenz in den Erlös laufen lässt, bekommt einen Umsatz, der von Monat zu Monat mit dem Wechselkurs schwankt, ohne dass sich am Geschäft etwas geändert hätte.</p>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
             <h2 class="text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
             <div class="mt-6 space-y-4">
                 <div>
@@ -151,7 +246,8 @@
                     <h3 class="font-bold text-slate-900">Gibt es einen fertigen Etsy-Konverter?</h3>
                     <p class="mt-2 text-sm leading-7 text-slate-600">Bank2Lexware beschreibt hier den Workflow. Ein konkretes Etsy-Exportformat kann mit anonymisierter Beispieldatei angefragt werden.</p>
                 </div>
-            </div>
+            
+                <div><h3 class="font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden.</p></div></div>
         </section>
 
         <section class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
@@ -161,8 +257,18 @@
                 <a href="../ebay-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">eBay-Umsätze in Lexware verbuchen</a>
                 <a href="../stripe/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">Stripe-Gebühren in Lexware buchen</a>
                 <a href="../fehlende-umsaetze-lexware-importieren/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">Fehlende Umsätze nachimportieren</a>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Muss ich jede Etsy-Gebühr einzeln buchen?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nein. Eine Summe je Abrechnungszeitraum auf einem Gebührenkonto genügt, solange der Etsy-Bericht als Beleg die Aufschlüsselung nach Einstell-, Transaktions- und Zahlungsgebühr enthält. Einzelbuchungen bringen nur bei sehr geringem Volumen einen Mehrwert.</p></div>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Wie behandle ich Etsy-Verkäufe in Fremdwährung?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Mit dem Kurs am Tag der Leistung, nicht dem Kurs, zu dem Etsy später umrechnet. Die Differenz ist ein Kursgewinn oder -verlust und gehört auf ein eigenes Konto. Läuft sie in den Erlös, schwankt Ihr ausgewiesener Umsatz mit dem Wechselkurs.</p></div>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – dasselbe Cloud-Produkt. Viele Anleitungen und Foreneinträge nutzen weiter den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten.</p></div>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 </body>
 

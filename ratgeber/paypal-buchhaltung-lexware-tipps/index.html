@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="light dark">
     <title>PayPal Buchhaltung: 5 Tipps für Lexware-Nutzer | Bank2Lexware</title>
     <meta name="description"
-        content="PayPal-Umsätze sauber in Lexware verbuchen. 5 Praxis-Tipps zu Gebühren, Fremdwährungen, Rückerstattungen & CSV-Import. Kostenloser Ratgeber!">
+        content="PayPal-Buchhaltung für Lexware und Lexware Office (früher lexoffice): 5 Praxistipps zu Gebühren, Fremdwährung, Rückerstattungen und Saldenabstimmung.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -30,7 +30,7 @@
     <meta property="og:image" content="https://www.bank2lexware.de/assets/og/paypal.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="article:modified_time" content="2026-03-09">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PayPal Buchhaltung: 5 Tipps für Lexware-Nutzer | Bank2Lexware">
     <meta name="twitter:description"
@@ -38,75 +38,105 @@
     <meta name="twitter:image" content="https://www.bank2lexware.de/assets/og/paypal.jpg">
 
     <script type="application/ld+json">
-    [
+[
         {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": "PayPal Buchhaltung: 5 Tipps für Lexware-Nutzer",
-            "description": "PayPal-Umsätze sauber in Lexware verbuchen. 5 Praxis-Tipps zu Gebühren, Fremdwährungen, Rückerstattungen und CSV-Import.",
-            "author": { "@type": "Person", "name": "Alan Özalp" },
-            "datePublished": "2026-03-09",
-            "dateModified": "2026-03-09",
-            "publisher": { "@type": "Organization", "name": "Bank2Lexware", "url": "https://www.bank2lexware.de/" },
-            "mainEntityOfPage": "https://www.bank2lexware.de/ratgeber/paypal-buchhaltung-lexware-tipps/"
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": "PayPal Buchhaltung: 5 Tipps für Lexware-Nutzer",
+                "description": "PayPal-Umsätze sauber in Lexware verbuchen. 5 Praxis-Tipps zu Gebühren, Fremdwährungen, Rückerstattungen und CSV-Import.",
+                "author": {
+                        "@type": "Person",
+                        "name": "Alan Özalp"
+                },
+                "datePublished": "2026-03-09",
+                "dateModified": "2026-03-09",
+                "publisher": {
+                        "@type": "Organization",
+                        "name": "Bank2Lexware",
+                        "url": "https://www.bank2lexware.de/"
+                },
+                "mainEntityOfPage": "https://www.bank2lexware.de/ratgeber/paypal-buchhaltung-lexware-tipps/"
         },
         {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Wie verbuche ich PayPal-Gebühren in Lexware?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "PayPal-Gebühren sollten als separate Buchung auf ein Aufwandskonto (z. B. 4970 'Nebenkosten des Geldverkehrs') verbucht werden. Bank2Lexware trennt Bruttobetrag und Gebühren automatisch in der CSV-Ausgabe."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Wie gehe ich mit PayPal-Fremdwährungen in Lexware um?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Fremdwährungszahlungen werden von PayPal automatisch in EUR umgerechnet. Für die Buchhaltung in Lexware verwenden Sie den EUR-Betrag aus dem PayPal-Export. Kursdifferenzen buchen Sie auf 2150 (Kursgewinne) oder 2160 (Kursverluste)."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Werden PayPal-Rückerstattungen automatisch erkannt?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Bank2Lexware übernimmt Rückerstattungen als positive Beträge in der CSV-Datei. In Lexware erscheinen sie dann korrekt als Gutschrift. Die ursprüngliche Buchung wird dadurch nicht automatisch storniert."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Brauche ich für PayPal ein separates Konto in Lexware?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Ja, es empfiehlt sich ein eigenes Bankkonto (z. B. als Offline-Konto) in Lexware für PayPal. So bleiben die Zahlungsströme klar getrennt und die Abstimmung ist einfacher."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Wie oft sollte ich PayPal-Umsätze in Lexware importieren?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Idealerweise monatlich, spätestens quartalsweise. Je länger der Zeitraum, desto aufwändiger wird die Abstimmung. Bei hohem Transaktionsvolumen empfiehlt sich ein wöchentlicher Import."
-                    }
-                }
-            ]
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Wie verbuche ich PayPal-Gebühren in Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "PayPal-Gebühren sollten als separate Buchung auf ein Aufwandskonto (z. B. 4970 'Nebenkosten des Geldverkehrs') verbucht werden. Bank2Lexware trennt Bruttobetrag und Gebühren automatisch in der CSV-Ausgabe."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie gehe ich mit PayPal-Fremdwährungen in Lexware um?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Fremdwährungszahlungen werden von PayPal automatisch in EUR umgerechnet. Für die Buchhaltung in Lexware verwenden Sie den EUR-Betrag aus dem PayPal-Export. Kursdifferenzen buchen Sie auf 2150 (Kursgewinne) oder 2160 (Kursverluste)."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Werden PayPal-Rückerstattungen automatisch erkannt?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Bank2Lexware übernimmt Rückerstattungen als positive Beträge in der CSV-Datei. In Lexware erscheinen sie dann korrekt als Gutschrift. Die ursprüngliche Buchung wird dadurch nicht automatisch storniert."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Brauche ich für PayPal ein separates Konto in Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja, es empfiehlt sich ein eigenes Bankkonto (z. B. als Offline-Konto) in Lexware für PayPal. So bleiben die Zahlungsströme klar getrennt und die Abstimmung ist einfacher."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie oft sollte ich PayPal-Umsätze in Lexware importieren?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Idealerweise monatlich, spätestens quartalsweise. Je länger der Zeitraum, desto aufwändiger wird die Abstimmung. Bei hohem Transaktionsvolumen empfiehlt sich ein wöchentlicher Import."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden."
+                                }
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Bank2Lexware", "item": "https://www.bank2lexware.de/" },
-                { "@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://www.bank2lexware.de/ratgeber/" },
-                { "@type": "ListItem", "position": 3, "name": "PayPal Buchhaltung Tipps", "item": "https://www.bank2lexware.de/ratgeber/paypal-buchhaltung-lexware-tipps/" }
-            ]
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Ratgeber",
+                                "item": "https://www.bank2lexware.de/ratgeber/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 3,
+                                "name": "PayPal Buchhaltung Tipps",
+                                "item": "https://www.bank2lexware.de/ratgeber/paypal-buchhaltung-lexware-tipps/"
+                        }
+                ]
         }
-    ]
-    </script>
+]
+</script>
 
     <link rel="stylesheet" href="../../shared/styles.css">
 
@@ -309,7 +339,8 @@
                         wird die Abstimmung.
                     </p>
                 </article>
-            </div>
+            
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden.</p></article></div>
         </section>
 
         <section class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
@@ -329,6 +360,13 @@
                 </a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
     <script src="../../shared/live-chat.js" defer></script>
 </body>

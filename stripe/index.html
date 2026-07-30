@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="light dark">
     <title>Stripe in Lexware importieren – Gebühren & Rechnungen | Bank2Lexware</title>
     <meta name="description"
-        content="Stripe-Gebühren, Payouts und Shopify Payments für Lexware vorbereiten. Praxisleitfaden für CSV-Import, Sammelbelege, Gebühren und Rückerstattungen.">
+        content="Stripe-Gebühren, Payouts und Shopify Payments für Lexware Office (früher lexoffice) vorbereiten. Praxisleitfaden für CSV-Import, Sammelbelege, Gebühren und Rückerstattungen.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -30,7 +30,7 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/stripe/">
-    <meta property="article:modified_time" content="2026-05-10">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Stripe in Lexware importieren – Gebühren & Rechnungen | Bank2Lexware">
     <meta name="twitter:description"
@@ -38,87 +38,121 @@
     <meta name="twitter:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
 
     <script type="application/ld+json">
-    [
+[
         {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "Stripe in Lexware importieren",
-            "url": "https://www.bank2lexware.de/stripe/",
-            "description": "Praxisseite für Stripe-Gebühren, Payouts und Shopify Payments in Lexware Office.",
-            "isPartOf": {
-                "@type": "WebSite",
-                "name": "Bank2Lexware",
-                "url": "https://www.bank2lexware.de/"
-            }
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Kann ich Stripe direkt in Lexware importieren?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Stripe-Daten lassen sich je nach Workflow über CSV-Auswertungen, Sammelbelege oder einen API-Sync für Lexware vorbereiten. Bank2Lexware hilft vor allem bei CSV-basierten Gebühren- und Payout-Workflows."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Welche Stripe-Dateien sind für Lexware wichtig?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Für Gebühren und Auszahlungen sind vor allem Stripe Payouts, Balance Transactions und Exportdateien mit Datum, Gebühren, Auszahlungsbetrag und Währung relevant."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Wie buche ich Stripe-Gebühren in Lexware?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Stripe-Gebühren sollten nicht mit dem Umsatz verrechnet werden, sondern als eigene Aufwandszeile oder eigener Beleg nachvollziehbar bleiben."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Ist Shopify Payments dasselbe Problem wie Stripe?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "In vielen Shopify-Setups entstehen ähnliche Buchhaltungsfragen: Umsätze werden in Shopify ausgewertet, Gebühren und Auszahlungen kommen über Shopify Payments beziehungsweise Stripe-nahe Zahlungsdaten."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Werden meine Stripe-Daten hochgeladen?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Die Bank2Lexware-Browsertools verarbeiten CSV-Dateien lokal im Browser. Die Dateien verlassen den Rechner nicht."
-                    }
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": "Stripe in Lexware importieren",
+                "url": "https://www.bank2lexware.de/stripe/",
+                "description": "Stripe-Gebühren, Payouts und Shopify Payments für Lexware Office (früher lexoffice) vorbereiten. Praxisleitfaden für CSV-Import, Sammelbelege, Gebühren und Rückerstattungen.",
+                "isPartOf": {
+                        "@type": "WebSite",
+                        "name": "Bank2Lexware",
+                        "url": "https://www.bank2lexware.de/"
                 }
-            ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Bank2Lexware", "item": "https://www.bank2lexware.de/" },
-                { "@type": "ListItem", "position": 2, "name": "Stripe in Lexware", "item": "https://www.bank2lexware.de/stripe/" }
-            ]
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Kann ich Stripe direkt in Lexware importieren?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Stripe-Daten lassen sich je nach Workflow über CSV-Auswertungen, Sammelbelege oder einen API-Sync für Lexware vorbereiten. Bank2Lexware hilft vor allem bei CSV-basierten Gebühren- und Payout-Workflows."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welche Stripe-Dateien sind für Lexware wichtig?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Für Gebühren und Auszahlungen sind vor allem Stripe Payouts, Balance Transactions und Exportdateien mit Datum, Gebühren, Auszahlungsbetrag und Währung relevant."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie buche ich Stripe-Gebühren in Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Stripe-Gebühren sollten nicht mit dem Umsatz verrechnet werden, sondern als eigene Aufwandszeile oder eigener Beleg nachvollziehbar bleiben."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Ist Shopify Payments dasselbe Problem wie Stripe?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "In vielen Shopify-Setups entstehen ähnliche Buchhaltungsfragen: Umsätze werden in Shopify ausgewertet, Gebühren und Auszahlungen kommen über Shopify Payments beziehungsweise Stripe-nahe Zahlungsdaten."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Werden meine Stripe-Daten hochgeladen?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Die Bank2Lexware-Browsertools verarbeiten CSV-Dateien lokal im Browser. Die Dateien verlassen den Rechner nicht."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden."
+                                }
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            "name": "Stripe-Gebühren für Lexware vorbereiten",
-            "description": "So bereiten Sie Stripe-Payouts und Gebühren nachvollziehbar für Lexware Office vor.",
-            "step": [
-                { "@type": "HowToStep", "name": "Zeitraum festlegen", "text": "Wählen Sie den Monat oder Abrechnungszeitraum, der in Lexware nachvollziehbar gebucht werden soll." },
-                { "@type": "HowToStep", "name": "Stripe-Daten exportieren", "text": "Exportieren Sie Payouts oder Balance Transactions aus Stripe mit Datum, Gebühren, Betrag und Währung." },
-                { "@type": "HowToStep", "name": "Umsätze und Gebühren trennen", "text": "Halten Sie Bruttoumsätze, Rückerstattungen und Stripe-Gebühren getrennt, damit Lexware keine gemischten Sammelbuchungen bekommt." },
-                { "@type": "HowToStep", "name": "Belege in Lexware erfassen", "text": "Erfassen Sie die vorbereiteten Gebühren- und Umsatzsummen als nachvollziehbare Belege oder CSV-Importe in Lexware." }
-            ]
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Stripe in Lexware",
+                                "item": "https://www.bank2lexware.de/stripe/"
+                        }
+                ]
+        },
+        {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Stripe-Gebühren für Lexware vorbereiten",
+                "description": "So bereiten Sie Stripe-Payouts und Gebühren nachvollziehbar für Lexware Office vor.",
+                "step": [
+                        {
+                                "@type": "HowToStep",
+                                "name": "Zeitraum festlegen",
+                                "text": "Wählen Sie den Monat oder Abrechnungszeitraum, der in Lexware nachvollziehbar gebucht werden soll."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Stripe-Daten exportieren",
+                                "text": "Exportieren Sie Payouts oder Balance Transactions aus Stripe mit Datum, Gebühren, Betrag und Währung."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Umsätze und Gebühren trennen",
+                                "text": "Halten Sie Bruttoumsätze, Rückerstattungen und Stripe-Gebühren getrennt, damit Lexware keine gemischten Sammelbuchungen bekommt."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Belege in Lexware erfassen",
+                                "text": "Erfassen Sie die vorbereiteten Gebühren- und Umsatzsummen als nachvollziehbare Belege oder CSV-Importe in Lexware."
+                        }
+                ]
         }
-    ]
-    </script>
+]
+</script>
 
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
@@ -253,10 +287,13 @@
                     </p>
                 </article>
                 <article>
-                    <h3 class="text-base font-bold text-slate-900">Welche Suchbegriffe passen zu diesem Workflow?</h3>
+                    <h3 class="text-base font-bold text-slate-900">Warum weicht mein Stripe-Saldo vom Bankkonto ab?</h3>
                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                        Typische Begriffe sind Stripe Lexware, Stripe Gebühren Lexware, Stripe Payouts buchen,
-                        Shopify Payments Lexware und Stripe in Lexware importieren.
+                        Weil Stripe Ihr Geld erst sammelt und dann mit Verzögerung auszahlt – typischerweise
+                        mehrere Tage. Zum Monatsende steht deshalb fast immer ein Betrag im Stripe-Saldo, der noch
+                        nicht auf dem Bankkonto ist. Das ist kein Fehler, sondern gehört als offene Forderung auf
+                        ein Verrechnungskonto. Führen Sie Stripe in Lexware als eigenes Konto, dann zeigt dessen
+                        Saldo genau diesen unterwegs befindlichen Betrag.
                     </p>
                 </article>
                 <article>
@@ -266,7 +303,13 @@
                         Für kleinere Shops und Monatsabschlüsse reicht oft ein sauberer CSV- und Sammelbeleg-Workflow.
                     </p>
                 </article>
-            </div>
+            
+                <article><h3 class="text-base font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Kann ich Stripe direkt in Lexware importieren?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Stripe-Daten lassen sich je nach Workflow über CSV-Auswertungen, Sammelbelege oder einen API-Sync für Lexware vorbereiten. Bank2Lexware hilft vor allem bei CSV-basierten Gebühren- und Payout-Workflows.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Welche Stripe-Dateien sind für Lexware wichtig?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Für Gebühren und Auszahlungen sind vor allem Stripe Payouts, Balance Transactions und Exportdateien mit Datum, Gebühren, Auszahlungsbetrag und Währung relevant.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Wie buche ich Stripe-Gebühren in Lexware?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Stripe-Gebühren sollten nicht mit dem Umsatz verrechnet werden, sondern als eigene Aufwandszeile oder eigener Beleg nachvollziehbar bleiben.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Ist Shopify Payments dasselbe Problem wie Stripe?</h3><p class="mt-2 text-sm leading-7 text-slate-600">In vielen Shopify-Setups entstehen ähnliche Buchhaltungsfragen: Umsätze werden in Shopify ausgewertet, Gebühren und Auszahlungen kommen über Shopify Payments beziehungsweise Stripe-nahe Zahlungsdaten.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Werden meine Stripe-Daten hochgeladen?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Die Bank2Lexware-Browsertools verarbeiten CSV-Dateien lokal im Browser. Die Dateien verlassen den Rechner nicht.</p></article></div>
         </section>
 
         <section class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
@@ -290,8 +333,16 @@
                 <a href="../amazon-lexware/" class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#635BFF]/30 hover:bg-indigo-50/20">
                     <span>Amazon FBA in Lexware verbuchen</span>
                 </a>
+                <a href="../shopware-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Shopware mit Lexware verbinden</a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 </body>
 

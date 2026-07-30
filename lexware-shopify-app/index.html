@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>Lexware Shopify App – Integration, Grenzen &amp; Gebühren | Bank2Lexware</title>
-    <meta name="description" content="Lexware Shopify App und Shopify-Integration verstehen: Rechnungen, Payments, Stripe-Gebühren, Sammelbelege und Bankabgleich.">
+    <title>Lexware Office / lexoffice Shopify App – Integration & Grenzen | Bank2Lexware</title>
+    <meta name="description" content="Shopify mit Lexware Office (früher lexoffice) verbinden: Was die Shopify-Integration übernimmt, was nicht – und wie Sie Payments, Gebühren und Payouts sauber nachbuchen.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -17,15 +17,15 @@
     <link rel="alternate" hreflang="x-default" href="https://www.bank2lexware.de/lexware-shopify-app/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💶</text></svg>">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Lexware Shopify App – Integration, Grenzen &amp; Gebühren | Bank2Lexware">
-    <meta property="og:description" content="Lexware Shopify App und Shopify-Integration verstehen: Rechnungen, Payments, Stripe-Gebühren, Sammelbelege und Bankabgleich.">
+    <meta property="og:title" content="Lexware Office / lexoffice Shopify App – Integration & Grenzen | Bank2Lexware">
+    <meta property="og:description" content="Shopify mit Lexware Office (früher lexoffice) verbinden: Was die Shopify-Integration übernimmt, was nicht – und wie Sie Payments, Gebühren und Payouts sauber nachbuchen.">
     <meta property="og:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/lexware-shopify-app/">
-    <meta property="article:modified_time" content="2026-05-10">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
 [
@@ -34,7 +34,7 @@
                 "@type": "WebPage",
                 "name": "Lexware Shopify App richtig einordnen",
                 "url": "https://www.bank2lexware.de/lexware-shopify-app/",
-                "description": "Lexware Shopify App und Shopify-Integration verstehen: Rechnungen, Payments, Stripe-Gebühren, Sammelbelege und Bankabgleich.",
+                "description": "Shopify mit Lexware Office (früher lexoffice) verbinden: Was die Shopify-Integration übernimmt, was nicht – und wie Sie Payments, Gebühren und Payouts sauber nachbuchen.",
                 "isPartOf": {
                         "@type": "WebSite",
                         "name": "Bank2Lexware",
@@ -67,6 +67,30 @@
                                 "acceptedAnswer": {
                                         "@type": "Answer",
                                         "text": "Bei Sammelbelegen, Payout-Gebühren und CSV-basierten Kontroll- oder Nachimport-Workflows."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es jetzt lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Es ist dasselbe Produkt: lexoffice wurde in Lexware Office umbenannt. Ältere Anleitungen, Foreneinträge und Plugin-Bezeichnungen nutzen weiterhin den Namen lexoffice – gemeint ist die gleiche Cloud-Buchhaltung. Davon zu unterscheiden ist die klassische Desktop-Software Lexware buchhaltung, die andere Importformate erwartet."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Brauche ich Einzelbuchungen oder reicht ein Sammelbeleg?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Für den Bankabgleich reicht ein Sammelbeleg je Auszahlung und ist deutlich pflegeleichter. Einzelbuchungen sind nur nötig, wenn Sie Umsätze pro Rechnung auswerten oder OSS-relevante Verkäufe nach Ländern trennen müssen – dann bilden Sie den Sammelbeleg zusätzlich nach Steuersätzen und Regionen ab."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Was passiert mit Rückerstattungen aus einem früheren Zeitraum?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Sie mindern die Auszahlung des Zeitraums, in dem sie ausgezahlt werden – nicht den ursprünglichen Umsatzmonat. Deshalb weicht die Summe der Rechnungen eines Monats fast immer von der Summe der Bankgutschriften ab. Buchen Sie die Erstattung im Sammelbeleg der betroffenen Auszahlung, dann bleibt der Abgleich stimmig."
                                 }
                         }
                 ]
@@ -117,7 +141,7 @@
                 ]
         }
 ]
-    </script>
+</script>
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
 
@@ -135,7 +159,7 @@
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-12">
             <p class="text-sm font-semibold uppercase tracking-[0.22em] text-[#003087]">Lexware Shopify App</p>
             <h1 class="mt-4 max-w-3xl text-4xl font-black tracking-tight text-slate-900 md:text-6xl">Lexware Shopify App richtig einordnen</h1>
-            <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Viele suchen nach der Lexware Shopify App, erwarten aber eine vollständige Buchhaltungsautomatik. In der Praxis bleiben Shopify Payments, Stripe-Gebühren, Refunds und Bankabgleich wichtige Zusatzthemen.</p>
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Wer nach der Lexware Shopify App sucht – oder nach der lexoffice Shopify App, wie das Produkt vor der Umbenennung in Lexware Office hieß – erwartet meist eine vollständige Buchhaltungsautomatik. In der Praxis bleiben Shopify Payments, Stripe-Gebühren, Refunds und der Bankabgleich Themen, die Sie selbst abstimmen müssen.</p>
             <div class="mt-8 flex flex-wrap gap-3">
                 <a href="../shopify-auszahlung-lexware/" class="inline-flex items-center rounded-2xl bg-[#003087] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#002569]">Shopify-Auszahlung buchen</a>
                 <a href="../shopify-lexware/" class="inline-flex items-center rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white">Shopify Sammelbelege ansehen</a>
@@ -143,7 +167,7 @@
         </section>
 
         <section class="grid gap-4 md:grid-cols-2">
-            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Suchintention</h2><p class="mt-3 text-sm leading-7 text-slate-600">Zielt auf lexoffice shopify app, lexware office shopify app, lexoffice shopify integration und shopify lexoffice rechnung.</p></article>
+            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Wann Sie diese Seite brauchen</h2><p class="mt-3 text-sm leading-7 text-slate-600">Sie haben eine Shopify-Anbindung eingerichtet, aber der Bankabgleich geht trotzdem nicht auf: Auf dem Konto landet eine Sammelauszahlung, in der Buchhaltung stehen Einzelrechnungen – und die Differenz sind die Gebühren.</p></article>
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Buchhaltungsproblem</h2><p class="mt-3 text-sm leading-7 text-slate-600">Eine App kann Rechnungs- oder Bestelldaten übertragen, aber nicht automatisch jede Zahlungsanbieter- und Gebührenfrage lösen.</p></article>
         </section>
 
@@ -168,11 +192,27 @@
         </section>
 
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Warum der Bankabgleich trotz Shopify-App nicht aufgeht</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Der häufigste Stolperstein ist kein Fehler der Integration, sondern ein Strukturunterschied: Shopify rechnet in Auszahlungen ab, Ihre Buchhaltung denkt in Rechnungen. Ein Beispiel für einen typischen Payout:</p>
+            <div class="mt-6 space-y-3 text-sm leading-7 text-slate-600">
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>14 Bestellungen im Abrechnungszeitraum (brutto)</span><strong class="shrink-0 text-slate-900">1.248,60 €</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>abzüglich Shopify-Payments-Gebühren</span><strong class="shrink-0 text-slate-900">− 27,71 €</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>abzüglich einer Rückerstattung aus der Vorwoche</span><strong class="shrink-0 text-slate-900">− 79,90 €</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Gutschrift auf dem Bankkonto</span><strong class="shrink-0 text-slate-900">1.140,99 €</strong></div>
+            </div>
+            <p class="mt-6 text-sm leading-7 text-slate-600">Auf dem Kontoauszug erscheint nur die letzte Zeile. Wenn Sie die 14 Rechnungen einzeln gebucht haben, sucht Lexware nach 1.248,60 € und findet 1.140,99 € – die Differenz von 107,61 € ist keine fehlende Zahlung, sondern Gebühr plus Rückerstattung. Genau hier reißt die Automatik ab, unabhängig davon, welche App die Bestelldaten geliefert hat.</p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Sauber wird es, wenn Sie pro Auszahlung einen Sammelbeleg bilden: eine Buchung über die Bruttoumsätze, eine Gegenbuchung für die Gebühren als Aufwand, eine für Rückerstattungen – zusammen ergeben sie exakt den Betrag, der auf dem Konto ankommt. Der Bankabgleich greift dann wieder auf Anhieb, und beim späteren DATEV-Export bleibt die Gebühr als eigener Aufwandsposten sichtbar statt im Umsatz unterzugehen.</p>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
             <h2 class="text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
             <div class="mt-6 space-y-5">
                 <article><h3 class="text-base font-bold text-slate-900">Gibt es eine Lexware Shopify App?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Ja, es gibt Shopify-Integrationsansätze für Lexware. Der konkrete Funktionsumfang sollte geprüft werden.</p></article>
                 <article><h3 class="text-base font-bold text-slate-900">Löst die App Shopify Payments?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nicht zwingend vollständig. Payments, Gebühren und Payouts müssen separat abgestimmt werden.</p></article>
                 <article><h3 class="text-base font-bold text-slate-900">Wann hilft Bank2Lexware?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Bei Sammelbelegen, Payout-Gebühren und CSV-basierten Kontroll- oder Nachimport-Workflows.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Heißt es jetzt lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Es ist dasselbe Produkt: lexoffice wurde in Lexware Office umbenannt. Ältere Anleitungen, Foreneinträge und Plugin-Bezeichnungen nutzen weiterhin den Namen lexoffice – gemeint ist die gleiche Cloud-Buchhaltung. Davon zu unterscheiden ist die klassische Desktop-Software Lexware buchhaltung, die andere Importformate erwartet.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Brauche ich Einzelbuchungen oder reicht ein Sammelbeleg?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Für den Bankabgleich reicht ein Sammelbeleg je Auszahlung und ist deutlich pflegeleichter. Einzelbuchungen sind nur nötig, wenn Sie Umsätze pro Rechnung auswerten oder OSS-relevante Verkäufe nach Ländern trennen müssen – dann bilden Sie den Sammelbeleg zusätzlich nach Steuersätzen und Regionen ab.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Was passiert mit Rückerstattungen aus einem früheren Zeitraum?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Sie mindern die Auszahlung des Zeitraums, in dem sie ausgezahlt werden – nicht den ursprünglichen Umsatzmonat. Deshalb weicht die Summe der Rechnungen eines Monats fast immer von der Summe der Bankgutschriften ab. Buchen Sie die Erstattung im Sammelbeleg der betroffenen Auszahlung, dann bleibt der Abgleich stimmig.</p></article>
             </div>
         </section>
 
@@ -185,6 +225,13 @@
                 <a href="../woocommerce-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">WooCommerce mit Lexware verbinden</a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 </body>
 

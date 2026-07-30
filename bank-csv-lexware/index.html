@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>Bank CSV in Lexware importieren – Workaround | Bank2Lexware</title>
-    <meta name="description" content="Bank-CSV in Lexware importieren: Offline-Konto, fehlende Umsätze, historische Daten, Wise, Qonto, Finom und N26 Workarounds.">
+    <title>Bank-CSV in Lexware Office / lexoffice importieren – Formate & Weg | Bank2Lexware</title>
+    <meta name="description" content="Bankumsätze per CSV in Lexware Office (früher lexoffice) importieren: Welches Format wann passt, CSV gegen MT940 und CAMT, und wie Sie den Import über den Saldo kontrollieren.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -17,15 +17,15 @@
     <link rel="alternate" hreflang="x-default" href="https://www.bank2lexware.de/bank-csv-lexware/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💶</text></svg>">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bank CSV in Lexware importieren – Workaround | Bank2Lexware">
-    <meta property="og:description" content="Bank-CSV in Lexware importieren: Offline-Konto, fehlende Umsätze, historische Daten, Wise, Qonto, Finom und N26 Workarounds.">
+    <meta property="og:title" content="Bank-CSV in Lexware Office / lexoffice importieren – Formate & Weg | Bank2Lexware">
+    <meta property="og:description" content="Bankumsätze per CSV in Lexware Office (früher lexoffice) importieren: Welches Format wann passt, CSV gegen MT940 und CAMT, und wie Sie den Import über den Saldo kontrollieren.">
     <meta property="og:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/bank-csv-lexware/">
-    <meta property="article:modified_time" content="2026-05-10">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
 [
@@ -34,7 +34,7 @@
                 "@type": "WebPage",
                 "name": "Bank CSV in Lexware importieren",
                 "url": "https://www.bank2lexware.de/bank-csv-lexware/",
-                "description": "Bank-CSV in Lexware importieren: Offline-Konto, fehlende Umsätze, historische Daten, Wise, Qonto, Finom und N26 Workarounds.",
+                "description": "Bankumsätze per CSV in Lexware Office (früher lexoffice) importieren: Welches Format wann passt, CSV gegen MT940 und CAMT, und wie Sie den Import über den Saldo kontrollieren.",
                 "isPartOf": {
                         "@type": "WebSite",
                         "name": "Bank2Lexware",
@@ -67,6 +67,38 @@
                                 "acceptedAnswer": {
                                         "@type": "Answer",
                                         "text": "Nur so erkennen Sie doppelte oder fehlende Umsätze."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welches Format soll ich bei meiner Bank wählen?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Wenn die Bank CAMT.053 oder MT940 anbietet, nehmen Sie das – beide sind genormt, sodass die Feldzuordnung entfällt. CSV ist der Weg für alle anderen Fälle, erfordert aber eine einmalige Spaltenzuordnung pro Bank, weil jede Bank ihr CSV anders aufbaut."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum werden meine Umlaute nach dem Import zu Fragezeichen?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Das ist fast immer die Zeichenkodierung. Wird eine Bank-CSV in Excel geöffnet und gespeichert, wechselt sie oft von UTF-8 auf eine ältere Kodierung und die Umlaute gehen verloren. Laden Sie die Datei in dem Fall erneut von der Bank und importieren Sie sie, ohne sie vorher zu öffnen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie erkenne ich, ob der Import vollständig war?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Über den Saldo. Nach dem Import muss der Kontostand in Lexware am letzten importierten Tag exakt dem Kontostand im Online-Banking entsprechen. Weicht er ab, ist die Differenz meist genau eine Buchung – suchen Sie gezielt nach diesem Betrag."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Was ist mit „Bankdatenimport\" oder „Datenimport\" gemeint?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Beides sind gängige Bezeichnungen für denselben Vorgang: Kontoumsätze, die nicht per automatischem Bankabruf ankommen, werden als Datei nachgetragen. In Lexware heißt der Menüpunkt je nach Programm „Kontoumsätze importieren\" oder „elektronischer Kontoauszug\". Gemeint ist immer der hier beschriebene Weg: Datei bei der Bank exportieren, Format prüfen, importieren, Saldo kontrollieren."
                                 }
                         }
                 ]
@@ -117,7 +149,7 @@
                 ]
         }
 ]
-    </script>
+</script>
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
 
@@ -135,7 +167,7 @@
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-12">
             <p class="text-sm font-semibold uppercase tracking-[0.22em] text-[#003087]">Bank CSV Hub</p>
             <h1 class="mt-4 max-w-3xl text-4xl font-black tracking-tight text-slate-900 md:text-6xl">Bank CSV in Lexware importieren</h1>
-            <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Nicht jedes Konto ruft sauber in Lexware ab. Für historische Zeiträume, nicht angebundene Konten oder Bankstörungen ist ein strukturierter CSV-Workflow entscheidend.</p>
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Nicht jedes Konto ruft sauber in Lexware ab. Für historische Zeiträume, nicht angebundene Konten oder Bankstörungen ist ein strukturierter Bankdatenimport per CSV entscheidend – egal ob Sie mit Lexware Office (früher lexoffice) oder einem Desktop-Programm arbeiten.</p>
             <div class="mt-8 flex flex-wrap gap-3">
                 <a href="../offline-konto-lexware/" class="inline-flex items-center rounded-2xl bg-[#003087] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#002569]">Offline-Konto vorbereiten</a>
                 <a href="../fehlende-umsaetze-lexware-importieren/" class="inline-flex items-center rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white">Fehlende Umsätze importieren</a>
@@ -143,7 +175,7 @@
         </section>
 
         <section class="grid gap-4 md:grid-cols-2">
-            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Suchintention</h2><p class="mt-3 text-sm leading-7 text-slate-600">Zielt auf Bank CSV Lexware, Offline-Konto Lexware, fehlende Umsätze Lexware, Wise Lexware, N26 Probleme und Qonto Lexware.</p></article>
+            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Wann Sie diese Seite brauchen</h2><p class="mt-3 text-sm leading-7 text-slate-600">Ihr Konto ist nicht angebunden, der Abruf hat eine Lücke, oder Sie brauchen Umsätze aus einem Zeitraum, der weiter zurückliegt als der Abruf reicht.</p></article>
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Buchhaltungsproblem</h2><p class="mt-3 text-sm leading-7 text-slate-600">Unvollständige Bankdaten führen zu falschen Salden. CSV-Imports müssen kontrolliert, nicht blind eingespielt werden.</p></article>
         </section>
 
@@ -168,11 +200,35 @@
         </section>
 
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">CSV, MT940 oder CAMT – was Sie nehmen sollten</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Banken bieten Kontoumsätze meist in mehreren Formaten an, und die Wahl entscheidet darüber, wie viel Nacharbeit Sie haben. Die drei, die Ihnen im Online-Banking begegnen:</p>
+            <div class="mt-6 grid gap-4 md:grid-cols-3">
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">CSV</h4><p class="mt-2 text-sm leading-7 text-slate-600">Von jeder Bank anders aufgebaut. Flexibel, aber Spalten müssen zugeordnet werden.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">MT940</h4><p class="mt-2 text-sm leading-7 text-slate-600">Bankenstandard mit festen Feldern. Wird direkt erkannt, ist aber älter und knapper.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">CAMT.053</h4><p class="mt-2 text-sm leading-7 text-slate-600">Der XML-Nachfolger von MT940. Am ausführlichsten, inklusive strukturiertem Verwendungszweck.</p></article>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Wenn Ihre Bank CAMT oder MT940 anbietet, nehmen Sie das – diese Formate sind genormt, sodass die Zuordnung der Felder entfällt. CSV ist der Weg für alles andere: Jede Bank baut ihre Spalten selbst, weshalb es kein einheitliches Bank-CSV gibt und die Zuordnung einmal pro Bank erledigt werden muss.</p>
+            <h3 class="mt-8 text-lg font-bold text-slate-900">Die vier Stellen, an denen ein CSV-Import scheitert</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Fast jeder fehlgeschlagene Import lässt sich auf eines dieser vier Details zurückführen:</p>
+            <div class="mt-6 space-y-3 text-sm leading-7 text-slate-600">
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Datumsformat – 01.02.2026 gegen 2026-02-01</span><strong class="shrink-0 text-slate-900">Format vorher prüfen</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Dezimaltrennzeichen – 1.234,56 gegen 1,234.56</span><strong class="shrink-0 text-slate-900">Komma gegen Punkt</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Zeichenkodierung – Umlaute werden zu Fragezeichen</span><strong class="shrink-0 text-slate-900">UTF-8 statt ANSI</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Vorzeichen – Ausgaben ohne Minus oder in eigener Spalte</span><strong class="shrink-0 text-slate-900">Soll/Haben prüfen</strong></div>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Der Klassiker ist die Kodierung: Öffnet man eine Bank-CSV kurz in Excel und speichert sie, werden aus Umlauten oft dauerhaft Fragezeichen – der Import läuft dann zwar durch, aber die Verwendungszwecke sind beschädigt. Öffnen Sie die Datei deshalb möglichst gar nicht erst, sondern importieren Sie sie direkt so, wie die Bank sie geliefert hat.</p>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
             <h2 class="text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
             <div class="mt-6 space-y-5">
                 <article><h3 class="text-base font-bold text-slate-900">Kann ich jede Bank-CSV in Lexware importieren?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nur wenn das Format passt oder vorher normalisiert wird.</p></article>
                 <article><h3 class="text-base font-bold text-slate-900">Wann brauche ich ein Offline-Konto?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Bei nicht angebundenen Konten, historischen Daten oder Workarounds.</p></article>
                 <article><h3 class="text-base font-bold text-slate-900">Warum ist Saldenabgleich wichtig?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nur so erkennen Sie doppelte oder fehlende Umsätze.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Welches Format soll ich bei meiner Bank wählen?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Wenn die Bank CAMT.053 oder MT940 anbietet, nehmen Sie das – beide sind genormt, sodass die Feldzuordnung entfällt. CSV ist der Weg für alle anderen Fälle, erfordert aber eine einmalige Spaltenzuordnung pro Bank, weil jede Bank ihr CSV anders aufbaut.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Warum werden meine Umlaute nach dem Import zu Fragezeichen?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Das ist fast immer die Zeichenkodierung. Wird eine Bank-CSV in Excel geöffnet und gespeichert, wechselt sie oft von UTF-8 auf eine ältere Kodierung und die Umlaute gehen verloren. Laden Sie die Datei in dem Fall erneut von der Bank und importieren Sie sie, ohne sie vorher zu öffnen.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Wie erkenne ich, ob der Import vollständig war?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Über den Saldo. Nach dem Import muss der Kontostand in Lexware am letzten importierten Tag exakt dem Kontostand im Online-Banking entsprechen. Weicht er ab, ist die Differenz meist genau eine Buchung – suchen Sie gezielt nach diesem Betrag.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Was ist mit „Bankdatenimport" oder „Datenimport" gemeint?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Beides sind gängige Bezeichnungen für denselben Vorgang: Kontoumsätze, die nicht per automatischem Bankabruf ankommen, werden als Datei nachgetragen. In Lexware heißt der Menüpunkt je nach Programm „Kontoumsätze importieren" oder „elektronischer Kontoauszug". Gemeint ist immer der hier beschriebene Weg: Datei bei der Bank exportieren, Format prüfen, importieren, Saldo kontrollieren.</p></article>
             </div>
         </section>
 
@@ -185,8 +241,16 @@
                 <a href="../qonto-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Qonto mit Lexware verbinden</a>
                 <a href="../finom-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Finom mit Lexware verbinden</a>
                 <a href="../n26-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">N26 mit Lexware verbinden</a>
+                <a href="../file2lex-alternative/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">file2lex-Alternative: Konverter im Vergleich</a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 </body>
 

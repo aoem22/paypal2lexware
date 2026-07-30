@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="light dark">
     <title>Amazon FBA in Lexware verbuchen – Gebühren &amp; CSV | Bank2Lexware</title>
     <meta name="description"
-        content="Amazon FBA, Marketplace-Umsätze, Gebühren und Auszahlungen für Lexware vorbereiten. CSV-Workflow für Seller Central, Sammelbelege und Nachimporte.">
+        content="Amazon- und FBA-Umsätze in Lexware Office (früher lexoffice) verbuchen: Abrechnungszyklen, Gebühren und Auszahlungen sauber trennen und den Bankabgleich stimmig halten.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -29,50 +29,132 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/amazon-lexware/">
-    <meta property="article:modified_time" content="2026-05-10">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
 
     <script type="application/ld+json">
-    [
+[
         {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "Amazon FBA in Lexware verbuchen",
-            "url": "https://www.bank2lexware.de/amazon-lexware/",
-            "description": "Praxisseite für Amazon Marketplace, FBA-Gebühren und CSV-basierte Lexware-Workflows.",
-            "isPartOf": { "@type": "WebSite", "name": "Bank2Lexware", "url": "https://www.bank2lexware.de/" }
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": "Amazon FBA in Lexware verbuchen",
+                "url": "https://www.bank2lexware.de/amazon-lexware/",
+                "description": "Amazon- und FBA-Umsätze in Lexware Office (früher lexoffice) verbuchen: Abrechnungszyklen, Gebühren und Auszahlungen sauber trennen und den Bankabgleich stimmig halten.",
+                "isPartOf": {
+                        "@type": "WebSite",
+                        "name": "Bank2Lexware",
+                        "url": "https://www.bank2lexware.de/"
+                }
         },
         {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                { "@type": "Question", "name": "Kann ich Amazon FBA direkt in Lexware importieren?", "acceptedAnswer": { "@type": "Answer", "text": "Für Amazon FBA ist meist ein strukturierter CSV- oder Sammelbeleg-Workflow nötig, weil Umsätze, Gebühren, Erstattungen und Auszahlungen getrennt geprüft werden müssen." } },
-                { "@type": "Question", "name": "Welche Amazon-Daten sind für Lexware wichtig?", "acceptedAnswer": { "@type": "Answer", "text": "Wichtig sind Bestellumsätze, Erstattungen, FBA-Gebühren, Verkaufsgebühren, Lagergebühren, Auszahlungen und der Zeitraum des Abrechnungsberichts." } },
-                { "@type": "Question", "name": "Warum reicht die Amazon-Auszahlung nicht als Buchung?", "acceptedAnswer": { "@type": "Answer", "text": "Die Auszahlung ist bereits saldiert. Für Lexware sollten Bruttoumsätze, Gebühren und Erstattungen nachvollziehbar getrennt bleiben." } },
-                { "@type": "Question", "name": "Ist diese Seite ein fertiger Amazon-Konverter?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Sie beschreibt den sauberen Workflow und hilft bei der Vorbereitung. Neue Amazon-Exportformate können über Bank2Lexware angefragt werden." } }
-            ]
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Kann ich Amazon FBA direkt in Lexware importieren?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Für Amazon FBA ist meist ein strukturierter CSV- oder Sammelbeleg-Workflow nötig, weil Umsätze, Gebühren, Erstattungen und Auszahlungen getrennt geprüft werden müssen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welche Amazon-Daten sind für Lexware wichtig?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Wichtig sind Bestellumsätze, Erstattungen, FBA-Gebühren, Verkaufsgebühren, Lagergebühren, Auszahlungen und der Zeitraum des Abrechnungsberichts."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum reicht die Amazon-Auszahlung nicht als Buchung?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Die Auszahlung ist bereits saldiert. Für Lexware sollten Bruttoumsätze, Gebühren und Erstattungen nachvollziehbar getrennt bleiben."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Ist diese Seite ein fertiger Amazon-Konverter?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Nein. Sie beschreibt den sauberen Workflow und hilft bei der Vorbereitung. Neue Amazon-Exportformate können über Bank2Lexware angefragt werden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welche Amazon-Datei brauche ich für die Buchhaltung?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Den Abrechnungsbericht (Settlement Report) aus Seller Central. Er ist die einzige Quelle, die Bruttoumsätze, alle Gebührenarten, Erstattungen und den resultierenden Auszahlungsbetrag zusammen ausweist. Der Kontoauszug allein zeigt nur die Endsumme."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum finde ich Gebühren ohne zugehörigen Verkauf?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Das sind meist Lagergebühren. Sie fallen zeitabhängig an, auch für Ware, die sich nicht verkauft hat, und lassen sich deshalb keinem Umsatz zuordnen. Sie gehören als eigener Aufwandsposten gebucht."
+                                }
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Bank2Lexware", "item": "https://www.bank2lexware.de/" },
-                { "@type": "ListItem", "position": 2, "name": "Amazon FBA in Lexware", "item": "https://www.bank2lexware.de/amazon-lexware/" }
-            ]
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Amazon FBA in Lexware",
+                                "item": "https://www.bank2lexware.de/amazon-lexware/"
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            "name": "Amazon-Abrechnungen für Lexware vorbereiten",
-            "step": [
-                { "@type": "HowToStep", "name": "Abrechnungszeitraum wählen", "text": "Arbeiten Sie monatsweise oder pro Amazon-Auszahlungsperiode." },
-                { "@type": "HowToStep", "name": "Berichte exportieren", "text": "Exportieren Sie Bestell-, Gebühren- und Auszahlungsdaten aus Seller Central." },
-                { "@type": "HowToStep", "name": "Umsätze und Gebühren trennen", "text": "Trennen Sie Verkäufe, Erstattungen, FBA-Gebühren und Marketplace-Gebühren." },
-                { "@type": "HowToStep", "name": "Lexware-Belege vorbereiten", "text": "Erfassen Sie nachvollziehbare Sammelbelege und gleichen Sie sie mit der Auszahlung ab." }
-            ]
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Amazon-Abrechnungen für Lexware vorbereiten",
+                "step": [
+                        {
+                                "@type": "HowToStep",
+                                "name": "Abrechnungszeitraum wählen",
+                                "text": "Arbeiten Sie monatsweise oder pro Amazon-Auszahlungsperiode."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Berichte exportieren",
+                                "text": "Exportieren Sie Bestell-, Gebühren- und Auszahlungsdaten aus Seller Central."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Umsätze und Gebühren trennen",
+                                "text": "Trennen Sie Verkäufe, Erstattungen, FBA-Gebühren und Marketplace-Gebühren."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Lexware-Belege vorbereiten",
+                                "text": "Erfassen Sie nachvollziehbare Sammelbelege und gleichen Sie sie mit der Auszahlung ab."
+                        }
+                ]
         }
-    ]
-    </script>
+]
+</script>
 
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
@@ -104,8 +186,7 @@
 
         <section class="grid gap-4 md:grid-cols-2">
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-bold text-slate-900">Suchintention</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">Typische Suchanfragen sind Amazon Lexware, Amazon FBA Lexware, Amazon Gebühren buchen und Amazon Rechnungen Lexware.</p>
+                <h2 class="text-lg font-bold text-slate-900">Wann Sie diese Seite brauchen</h2> <p class="mt-3 text-sm leading-7 text-slate-600">Amazon rechnet alle 14 Tage ab, zieht mehrere Gebührenarten gleichzeitig ein – und Sie brauchen aus dem Abrechnungsbericht eine Buchung, die zum Bankeingang passt.</p>
             </article>
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 class="text-lg font-bold text-slate-900">Buchhaltungsproblem</h2>
@@ -134,6 +215,20 @@
         </section>
 
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Der Abrechnungsbericht ist die eigentliche Datenquelle</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Bei Amazon reicht der Kontoauszug noch weniger als anderswo: Eine Auszahlung fasst zwei Wochen Verkäufe zusammen und ist bereits um mehrere, sehr unterschiedliche Gebührenarten gekürzt. Die einzige Quelle, die das auflöst, ist der Abrechnungsbericht (Settlement Report) aus Seller Central.</p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Die Gebührenarten gehören dabei nicht in einen Topf, weil sie betriebswirtschaftlich Verschiedenes bedeuten:</p>
+            <div class="mt-6 grid gap-4 md:grid-cols-3">
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">Verkaufsprovision</h4><p class="mt-2 text-sm leading-7 text-slate-600">Prozentual je Produktkategorie, fällt bei jedem Verkauf an.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">FBA-Gebühren</h4><p class="mt-2 text-sm leading-7 text-slate-600">Versand und Verpackung durch Amazon, abhängig von Größe und Gewicht.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">Lagergebühren</h4><p class="mt-2 text-sm leading-7 text-slate-600">Zeitabhängig, unabhängig vom Verkauf – auch für unverkaufte Ware.</p></article>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Lagergebühren sind der Posten, der am häufigsten übersehen wird, weil er auch dann anfällt, wenn nichts verkauft wurde. Wer nur verkaufsbezogene Gebühren bucht, findet am Jahresende eine Differenz, die sich nicht mehr zuordnen lässt.</p>
+            <h3 class="mt-8 text-lg font-bold text-slate-900">Was den Abgleich rettet</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Die Kontrollrechnung ist simpel: Bruttoumsätze minus alle Gebühren minus Erstattungen muss exakt den Auszahlungsbetrag ergeben. Geht sie auf den Cent auf, ist die Buchung vollständig. Weil ein Abrechnungszeitraum fast immer über den Monatswechsel reicht, buchen Sie die Umsätze periodengerecht und führen den offenen Betrag bis zur Gutschrift auf einem Verrechnungskonto.</p>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
             <h2 class="text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
             <div class="mt-6 space-y-4">
                 <div>
@@ -152,7 +247,8 @@
                     <h3 class="font-bold text-slate-900">Ist diese Seite ein fertiger Amazon-Konverter?</h3>
                     <p class="mt-2 text-sm leading-7 text-slate-600">Nein. Sie beschreibt den sauberen Workflow und hilft bei der Vorbereitung. Neue Amazon-Exportformate können über Bank2Lexware angefragt werden.</p>
                 </div>
-            </div>
+            
+                <div><h3 class="font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden.</p></div></div>
         </section>
 
         <section class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
@@ -162,8 +258,19 @@
                 <a href="../etsy-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">Etsy-Umsätze in Lexware verbuchen</a>
                 <a href="../stripe/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">Stripe-Gebühren in Lexware buchen</a>
                 <a href="../ratgeber/lexware-csv-import-formate/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 hover:bg-blue-50/20">Lexware CSV-Formate verstehen</a>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Welche Amazon-Datei brauche ich für die Buchhaltung?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Den Abrechnungsbericht (Settlement Report) aus Seller Central. Er ist die einzige Quelle, die Bruttoumsätze, alle Gebührenarten, Erstattungen und den resultierenden Auszahlungsbetrag zusammen ausweist. Der Kontoauszug allein zeigt nur die Endsumme.</p></div>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Warum finde ich Gebühren ohne zugehörigen Verkauf?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Das sind meist Lagergebühren. Sie fallen zeitabhängig an, auch für Ware, die sich nicht verkauft hat, und lassen sich deshalb keinem Umsatz zuordnen. Sie gehören als eigener Aufwandsposten gebucht.</p></div>
+                <div class="grid gap-3 md:grid-cols-2"><h3 class="text-base font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – dasselbe Cloud-Produkt. Viele Anleitungen und Foreneinträge nutzen weiter den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten.</p></div>
+                <a href="../amazon-fba-buchhaltung/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Amazon-FBA-Buchhaltung: Wege im Vergleich</a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 </body>
 

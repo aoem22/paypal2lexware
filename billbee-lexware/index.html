@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>Billbee mit Lexware verbinden – E-Commerce Buchhaltung | Bank2Lexware</title>
-    <meta name="description" content="Billbee und Lexware Office für Shopify, Amazon, eBay, Etsy und Zahlungsabgleich verstehen. Workflow, Grenzen und CSV-Kontrolle.">
+    <title>Billbee mit Lexware Office / lexoffice verbinden | Bank2Lexware</title>
+    <meta name="description" content="Billbee mit Lexware Office (früher lexoffice) verbinden: Was Billbee im Auftragsprozess abnimmt, wo die Zahlungsseite offen bleibt und wie Sie beides zusammenbringen.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -17,15 +17,15 @@
     <link rel="alternate" hreflang="x-default" href="https://www.bank2lexware.de/billbee-lexware/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💶</text></svg>">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Billbee mit Lexware verbinden – E-Commerce Buchhaltung | Bank2Lexware">
-    <meta property="og:description" content="Billbee und Lexware Office für Shopify, Amazon, eBay, Etsy und Zahlungsabgleich verstehen. Workflow, Grenzen und CSV-Kontrolle.">
+    <meta property="og:title" content="Billbee mit Lexware Office / lexoffice verbinden | Bank2Lexware">
+    <meta property="og:description" content="Billbee mit Lexware Office (früher lexoffice) verbinden: Was Billbee im Auftragsprozess abnimmt, wo die Zahlungsseite offen bleibt und wie Sie beides zusammenbringen.">
     <meta property="og:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/billbee-lexware/">
-    <meta property="article:modified_time" content="2026-05-10">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
 [
@@ -34,7 +34,7 @@
                 "@type": "WebPage",
                 "name": "Billbee mit Lexware verbinden",
                 "url": "https://www.bank2lexware.de/billbee-lexware/",
-                "description": "Billbee und Lexware Office für Shopify, Amazon, eBay, Etsy und Zahlungsabgleich verstehen. Workflow, Grenzen und CSV-Kontrolle.",
+                "description": "Billbee mit Lexware Office (früher lexoffice) verbinden: Was Billbee im Auftragsprozess abnimmt, wo die Zahlungsseite offen bleibt und wie Sie beides zusammenbringen.",
                 "isPartOf": {
                         "@type": "WebSite",
                         "name": "Bank2Lexware",
@@ -67,6 +67,30 @@
                                 "acceptedAnswer": {
                                         "@type": "Answer",
                                         "text": "Wenn Zahlungsanbieter, Gebühren oder historische Daten kontrolliert oder nachimportiert werden müssen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Überträgt Billbee auch Gebühren nach Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "In der Regel nicht vollständig. Billbee deckt die Auftrags- und Rechnungsseite ab. Marktplatz- und Zahlungsanbietergebühren entstehen bei den Kanälen und müssen aus deren Abrechnungen kommen – sonst fehlt genau der Betrag, um den Bankeingang und Rechnungssumme auseinanderliegen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum stimmt die Rechnungssumme nicht mit dem Bankeingang?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Weil Marktplätze und Zahlungsanbieter ihre Gebühren einbehalten und gesammelt auszahlen. Die Rechnungen aus Billbee zeigen Bruttobeträge, auf dem Konto landet der Saldo nach Abzug. Die Differenz ist Aufwand und gehört getrennt gebucht."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Brauche ich Billbee und Bank2Lexware parallel?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Sie lösen verschiedene Teile. Billbee deckt Aufträge, Rechnungen und Versand ab; die Aufbereitung von Payouts, Gebühren und CSV-Nachimporten für Lexware bleibt davon unberührt. Wer nur einen Verkaufskanal und wenige Bestellungen hat, kommt oft auch ohne Auftragssystem aus."
                                 }
                         }
                 ]
@@ -117,7 +141,7 @@
                 ]
         }
 ]
-    </script>
+</script>
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
 
@@ -143,7 +167,7 @@
         </section>
 
         <section class="grid gap-4 md:grid-cols-2">
-            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Suchintention</h2><p class="mt-3 text-sm leading-7 text-slate-600">Zielt auf billbee lexoffice verbinden, etsy billbee lexoffice und billbee lexware schnittstelle.</p></article>
+            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Wann Sie diese Seite brauchen</h2><p class="mt-3 text-sm leading-7 text-slate-600">Sie verkaufen über mehrere Kanäle, wickeln Aufträge in Billbee ab – und wollen wissen, was davon in der Buchhaltung ankommt und was Sie noch selbst abstimmen müssen.</p></article>
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Buchhaltungsproblem</h2><p class="mt-3 text-sm leading-7 text-slate-600">Billbee kann Rechnungen und Aufträge strukturieren, aber Zahlungsabgleich und Gebührenlogik hängen vom konkreten Setup ab.</p></article>
         </section>
 
@@ -168,11 +192,27 @@
         </section>
 
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Was Billbee abnimmt und wo die Lücke bleibt</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Billbee ist ein Auftragsabwicklungssystem: Es sammelt Bestellungen aus verschiedenen Kanälen, erzeugt Rechnungen und Lieferscheine und steuert den Versand. Das ist die Warenseite, und sie ist damit weitgehend erledigt. Was Billbee nicht ist, ist eine Abrechnungsquelle für Zahlungsanbieter – Gebühren, Auszahlungszyklen und Rückerstattungen entstehen bei eBay, Amazon, PayPal oder Stripe und müssen von dort kommen.</p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Diese Trennung ist der Grund, warum die Buchhaltung trotz sauber laufender Billbee-Einrichtung nicht aufgeht: Die Rechnungen stimmen, aber die Summe auf dem Bankkonto ist eine andere. Die Differenz sind die Gebühren, und die kennt Billbee nicht.</p>
+            <h3 class="mt-8 text-lg font-bold text-slate-900">Zwei Datenströme, die sich treffen müssen</h3>
+            <div class="mt-6 grid gap-4 md:grid-cols-3">
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">Über Billbee</h4><p class="mt-2 text-sm leading-7 text-slate-600">Rechnungen, Rechnungsnummern, Kunden, Steuersätze, Artikel.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">Über die Kanäle</h4><p class="mt-2 text-sm leading-7 text-slate-600">Gebühren, Auszahlungszeitpunkte, Rückerstattungen, Sammelbeträge.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">Treffpunkt</h4><p class="mt-2 text-sm leading-7 text-slate-600">Das Anbieterkonto in Lexware, auf dem beides zusammenläuft.</p></article>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Praktisch funktioniert das so: Die Rechnungsdaten kommen aus Billbee, die Geldbewegungen aus den Kanal- und Payout-Berichten. Beides trifft sich auf dem jeweiligen Anbieterkonto in Lexware, dessen Saldo Sie gegen das Dashboard des Anbieters prüfen. Stimmt er, sind beide Ströme vollständig – stimmt er nicht, fehlt entweder eine Rechnung oder eine Gebühr.</p>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
             <h2 class="text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
             <div class="mt-6 space-y-5">
                 <article><h3 class="text-base font-bold text-slate-900">Ist Billbee eine Lexware-Schnittstelle?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Billbee kann als E-Commerce-System mit Lexware Office verbunden werden und hilft bei Aufträgen und Rechnungen.</p></article>
                 <article><h3 class="text-base font-bold text-slate-900">Ersetzt Billbee PayJoe?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nicht vollständig. Billbee und PayJoe lösen unterschiedliche Teile des E-Commerce-Workflows.</p></article>
                 <article><h3 class="text-base font-bold text-slate-900">Wann brauche ich trotzdem CSV?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Wenn Zahlungsanbieter, Gebühren oder historische Daten kontrolliert oder nachimportiert werden müssen.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Überträgt Billbee auch Gebühren nach Lexware?</h3><p class="mt-2 text-sm leading-7 text-slate-600">In der Regel nicht vollständig. Billbee deckt die Auftrags- und Rechnungsseite ab. Marktplatz- und Zahlungsanbietergebühren entstehen bei den Kanälen und müssen aus deren Abrechnungen kommen – sonst fehlt genau der Betrag, um den Bankeingang und Rechnungssumme auseinanderliegen.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Warum stimmt die Rechnungssumme nicht mit dem Bankeingang?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Weil Marktplätze und Zahlungsanbieter ihre Gebühren einbehalten und gesammelt auszahlen. Die Rechnungen aus Billbee zeigen Bruttobeträge, auf dem Konto landet der Saldo nach Abzug. Die Differenz ist Aufwand und gehört getrennt gebucht.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Brauche ich Billbee und Bank2Lexware parallel?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Sie lösen verschiedene Teile. Billbee deckt Aufträge, Rechnungen und Versand ab; die Aufbereitung von Payouts, Gebühren und CSV-Nachimporten für Lexware bleibt davon unberührt. Wer nur einen Verkaufskanal und wenige Bestellungen hat, kommt oft auch ohne Auftragssystem aus.</p></article>
             </div>
         </section>
 
@@ -185,6 +225,13 @@
                 <a href="../amazon-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Amazon-Gebühren in Lexware buchen</a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 </body>
 

@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>Lexware CSV Import: Alle Formate im Überblick | Bank2Lexware</title>
+    <title>Lexoffice / Lexware CSV-Import: Formate, Felder & Fehler | Bank2Lexware</title>
     <meta name="description"
-        content="Welche CSV-Formate akzeptiert Lexware? Spaltenaufbau, Datumsformate, Trennzeichen & Kodierung erklärt. Kostenloser Ratgeber für fehlerfreien Import!">
+        content="CSV-Import in Lexware Office (früher lexoffice) und Lexware Desktop: Welche vier Felder übernommen werden, welche Formate gelten und warum Zeilen ohne Verwendungszweck stillschweigend verschwinden.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -21,92 +21,154 @@
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Lexware CSV Import: Alle Formate im Überblick | Bank2Lexware">
+    <meta property="og:title" content="Lexoffice / Lexware CSV-Import: Formate, Felder & Fehler | Bank2Lexware">
     <meta property="og:description"
-        content="Welche CSV-Formate akzeptiert Lexware? Spaltenaufbau, Datumsformate, Trennzeichen & Kodierung erklärt.">
+        content="CSV-Import in Lexware Office (früher lexoffice) und Lexware Desktop: Welche vier Felder übernommen werden, welche Formate gelten und warum Zeilen ohne Verwendungszweck stillschweigend verschwinden.">
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/ratgeber/lexware-csv-import-formate/">
     <meta property="og:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="article:modified_time" content="2026-03-09">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Lexware CSV Import: Alle Formate im Überblick | Bank2Lexware">
+    <meta name="twitter:title" content="Lexoffice / Lexware CSV-Import: Formate, Felder & Fehler | Bank2Lexware">
     <meta name="twitter:description"
-        content="Welche CSV-Formate akzeptiert Lexware? Spaltenaufbau, Datumsformate, Trennzeichen & Kodierung erklärt.">
+        content="CSV-Import in Lexware Office (früher lexoffice) und Lexware Desktop: Welche vier Felder übernommen werden, welche Formate gelten und warum Zeilen ohne Verwendungszweck stillschweigend verschwinden.">
     <meta name="twitter:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
 
     <script type="application/ld+json">
-    [
+[
         {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": "Lexware CSV Import: Alle Formate im Überblick",
-            "description": "Welche CSV-Formate akzeptiert Lexware? Spaltenaufbau, Datumsformate, Trennzeichen und Kodierung erklärt.",
-            "author": { "@type": "Person", "name": "Alan Özalp" },
-            "datePublished": "2026-03-09",
-            "dateModified": "2026-03-09",
-            "publisher": { "@type": "Organization", "name": "Bank2Lexware", "url": "https://www.bank2lexware.de/" },
-            "mainEntityOfPage": "https://www.bank2lexware.de/ratgeber/lexware-csv-import-formate/"
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": "Lexware CSV Import: Alle Formate im Überblick",
+                "description": "Welche CSV-Formate akzeptiert Lexware? Spaltenaufbau, Datumsformate, Trennzeichen und Kodierung erklärt.",
+                "author": {
+                        "@type": "Person",
+                        "name": "Alan Özalp"
+                },
+                "datePublished": "2026-03-09",
+                "dateModified": "2026-03-09",
+                "publisher": {
+                        "@type": "Organization",
+                        "name": "Bank2Lexware",
+                        "url": "https://www.bank2lexware.de/"
+                },
+                "mainEntityOfPage": "https://www.bank2lexware.de/ratgeber/lexware-csv-import-formate/"
         },
         {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Welche Spalten braucht eine Lexware-CSV-Datei?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Lexware erwartet mindestens: Umsatzdatum, Buchungstext (Empfänger/Auftraggeber), Verwendungszweck und Betrag. Zusätzliche Spalten wie Währung oder Kontonummer sind optional, aber hilfreich."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Welches Datumsformat verwendet Lexware?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Lexware erwartet das deutsche Format TT.MM.JJJJ (z. B. 15.03.2026). Andere Formate wie YYYY-MM-DD oder MM/DD/YYYY führen zu Importfehlern."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Welches Trennzeichen nutzt Lexware bei CSV-Dateien?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Lexware verwendet standardmäßig das Semikolon (;) als Trennzeichen. Komma-getrennte Dateien (wie von PayPal oder Revolut) müssen vorher konvertiert werden."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Welche Zeichenkodierung braucht Lexware?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Lexware arbeitet mit ANSI/Windows-1252 Kodierung. UTF-8-Dateien können Probleme mit Umlauten verursachen. Bank2Lexware konvertiert automatisch in die richtige Kodierung."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Warum schlägt mein CSV-Import in Lexware fehl?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Die häufigsten Ursachen: falsches Trennzeichen (Komma statt Semikolon), falsches Datumsformat, falsche Kodierung (UTF-8 statt ANSI) oder fehlende Pflichtfelder. Bank2Lexware löst all diese Probleme automatisch."
-                    }
-                }
-            ]
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Welche Spalten braucht eine Lexware-CSV-Datei?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Lexware erwartet mindestens: Umsatzdatum, Buchungstext (Empfänger/Auftraggeber), Verwendungszweck und Betrag. Zusätzliche Spalten wie Währung oder Kontonummer sind optional, aber hilfreich."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welches Datumsformat verwendet Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Lexware erwartet das deutsche Format TT.MM.JJJJ (z. B. 15.03.2026). Andere Formate wie YYYY-MM-DD oder MM/DD/YYYY führen zu Importfehlern."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welches Trennzeichen nutzt Lexware bei CSV-Dateien?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Lexware verwendet standardmäßig das Semikolon (;) als Trennzeichen. Komma-getrennte Dateien (wie von PayPal oder Revolut) müssen vorher konvertiert werden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welche Zeichenkodierung braucht Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Lexware arbeitet mit ANSI/Windows-1252 Kodierung. UTF-8-Dateien können Probleme mit Umlauten verursachen. Bank2Lexware konvertiert automatisch in die richtige Kodierung."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum schlägt mein CSV-Import in Lexware fehl?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Die häufigsten Ursachen: falsches Trennzeichen (Komma statt Semikolon), falsches Datumsformat, falsche Kodierung (UTF-8 statt ANSI) oder fehlende Pflichtfelder. Bank2Lexware löst all diese Probleme automatisch."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welche Felder übernimmt der CSV-Import in Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Nur vier: Datum (TT.MM.JJJJ), Auftraggeber/Empfänger, Verwendungszweck und Betrag. Kategorie, Steuersatz, Belegnummer und Saldo lassen sich über den Bank-CSV-Import nicht mitgeben – die Zuordnung erfolgt anschließend in Lexware."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum fehlen nach dem Import einzelne Buchungen?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Zeilen ohne Verwendungszweck werden beim Import übersprungen, ohne dass eine Fehlermeldung erscheint. Wenn Buchungen fehlen, ist das meist die Ursache und kein Formatproblem. Tragen Sie notfalls einen Platzhalter in die Spalte ein."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Erkennt Lexware doppelt importierte Umsätze?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Nein. Der CSV-Import führt keine Dublettenprüfung durch. Wird derselbe Zeitraum zweimal importiert, steht jede Buchung doppelt in den Büchern. Grenzen Sie den Zeitraum deshalb über den Saldo ab und prüfen Sie den Endstand nach dem Import."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie bekomme ich Belegnummer oder Steuerschlüssel in Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Nicht über den Bank-CSV-Import. Dafür gibt es den ASCII-Buchungsstapel der Desktop-Programme (Datei → Import → ASCII), den DATEV-EXTF-Export für die Steuerkanzlei oder die öffentliche API für automatisierte Anbindungen."
+                                }
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Bank2Lexware", "item": "https://www.bank2lexware.de/" },
-                { "@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://www.bank2lexware.de/ratgeber/" },
-                { "@type": "ListItem", "position": 3, "name": "Lexware CSV Import Formate", "item": "https://www.bank2lexware.de/ratgeber/lexware-csv-import-formate/" }
-            ]
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Ratgeber",
+                                "item": "https://www.bank2lexware.de/ratgeber/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 3,
+                                "name": "Lexware CSV Import Formate",
+                                "item": "https://www.bank2lexware.de/ratgeber/lexware-csv-import-formate/"
+                        }
+                ]
         }
-    ]
-    </script>
+]
+</script>
 
     <link rel="stylesheet" href="../../shared/styles.css">
 
@@ -276,6 +338,27 @@
             </div>
         </section>
 
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Was der CSV-Import in Lexware Office tatsächlich übernimmt</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Dieser Punkt kostet die meiste Zeit, weil er selten irgendwo steht: Der CSV-Import für elektronische Kontoauszüge in Lexware Office (früher lexoffice) übernimmt nur vier Felder. Alles andere, was in Ihrer Datei steht, wird beim Import verworfen.</p>
+            <div class="mt-6 space-y-3 text-sm leading-7 text-slate-600">
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Datum – im Format TT.MM.JJJJ</span><strong class="shrink-0 text-slate-900">wird übernommen</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Auftraggeber / Empfänger</span><strong class="shrink-0 text-slate-900">wird übernommen</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Verwendungszweck</span><strong class="shrink-0 text-slate-900">wird übernommen</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Betrag – vorzeichenbehaftet oder als Soll/Haben</span><strong class="shrink-0 text-slate-900">wird übernommen</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Kategorie, Steuersatz, Belegnummer, Saldo</span><strong class="shrink-0 text-slate-900">nicht importierbar</strong></div>
+            </div>
+            <p class="mt-6 text-sm leading-7 text-slate-600"><strong class="text-slate-900">Die Falle:</strong> Zeilen ohne Verwendungszweck werden übersprungen – ohne Fehlermeldung. Wenn nach dem Import Buchungen fehlen, ist fast immer das die Ursache, nicht ein Formatproblem. Schreiben Sie deshalb notfalls einen Platzhalter in die Spalte, statt sie leer zu lassen. Genauso wichtig: Der Import führt keine Dublettenprüfung durch. Wer denselben Zeitraum zweimal importiert, hat jede Buchung doppelt in den Büchern.</p>
+            <h3 class="mt-8 text-lg font-bold text-slate-900">Wenn vier Felder nicht reichen</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Wollen Sie Belegnummer, Konto, Gegenkonto, Steuerschlüssel oder Kostenstelle mitgeben, ist der Bank-CSV-Import der falsche Weg. Dafür gibt es andere Kanäle:</p>
+            <div class="mt-6 grid gap-4 md:grid-cols-3">
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">ASCII-Buchungsstapel</h4><p class="mt-2 text-sm leading-7 text-slate-600">In den Desktop-Programmen über Datei → Import → ASCII. Trägt Belegdatum, Konto, Gegenkonto und Steuerschlüssel.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">DATEV EXTF</h4><p class="mt-2 text-sm leading-7 text-slate-600">Der Weg zur Steuerkanzlei – ein vollständiger Buchungsstapel statt reiner Kontoumsätze.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">Öffentliche API</h4><p class="mt-2 text-sm leading-7 text-slate-600">Für automatisierte Anbindungen, wenn ein Dateiimport grundsätzlich zu grob ist.</p></article>
+            </div>
+            <p class="mt-6 text-sm leading-7 text-slate-600">Für den klassischen Fall – Kontoumsätze einer nicht angebundenen Bank nachtragen – bleibt der Bank-CSV-Import trotzdem der richtige und schnellste Weg. Die vier Felder reichen dafür vollkommen aus, weil die Zuordnung zu Kategorien ohnehin in Lexware passiert und nicht in der Datei.</p>
+        </section>
+
         <section class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,22rem)]">
             <article class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
                 <h2 class="text-2xl font-bold tracking-tight text-slate-900">Beispiel: So sieht eine korrekte Lexware-CSV aus</h2>
@@ -344,7 +427,12 @@
                         oder fehlende Pflichtfelder. Bank2Lexware löst all diese Probleme automatisch.
                     </p>
                 </article>
-            </div>
+            
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Welche Felder übernimmt der CSV-Import in Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nur vier: Datum (TT.MM.JJJJ), Auftraggeber/Empfänger, Verwendungszweck und Betrag. Kategorie, Steuersatz, Belegnummer und Saldo lassen sich über den Bank-CSV-Import nicht mitgeben – die Zuordnung erfolgt anschließend in Lexware.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Warum fehlen nach dem Import einzelne Buchungen?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Zeilen ohne Verwendungszweck werden beim Import übersprungen, ohne dass eine Fehlermeldung erscheint. Wenn Buchungen fehlen, ist das meist die Ursache und kein Formatproblem. Tragen Sie notfalls einen Platzhalter in die Spalte ein.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Erkennt Lexware doppelt importierte Umsätze?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nein. Der CSV-Import führt keine Dublettenprüfung durch. Wird derselbe Zeitraum zweimal importiert, steht jede Buchung doppelt in den Büchern. Grenzen Sie den Zeitraum deshalb über den Saldo ab und prüfen Sie den Endstand nach dem Import.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Wie bekomme ich Belegnummer oder Steuerschlüssel in Lexware?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nicht über den Bank-CSV-Import. Dafür gibt es den ASCII-Buchungsstapel der Desktop-Programme (Datei → Import → ASCII), den DATEV-EXTF-Export für die Steuerkanzlei oder die öffentliche API für automatisierte Anbindungen.</p></article></div>
         </section>
 
         <section class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
@@ -370,6 +458,13 @@
                 </a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
     <script src="../../shared/live-chat.js" defer></script>
 </body>

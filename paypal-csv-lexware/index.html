@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="light dark">
     <title>PayPal CSV in Lexware importieren – Kostenlos & Lokal | Bank2Lexware</title>
     <meta name="description"
-        content="PayPal-Umsätze kostenlos in Lexware-CSV umwandeln. 100% lokal im Browser, automatische Gebühren-Aufteilung & Währungsumrechnung. Jetzt testen!">
+        content="PayPal-CSV kostenlos für Lexware und Lexware Office (früher lexoffice) aufbereiten: Bruttoumsatz und Gebühren trennen, Fremdwährungen umrechnen – lokal im Browser.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -30,7 +30,7 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/paypal-csv-lexware/">
-    <meta property="article:modified_time" content="2026-03-09">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PayPal CSV in Lexware importieren – Kostenlos & Lokal | Bank2Lexware">
     <meta name="twitter:description"
@@ -38,102 +38,132 @@
     <meta name="twitter:image" content="https://www.bank2lexware.de/assets/og/paypal.jpg">
 
     <script type="application/ld+json">
-    [
+[
         {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "PayPal CSV in Lexware importieren",
-            "url": "https://www.bank2lexware.de/paypal-csv-lexware/",
-            "description": "Landingpage für den lokalen PayPal-zu-Lexware-Import mit Bank2Lexware.",
-            "isPartOf": {
-                "@type": "WebSite",
-                "name": "Bank2Lexware",
-                "url": "https://www.bank2lexware.de/"
-            }
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Wann hilft die PayPal-CSV für Lexware besonders?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Vor allem bei historischen Umsätzen, manuellen Nachimporten, fehlenden Buchungen und bei PayPal-Gebühren oder Fremdwährungen."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Werden die Daten hochgeladen?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Nein. Die Verarbeitung läuft lokal im Browser. Die CSV-Datei verlässt den Rechner nicht."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Welche PayPal-Datei wird benötigt?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Am besten der PayPal-Bericht Abgeschlossene Zahlungen als CSV. Daraus erstellt Bank2Lexware eine Lexware-kompatible Importdatei."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Wie exportiere ich PayPal-Umsätze als CSV?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Loggen Sie sich in Ihr PayPal-Geschäftskonto ein, gehen Sie zu Berichte > Aktivitäten herunterladen, wählen Sie 'Abgeschlossene Zahlungen' als CSV und erstellen Sie den Bericht."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Kann ich mehrere PayPal-CSVs gleichzeitig importieren?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Aktuell wird pro Durchlauf eine CSV-Datei verarbeitet. Sie können aber mehrere Dateien nacheinander konvertieren und die Ergebnisse einzeln in Lexware importieren."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Was passiert mit PayPal-Gebühren beim Import?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "PayPal-Gebühren werden automatisch als separate Buchungszeilen ausgewiesen. So können Sie Gebühren in Lexware korrekt als Betriebsausgabe verbuchen."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Funktioniert das Tool auch mit Lexware Financial Office?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Ja. Das erzeugte CSV-Format ist mit allen Lexware-Produkten kompatibel, die den Standard-CSV-Import unterstützen, einschließlich Lexware Financial Office."
-                    }
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": "PayPal CSV in Lexware importieren",
+                "url": "https://www.bank2lexware.de/paypal-csv-lexware/",
+                "description": "PayPal-CSV kostenlos für Lexware und Lexware Office (früher lexoffice) aufbereiten: Bruttoumsatz und Gebühren trennen, Fremdwährungen umrechnen – lokal im Browser.",
+                "isPartOf": {
+                        "@type": "WebSite",
+                        "name": "Bank2Lexware",
+                        "url": "https://www.bank2lexware.de/"
                 }
-            ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Bank2Lexware", "item": "https://www.bank2lexware.de/" },
-                { "@type": "ListItem", "position": 2, "name": "PayPal CSV importieren", "item": "https://www.bank2lexware.de/paypal-csv-lexware/" }
-            ]
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Wann hilft die PayPal-CSV für Lexware besonders?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Vor allem bei historischen Umsätzen, manuellen Nachimporten, fehlenden Buchungen und bei PayPal-Gebühren oder Fremdwährungen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Werden die Daten hochgeladen?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Nein. Die Verarbeitung läuft lokal im Browser. Die CSV-Datei verlässt den Rechner nicht."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Welche PayPal-Datei wird benötigt?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Am besten der PayPal-Bericht Abgeschlossene Zahlungen als CSV. Daraus erstellt Bank2Lexware eine Lexware-kompatible Importdatei."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie exportiere ich PayPal-Umsätze als CSV?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Loggen Sie sich in Ihr PayPal-Geschäftskonto ein, gehen Sie zu Berichte > Aktivitäten herunterladen, wählen Sie 'Abgeschlossene Zahlungen' als CSV und erstellen Sie den Bericht."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Kann ich mehrere PayPal-CSVs gleichzeitig importieren?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Aktuell wird pro Durchlauf eine CSV-Datei verarbeitet. Sie können aber mehrere Dateien nacheinander konvertieren und die Ergebnisse einzeln in Lexware importieren."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Was passiert mit PayPal-Gebühren beim Import?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "PayPal-Gebühren werden automatisch als separate Buchungszeilen ausgewiesen. So können Sie Gebühren in Lexware korrekt als Betriebsausgabe verbuchen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Funktioniert das Tool auch mit Lexware Financial Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja. Das erzeugte CSV-Format ist mit allen Lexware-Produkten kompatibel, die den Standard-CSV-Import unterstützen, einschließlich Lexware Financial Office."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden."
+                                }
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            "name": "PayPal CSV in Lexware importieren",
-            "description": "So importieren Sie PayPal-Umsätze in Lexware Office.",
-            "step": [
-                { "@type": "HowToStep", "name": "CSV exportieren", "text": "In PayPal unter Berichte den Typ 'Abgeschlossene Zahlungen' wählen und als CSV exportieren." },
-                { "@type": "HowToStep", "name": "Datei konvertieren", "text": "Die CSV-Datei in den Bank2Lexware PayPal-Konverter ziehen – Gebühren und Währungen werden automatisch aufbereitet." },
-                { "@type": "HowToStep", "name": "In Lexware importieren", "text": "Die erzeugte Lexware-CSV herunterladen und über den CSV-Import in Lexware einspielen." }
-            ]
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "PayPal CSV importieren",
+                                "item": "https://www.bank2lexware.de/paypal-csv-lexware/"
+                        }
+                ]
+        },
+        {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "PayPal CSV in Lexware importieren",
+                "description": "So importieren Sie PayPal-Umsätze in Lexware Office.",
+                "step": [
+                        {
+                                "@type": "HowToStep",
+                                "name": "CSV exportieren",
+                                "text": "In PayPal unter Berichte den Typ 'Abgeschlossene Zahlungen' wählen und als CSV exportieren."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Datei konvertieren",
+                                "text": "Die CSV-Datei in den Bank2Lexware PayPal-Konverter ziehen – Gebühren und Währungen werden automatisch aufbereitet."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "In Lexware importieren",
+                                "text": "Die erzeugte Lexware-CSV herunterladen und über den CSV-Import in Lexware einspielen."
+                        }
+                ]
         }
-    ]
-    </script>
+]
+</script>
 
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
@@ -326,7 +356,11 @@
                         Ja. Das erzeugte CSV-Format ist mit allen Lexware-Produkten kompatibel, die den Standard-CSV-Import unterstützen, einschließlich Lexware Financial Office.
                     </p>
                 </article>
-            </div>
+            
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Wann hilft die PayPal-CSV für Lexware besonders?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Vor allem bei historischen Umsätzen, manuellen Nachimporten, fehlenden Buchungen und bei PayPal-Gebühren oder Fremdwährungen.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Werden die Daten hochgeladen?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nein. Die Verarbeitung läuft lokal im Browser. Die CSV-Datei verlässt den Rechner nicht.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Welche PayPal-Datei wird benötigt?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Am besten der PayPal-Bericht Abgeschlossene Zahlungen als CSV. Daraus erstellt Bank2Lexware eine Lexware-kompatible Importdatei.</p></article></div>
         </section>
 
         <section class="mt-12 rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
@@ -366,6 +400,13 @@
                 </a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
     <script src="../shared/live-chat.js" defer></script>
 </body>

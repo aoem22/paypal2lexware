@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="light dark">
     <title>Historische Bankdaten in Lexware nachpflegen | Bank2Lexware</title>
     <meta name="description"
-        content="Alte Bankumsätze nachträglich in Lexware importieren. Schritt-für-Schritt Anleitung für historische CSV-Daten von PayPal, Revolut & Banken. Kostenlos!">
+        content="Alte Bankumsätze nachträglich in Lexware oder Lexware Office (früher lexoffice) importieren. Schritt-für-Schritt-Anleitung für historische CSV-Daten von PayPal, Revolut & Banken.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -30,7 +30,7 @@
     <meta property="og:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="article:modified_time" content="2026-03-09">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Historische Bankdaten in Lexware nachpflegen | Bank2Lexware">
     <meta name="twitter:description"
@@ -38,88 +38,138 @@
     <meta name="twitter:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
 
     <script type="application/ld+json">
-    [
+[
         {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": "Historische Bankdaten in Lexware nachpflegen",
-            "description": "Alte Bankumsätze nachträglich in Lexware importieren. Schritt-für-Schritt Anleitung für historische CSV-Daten.",
-            "author": { "@type": "Person", "name": "Alan Özalp" },
-            "datePublished": "2026-03-09",
-            "dateModified": "2026-03-09",
-            "publisher": { "@type": "Organization", "name": "Bank2Lexware", "url": "https://www.bank2lexware.de/" },
-            "mainEntityOfPage": "https://www.bank2lexware.de/ratgeber/historische-bankdaten-lexware/"
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": "Historische Bankdaten in Lexware nachpflegen",
+                "description": "Alte Bankumsätze nachträglich in Lexware importieren. Schritt-für-Schritt Anleitung für historische CSV-Daten.",
+                "author": {
+                        "@type": "Person",
+                        "name": "Alan Özalp"
+                },
+                "datePublished": "2026-03-09",
+                "dateModified": "2026-03-09",
+                "publisher": {
+                        "@type": "Organization",
+                        "name": "Bank2Lexware",
+                        "url": "https://www.bank2lexware.de/"
+                },
+                "mainEntityOfPage": "https://www.bank2lexware.de/ratgeber/historische-bankdaten-lexware/"
         },
         {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            "name": "Historische Bankdaten in Lexware importieren",
-            "description": "So importieren Sie alte Bankumsätze nachträglich in Lexware Office.",
-            "step": [
-                { "@type": "HowToStep", "name": "Zeitraum bestimmen", "text": "Identifizieren Sie den fehlenden Zeitraum in Lexware durch Abgleich mit Kontoauszügen." },
-                { "@type": "HowToStep", "name": "CSV exportieren", "text": "Exportieren Sie die historischen Umsätze aus Ihrem Online-Banking, PayPal oder Revolut als CSV-Datei." },
-                { "@type": "HowToStep", "name": "Offline-Konto anlegen", "text": "Falls noch nicht vorhanden, legen Sie ein Offline-Konto in Lexware für den Import an." },
-                { "@type": "HowToStep", "name": "CSV konvertieren", "text": "Konvertieren Sie die CSV-Datei mit Bank2Lexware in das Lexware-kompatible Format." },
-                { "@type": "HowToStep", "name": "In Lexware importieren", "text": "Importieren Sie die konvertierte Datei in das Offline-Konto und prüfen Sie die Buchungen." }
-            ]
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Historische Bankdaten in Lexware importieren",
+                "description": "So importieren Sie alte Bankumsätze nachträglich in Lexware Office.",
+                "step": [
+                        {
+                                "@type": "HowToStep",
+                                "name": "Zeitraum bestimmen",
+                                "text": "Identifizieren Sie den fehlenden Zeitraum in Lexware durch Abgleich mit Kontoauszügen."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "CSV exportieren",
+                                "text": "Exportieren Sie die historischen Umsätze aus Ihrem Online-Banking, PayPal oder Revolut als CSV-Datei."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Offline-Konto anlegen",
+                                "text": "Falls noch nicht vorhanden, legen Sie ein Offline-Konto in Lexware für den Import an."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "CSV konvertieren",
+                                "text": "Konvertieren Sie die CSV-Datei mit Bank2Lexware in das Lexware-kompatible Format."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "In Lexware importieren",
+                                "text": "Importieren Sie die konvertierte Datei in das Offline-Konto und prüfen Sie die Buchungen."
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Wie weit zurück kann ich Bankdaten in Lexware importieren?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Technisch gibt es keine Begrenzung in Lexware. Die Einschränkung liegt bei Ihrer Bank: Die meisten Banken bieten CSV-Exporte für 1-3 Jahre an. PayPal erlaubt Exporte bis zu 7 Jahre zurück."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Kann ich historische Daten in ein bestehendes Konto importieren?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Ja, aber es empfiehlt sich, ein Offline-Konto zu verwenden, um Konflikte mit der Live-Bankanbindung zu vermeiden. So können Sie alte Zeiträume sauber nachtragen, ohne laufende Buchungen zu beeinflussen."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Was tun, wenn meine Bank keine alten CSV-Exporte anbietet?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Viele Banken bieten auf Anfrage Kontoauszüge als PDF an, die Sie manuell in eine CSV-Tabelle übertragen können. Alternativ können Sie ältere Papier-Kontoauszüge digitalisieren."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Entstehen Duplikate beim Import historischer Daten?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Wenn Sie nur den tatsächlich fehlenden Zeitraum exportieren und importieren, entstehen keine Duplikate. Lexware bietet zusätzlich eine Dublettenprüfung beim CSV-Import."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Brauche ich für historische Daten ein separates Konto in Lexware?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Nicht zwingend, aber empfehlenswert. Ein Offline-Konto für historische Imports hält die Daten sauber getrennt von der laufenden Bankanbindung."
-                    }
-                }
-            ]
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Wie weit zurück kann ich Bankdaten in Lexware importieren?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Technisch gibt es keine Begrenzung in Lexware. Die Einschränkung liegt bei Ihrer Bank: Die meisten Banken bieten CSV-Exporte für 1-3 Jahre an. PayPal erlaubt Exporte bis zu 7 Jahre zurück."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Kann ich historische Daten in ein bestehendes Konto importieren?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja, aber es empfiehlt sich, ein Offline-Konto zu verwenden, um Konflikte mit der Live-Bankanbindung zu vermeiden. So können Sie alte Zeiträume sauber nachtragen, ohne laufende Buchungen zu beeinflussen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Was tun, wenn meine Bank keine alten CSV-Exporte anbietet?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Viele Banken bieten auf Anfrage Kontoauszüge als PDF an, die Sie manuell in eine CSV-Tabelle übertragen können. Alternativ können Sie ältere Papier-Kontoauszüge digitalisieren."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Entstehen Duplikate beim Import historischer Daten?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Wenn Sie nur den tatsächlich fehlenden Zeitraum exportieren und importieren, entstehen keine Duplikate. Lexware bietet zusätzlich eine Dublettenprüfung beim CSV-Import."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Brauche ich für historische Daten ein separates Konto in Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Nicht zwingend, aber empfehlenswert. Ein Offline-Konto für historische Imports hält die Daten sauber getrennt von der laufenden Bankanbindung."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden."
+                                }
+                        }
+                ]
         },
         {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Bank2Lexware", "item": "https://www.bank2lexware.de/" },
-                { "@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://www.bank2lexware.de/ratgeber/" },
-                { "@type": "ListItem", "position": 3, "name": "Historische Bankdaten", "item": "https://www.bank2lexware.de/ratgeber/historische-bankdaten-lexware/" }
-            ]
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Ratgeber",
+                                "item": "https://www.bank2lexware.de/ratgeber/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 3,
+                                "name": "Historische Bankdaten",
+                                "item": "https://www.bank2lexware.de/ratgeber/historische-bankdaten-lexware/"
+                        }
+                ]
         }
-    ]
-    </script>
+]
+</script>
 
     <link rel="stylesheet" href="../../shared/styles.css">
 
@@ -330,7 +380,10 @@
                             getrennt von der laufenden Bankanbindung.
                         </p>
                     </article>
-                </div>
+                
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Anleitungen, Foreneinträge und Plugin-Namen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten. Die hier beschriebenen CSV-Workflows funktionieren mit beiden.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Wie weit zurück kann ich Bankdaten in Lexware importieren?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Technisch gibt es keine Begrenzung in Lexware. Die Einschränkung liegt bei Ihrer Bank: Die meisten Banken bieten CSV-Exporte für 1-3 Jahre an. PayPal erlaubt Exporte bis zu 7 Jahre zurück.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="text-base font-bold text-slate-900">Brauche ich für historische Daten ein separates Konto in Lexware?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Nicht zwingend, aber empfehlenswert. Ein Offline-Konto für historische Imports hält die Daten sauber getrennt von der laufenden Bankanbindung.</p></article></div>
             </article>
 
             <aside class="rounded-[2rem] border border-slate-200 bg-[#003087] p-8 text-white shadow-sm">
@@ -363,6 +416,13 @@
                 </a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
     <script src="../../shared/live-chat.js" defer></script>
 </body>

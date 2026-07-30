@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>N26 mit Lexware verbinden – Probleme &amp; CSV Workaround | Bank2Lexware</title>
-    <meta name="description" content="N26 und Lexware Office verbinden, Störungen prüfen und fehlende Bankumsätze per CSV oder Offline-Konto nachimportieren.">
+    <title>N26 mit Lexware Office / lexoffice verbinden – CSV-Workaround | Bank2Lexware</title>
+    <meta name="description" content="N26 mit Lexware Office (früher lexoffice) verbinden: Was tun, wenn der Bankabruf hängt – CSV-Export, Zeitraumlücken schließen und Salden wieder abgleichen.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -17,15 +17,15 @@
     <link rel="alternate" hreflang="x-default" href="https://www.bank2lexware.de/n26-lexware/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💶</text></svg>">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="N26 mit Lexware verbinden – Probleme &amp; CSV Workaround | Bank2Lexware">
-    <meta property="og:description" content="N26 und Lexware Office verbinden, Störungen prüfen und fehlende Bankumsätze per CSV oder Offline-Konto nachimportieren.">
+    <meta property="og:title" content="N26 mit Lexware Office / lexoffice verbinden – CSV-Workaround | Bank2Lexware">
+    <meta property="og:description" content="N26 mit Lexware Office (früher lexoffice) verbinden: Was tun, wenn der Bankabruf hängt – CSV-Export, Zeitraumlücken schließen und Salden wieder abgleichen.">
     <meta property="og:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/n26-lexware/">
-    <meta property="article:modified_time" content="2026-05-10">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
 [
@@ -34,7 +34,7 @@
                 "@type": "WebPage",
                 "name": "N26 mit Lexware verbinden",
                 "url": "https://www.bank2lexware.de/n26-lexware/",
-                "description": "N26 und Lexware Office verbinden, Störungen prüfen und fehlende Bankumsätze per CSV oder Offline-Konto nachimportieren.",
+                "description": "N26 mit Lexware Office (früher lexoffice) verbinden: Was tun, wenn der Bankabruf hängt – CSV-Export, Zeitraumlücken schließen und Salden wieder abgleichen.",
                 "isPartOf": {
                         "@type": "WebSite",
                         "name": "Bank2Lexware",
@@ -67,6 +67,30 @@
                                 "acceptedAnswer": {
                                         "@type": "Answer",
                                         "text": "Für Workarounds und historische Daten kann ein Offline-Konto sinnvoll sein."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum bricht der N26-Abruf in Lexware ab?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Meist liegt es an der starken Kundenauthentifizierung: Die Freigabe für den Kontozugriff läuft nach einigen Wochen ab und muss in der N26-App erneut bestätigt werden. Bis das passiert, ruft Lexware still nichts mehr ab – ohne deutliche Fehlermeldung. Prüfen Sie deshalb zuerst das Datum des letzten erfolgreichen Abrufs."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie vermeide ich doppelte Buchungen beim Nachimport?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Grenzen Sie das Fenster über den Saldo ab, nicht über das Datum aus dem Gedächtnis, und importieren Sie in ein Konto, dessen Stand Sie danach gegen die N26-App prüfen. Da der N26-Export keine Transaktions-ID enthält, ist der Saldenabgleich am Endtag die einzige verlässliche Kontrolle."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Gilt das auch für lexoffice?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja – lexoffice heißt inzwischen Lexware Office. Der Ablauf ist identisch: Freigabe in der N26-App erneuern, Lücke über den Saldo bestimmen, Zeitraum als CSV nachimportieren."
                                 }
                         }
                 ]
@@ -117,7 +141,7 @@
                 ]
         }
 ]
-    </script>
+</script>
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
 
@@ -143,7 +167,7 @@
         </section>
 
         <section class="grid gap-4 md:grid-cols-2">
-            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Suchintention</h2><p class="mt-3 text-sm leading-7 text-slate-600">Zielt auf lexoffice n26 probleme, lexoffice n26 störung, lexoffice n26 anbinden und n26 schnittstelle lexoffice.</p></article>
+            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Wann Sie diese Seite brauchen</h2><p class="mt-3 text-sm leading-7 text-slate-600">Der automatische N26-Abruf hängt, liefert doppelte Zeilen oder hört an einem bestimmten Datum einfach auf – und Sie brauchen die fehlenden Wochen trotzdem in der Buchhaltung.</p></article>
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Buchhaltungsproblem</h2><p class="mt-3 text-sm leading-7 text-slate-600">Abrufprobleme führen schnell zu Saldenabweichungen. Lexware braucht vollständige Bankbewegungen, auch wenn die Anbindung temporär nicht funktioniert.</p></article>
         </section>
 
@@ -168,11 +192,28 @@
         </section>
 
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Was der N26-CSV-Export mitbringt – und was fehlt</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Bevor Sie eine Lücke per CSV schließen, lohnt ein Blick darauf, was N26 überhaupt exportiert. Der Export enthält Buchungsdatum, Wertstellung, Empfänger, Verwendungszweck, Betrag und Währung. Was er nicht enthält, ist eine stabile Transaktions-ID – und genau die bräuchte man, um sicher zu erkennen, ob eine Zeile schon gebucht ist.</p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Praktische Folge: Der Dublettenschutz muss über die Kombination aus Datum, Betrag und Verwendungszweck laufen. Bei runden Beträgen ohne Verwendungszweck – zwei Barabhebungen über 50 € am selben Tag – reicht das nicht. Solche Fälle prüfen Sie einmal von Hand, bevor Sie importieren.</p>
+            <h3 class="mt-8 text-lg font-bold text-slate-900">Zeitraumlücke sauber bestimmen</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Der häufigste Fehler beim Nachimport ist ein um einen Tag verschobenes Fenster – dann fehlt eine Buchung oder eine ist doppelt drin. Gehen Sie deshalb vom Saldo aus, nicht vom Gefühl:</p>
+            <div class="mt-6 grid gap-4 md:grid-cols-3">
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">1. Letzter guter Tag</h4><p class="mt-2 text-sm leading-7 text-slate-600">Der letzte Tag, an dem der Lexware-Saldo exakt dem N26-Saldo entsprach.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">2. Erster neuer Tag</h4><p class="mt-2 text-sm leading-7 text-slate-600">Der Tag, ab dem der automatische Abruf wieder vollständig lief.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h4 class="font-bold text-slate-900">3. Fenster exportieren</h4><p class="mt-2 text-sm leading-7 text-slate-600">Genau dazwischen exportieren – Grenztage einschließen und danach prüfen.</p></article>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Nach dem Import muss der Lexware-Saldo am Endtag exakt dem N26-Saldo entsprechen. Stimmt er auf den Cent, war das Fenster richtig gesetzt. Weicht er ab, ist die Differenz fast immer genau eine Buchung – suchen Sie gezielt nach diesem Betrag, statt die ganze Liste erneut durchzugehen.</p>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
             <h2 class="text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
             <div class="mt-6 space-y-5">
                 <article><h3 class="text-base font-bold text-slate-900">Warum hat Lexware Probleme mit N26?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Bankabrufe können je nach Schnittstelle, Zeitraum oder Bankstatus temporär lückenhaft sein.</p></article>
                 <article><h3 class="text-base font-bold text-slate-900">Wie importiere ich fehlende N26-Umsätze?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Exportieren Sie den fehlenden Zeitraum als CSV und importieren Sie ihn kontrolliert nach Lexware.</p></article>
                 <article><h3 class="text-base font-bold text-slate-900">Soll ich ein Offline-Konto nutzen?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Für Workarounds und historische Daten kann ein Offline-Konto sinnvoll sein.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Warum bricht der N26-Abruf in Lexware ab?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Meist liegt es an der starken Kundenauthentifizierung: Die Freigabe für den Kontozugriff läuft nach einigen Wochen ab und muss in der N26-App erneut bestätigt werden. Bis das passiert, ruft Lexware still nichts mehr ab – ohne deutliche Fehlermeldung. Prüfen Sie deshalb zuerst das Datum des letzten erfolgreichen Abrufs.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Wie vermeide ich doppelte Buchungen beim Nachimport?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Grenzen Sie das Fenster über den Saldo ab, nicht über das Datum aus dem Gedächtnis, und importieren Sie in ein Konto, dessen Stand Sie danach gegen die N26-App prüfen. Da der N26-Export keine Transaktions-ID enthält, ist der Saldenabgleich am Endtag die einzige verlässliche Kontrolle.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Gilt das auch für lexoffice?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Ja – lexoffice heißt inzwischen Lexware Office. Der Ablauf ist identisch: Freigabe in der N26-App erneuern, Lücke über den Saldo bestimmen, Zeitraum als CSV nachimportieren.</p></article>
             </div>
         </section>
 
@@ -185,6 +226,13 @@
                 <a href="../finom-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Finom mit Lexware verbinden</a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 </body>
 

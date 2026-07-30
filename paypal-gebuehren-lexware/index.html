@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>PayPal Gebühren in Lexware buchen – Praxisbeispiel | Bank2Lexware</title>
-    <meta name="description" content="PayPal-Gebühren, Rückzahlungen und Fremdwährungen in Lexware sauber buchen. Praxis-Workflow mit CSV-Import und Gebühren-Splitting.">
+    <title>PayPal-Gebühren in Lexware Office / lexoffice buchen | Bank2Lexware</title>
+    <meta name="description" content="PayPal-Gebühren in Lexware Office (früher lexoffice) richtig buchen: Warum der Bruttoumsatz zählt, wie Sie PayPal als eigenes Konto führen und Rückzahlungen sauber gegenbuchen.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Alan Özalp">
     <meta name="theme-color" content="#f4f6fa">
@@ -17,15 +17,15 @@
     <link rel="alternate" hreflang="x-default" href="https://www.bank2lexware.de/paypal-gebuehren-lexware/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💶</text></svg>">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PayPal Gebühren in Lexware buchen – Praxisbeispiel | Bank2Lexware">
-    <meta property="og:description" content="PayPal-Gebühren, Rückzahlungen und Fremdwährungen in Lexware sauber buchen. Praxis-Workflow mit CSV-Import und Gebühren-Splitting.">
+    <meta property="og:title" content="PayPal-Gebühren in Lexware Office / lexoffice buchen | Bank2Lexware">
+    <meta property="og:description" content="PayPal-Gebühren in Lexware Office (früher lexoffice) richtig buchen: Warum der Bruttoumsatz zählt, wie Sie PayPal als eigenes Konto führen und Rückzahlungen sauber gegenbuchen.">
     <meta property="og:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Bank2Lexware">
     <meta property="og:url" content="https://www.bank2lexware.de/paypal-gebuehren-lexware/">
-    <meta property="article:modified_time" content="2026-05-10">
+    <meta property="article:modified_time" content="2026-07-31">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
 [
@@ -34,7 +34,7 @@
                 "@type": "WebPage",
                 "name": "PayPal-Gebühren in Lexware buchen",
                 "url": "https://www.bank2lexware.de/paypal-gebuehren-lexware/",
-                "description": "PayPal-Gebühren, Rückzahlungen und Fremdwährungen in Lexware sauber buchen. Praxis-Workflow mit CSV-Import und Gebühren-Splitting.",
+                "description": "PayPal-Gebühren in Lexware Office (früher lexoffice) richtig buchen: Warum der Bruttoumsatz zählt, wie Sie PayPal als eigenes Konto führen und Rückzahlungen sauber gegenbuchen.",
                 "isPartOf": {
                         "@type": "WebSite",
                         "name": "Bank2Lexware",
@@ -67,6 +67,38 @@
                                 "acceptedAnswer": {
                                         "@type": "Answer",
                                         "text": "Ja. Der PayPal-Workflow bereitet Bruttoumsätze und Gebühren getrennt für den Lexware-Import vor."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Buche ich 100 € oder 96,51 € als Umsatz?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "100 €. Umsatzsteuerlich zählt, was der Kunde aufwendet, nicht was nach Abzug der Gebühr bei Ihnen ankommt. Die 3,49 € PayPal-Gebühr sind ein eigener Aufwand. Wer den Nettozufluss als Erlös bucht, meldet dauerhaft zu wenig Umsatzsteuer."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Ist die PayPal-Gebühr mit Vorsteuer belastet?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "In aller Regel nicht: Zahlungsverkehrsleistungen sind umsatzsteuerfrei, PayPal weist auf der Gebühr keine Umsatzsteuer aus. Buchen Sie sie deshalb ohne Vorsteuerabzug. Für Ihren konkreten Fall – etwa bei einem Konto außerhalb Deutschlands – sollte das Ihr Steuerberater bestätigen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie behandle ich PayPal-Zahlungen in Fremdwährung?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Maßgeblich ist der Kurs am Tag der Leistung, nicht der Kurs, den PayPal beim späteren Umtausch anwendet. Die Differenz zwischen beiden ist ein Kursgewinn oder -verlust und gehört auf ein eigenes Konto – nicht in den Umsatz."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Funktioniert das genauso in lexoffice?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja. lexoffice heißt heute Lexware Office. Legen Sie PayPal dort ebenfalls als eigenes Konto an, statt die Zahlungen über das Girokonto laufen zu lassen – dann stimmen Saldo und Bankabgleich dauerhaft."
                                 }
                         }
                 ]
@@ -117,7 +149,7 @@
                 ]
         }
 ]
-    </script>
+</script>
     <link rel="preload" href="../shared/styles.css" as="style">
     <link rel="stylesheet" href="../shared/styles.css">
 
@@ -143,7 +175,7 @@
         </section>
 
         <section class="grid gap-4 md:grid-cols-2">
-            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Suchintention</h2><p class="mt-3 text-sm leading-7 text-slate-600">Zielt auf Suchanfragen wie lexoffice paypal gebühren buchen, paypal gebühren lexoffice, paypal rückzahlung buchen und paypal gebühren rückzahlung.</p></article>
+            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Wann Sie diese Seite brauchen</h2><p class="mt-3 text-sm leading-7 text-slate-600">Der Kunde hat 100 € gezahlt, auf dem PayPal-Konto stehen 96,51 € – und Sie fragen sich, ob Sie 100 € oder 96,51 € als Umsatz buchen. Die Antwort entscheidet über Ihre Umsatzsteuer, und sie lautet: 100 €.</p></article>
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Buchhaltungsproblem</h2><p class="mt-3 text-sm leading-7 text-slate-600">Wer nur den Nettozufluss bucht, verliert die Verbindung zwischen Umsatz, PayPal-Gebühr und möglicher Rückerstattung. Das führt später zu Abstimmungsfehlern.</p></article>
         </section>
 
@@ -168,11 +200,30 @@
         </section>
 
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Warum die Gebühr den Umsatz nicht mindern darf</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Umsatzsteuerlich ist das Entgelt das, was der Kunde aufwendet – nicht das, was bei Ihnen ankommt. PayPal behält die Gebühr aus Ihrem Guthaben ein; das ist ein eigener Aufwand, kein Rabatt auf den Verkauf. Wer nur den Nettozufluss bucht, weist zu wenig Umsatz und zu wenig Vorsteuer-relevanten Aufwand aus. An einem Verkauf über 100 € sieht das so aus:</p>
+            <div class="mt-6 space-y-3 text-sm leading-7 text-slate-600">
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Erlös brutto (Kunde zahlt)</span><strong class="shrink-0 text-slate-900">100,00 €</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>davon 19 % Umsatzsteuer</span><strong class="shrink-0 text-slate-900">15,97 €</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>PayPal-Gebühr als eigener Aufwand</span><strong class="shrink-0 text-slate-900">3,49 €</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Zufluss auf dem PayPal-Konto</span><strong class="shrink-0 text-slate-900">96,51 €</strong></div>
+            </div>
+            <p class="mt-6 text-sm leading-7 text-slate-600">Buchen Sie stattdessen 96,51 € als Erlös, melden Sie rund 56 Cent zu wenig Umsatzsteuer – pro Verkauf. Bei ein paar hundert Transaktionen im Jahr ist das keine Rundungsdifferenz mehr, sondern eine Position, die bei einer Prüfung auffällt.</p>
+            <h3 class="mt-8 text-lg font-bold text-slate-900">Behandeln Sie das PayPal-Konto wie ein Bankkonto</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Der saubere Weg ist, PayPal in Lexware als eigenes Konto zu führen und nicht als Durchlaufposten des Girokontos. Dann gibt es drei getrennte Vorgänge: der Verkauf erhöht das PayPal-Konto um 100 €, die Gebühr mindert es um 3,49 €, und die spätere Überweisung aufs Girokonto ist ein reiner Umbuchungsvorgang ohne Ertrags- oder Aufwandswirkung. Der PayPal-Saldo in der Buchhaltung muss danach jederzeit mit dem echten PayPal-Kontostand übereinstimmen – das ist die Kontrolle, die den ganzen Monat trägt.</p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Erstattet PayPal eine Gebühr zurück – etwa bei einem stornierten Verkauf – gehört sie auf dasselbe Aufwandskonto mit umgekehrtem Vorzeichen, nicht auf ein Ertragskonto. Sonst bläht sich der Umsatz künstlich auf.</p>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
             <h2 class="text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
             <div class="mt-6 space-y-5">
                 <article><h3 class="text-base font-bold text-slate-900">Wie buche ich PayPal-Gebühren in Lexware?</h3><p class="mt-2 text-sm leading-7 text-slate-600">PayPal-Gebühren sollten als eigene Kostenzeile oder eigener Aufwand erfasst werden, damit Umsatz und Zahlungsgebühr nachvollziehbar getrennt bleiben.</p></article>
                 <article><h3 class="text-base font-bold text-slate-900">Warum stimmt PayPal nicht mit Lexware überein?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Häufig fehlen Gebühren, Rückzahlungen, Währungsumrechnungen oder alte Zeiträume im Import.</p></article>
                 <article><h3 class="text-base font-bold text-slate-900">Kann Bank2Lexware PayPal-Gebühren splitten?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Ja. Der PayPal-Workflow bereitet Bruttoumsätze und Gebühren getrennt für den Lexware-Import vor.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Buche ich 100 € oder 96,51 € als Umsatz?</h3><p class="mt-2 text-sm leading-7 text-slate-600">100 €. Umsatzsteuerlich zählt, was der Kunde aufwendet, nicht was nach Abzug der Gebühr bei Ihnen ankommt. Die 3,49 € PayPal-Gebühr sind ein eigener Aufwand. Wer den Nettozufluss als Erlös bucht, meldet dauerhaft zu wenig Umsatzsteuer.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Ist die PayPal-Gebühr mit Vorsteuer belastet?</h3><p class="mt-2 text-sm leading-7 text-slate-600">In aller Regel nicht: Zahlungsverkehrsleistungen sind umsatzsteuerfrei, PayPal weist auf der Gebühr keine Umsatzsteuer aus. Buchen Sie sie deshalb ohne Vorsteuerabzug. Für Ihren konkreten Fall – etwa bei einem Konto außerhalb Deutschlands – sollte das Ihr Steuerberater bestätigen.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Wie behandle ich PayPal-Zahlungen in Fremdwährung?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Maßgeblich ist der Kurs am Tag der Leistung, nicht der Kurs, den PayPal beim späteren Umtausch anwendet. Die Differenz zwischen beiden ist ein Kursgewinn oder -verlust und gehört auf ein eigenes Konto – nicht in den Umsatz.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Funktioniert das genauso in lexoffice?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Ja. lexoffice heißt heute Lexware Office. Legen Sie PayPal dort ebenfalls als eigenes Konto an, statt die Zahlungen über das Girokonto laufen zu lassen – dann stimmen Saldo und Bankabgleich dauerhaft.</p></article>
             </div>
         </section>
 
@@ -185,6 +236,13 @@
                 <a href="../fehlende-umsaetze-lexware-importieren/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Fehlende Umsätze in Lexware importieren</a>
             </div>
         </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
     </main>
 </body>
 

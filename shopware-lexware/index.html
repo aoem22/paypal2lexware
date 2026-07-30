@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Shopware mit Lexware Office / lexoffice verbinden – Stripe, Klarna &amp; Mollie | Bank2Lexware</title>
+    <meta name="description" content="Shopware-Umsätze in Lexware Office (früher lexoffice) buchen: Warum der Zahlungsanbieter – Stripe, Klarna, Mollie oder PayPal – die eigentliche Datenquelle ist und wie Sie Payouts sauber abstimmen.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Alan Özalp">
+    <meta name="theme-color" content="#f4f6fa">
+    <link rel="canonical" href="https://www.bank2lexware.de/shopware-lexware/">
+    <link rel="alternate" hreflang="de" href="https://www.bank2lexware.de/shopware-lexware/">
+    <link rel="alternate" hreflang="de-AT" href="https://www.bank2lexware.de/shopware-lexware/">
+    <link rel="alternate" hreflang="de-CH" href="https://www.bank2lexware.de/shopware-lexware/">
+    <link rel="alternate" hreflang="x-default" href="https://www.bank2lexware.de/shopware-lexware/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💶</text></svg>">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Shopware mit Lexware Office / lexoffice verbinden – Stripe, Klarna &amp; Mollie | Bank2Lexware">
+    <meta property="og:description" content="Shopware-Umsätze in Lexware Office (früher lexoffice) buchen: Warum der Zahlungsanbieter – Stripe, Klarna, Mollie oder PayPal – die eigentliche Datenquelle ist und wie Sie Payouts sauber abstimmen.">
+    <meta property="og:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="Bank2Lexware">
+    <meta property="og:url" content="https://www.bank2lexware.de/shopware-lexware/">
+    <meta property="article:modified_time" content="2026-07-31">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Shopware mit Lexware Office / lexoffice verbinden – Stripe, Klarna &amp; Mollie | Bank2Lexware">
+    <meta name="twitter:description" content="Shopware-Umsätze in Lexware Office (früher lexoffice) buchen: Warum der Zahlungsanbieter – Stripe, Klarna, Mollie oder PayPal – die eigentliche Datenquelle ist und wie Sie Payouts sauber abstimmen.">
+    <meta name="twitter:image" content="https://www.bank2lexware.de/assets/og/main.jpg">
+    <script type="application/ld+json">
+[
+        {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": "Shopware mit Lexware verbinden",
+                "url": "https://www.bank2lexware.de/shopware-lexware/",
+                "description": "Shopware-Umsätze in Lexware Office (früher lexoffice) buchen: Warum der Zahlungsanbieter – Stripe, Klarna, Mollie oder PayPal – die eigentliche Datenquelle ist und wie Sie Payouts sauber abstimmen.",
+                "isPartOf": {
+                        "@type": "WebSite",
+                        "name": "Bank2Lexware",
+                        "url": "https://www.bank2lexware.de/"
+                }
+        },
+        {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                        {
+                                "@type": "Question",
+                                "name": "Gibt es eine offizielle Shopware-Schnittstelle zu Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Shopware ist selbst gehostet und bringt keine feste Buchhaltungsanbindung mit. Die Verbindung entsteht über Plugins aus dem Shopware Store oder über Exporte. Welcher Weg passt, hängt weniger an Shopware als am eingesetzten Zahlungsanbieter, denn dort entstehen Gebühren und Auszahlungen."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Warum passt mein Shopware-Umsatz nicht zum Bankeingang?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Weil Shopware den Bestellwert kennt, aber nicht die Gebühr. Stripe, Klarna, Mollie oder PayPal behalten ihren Anteil ein und zahlen gesammelt aus. Die Differenz zwischen Bestellsumme und Gutschrift ist Aufwand und gehört getrennt gebucht – nicht als geringerer Umsatz."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Brauche ich pro Zahlungsart ein eigenes Konto in Lexware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Ja, und es vereinfacht die Abstimmung erheblich. Jeder Anbieter hält Geld für Sie und hat einen eigenen Saldo. Nur mit einem eigenen Konto je Anbieter lässt sich der Stand in Lexware gegen das jeweilige Dashboard prüfen – das ist der schnellste Weg, eine Abweichung zu finden."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Wie behandle ich Kauf auf Rechnung in Shopware?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Zahlt der Kunde direkt auf Ihr Bankkonto, gibt es keinen Anbieter dazwischen und keine Gebühr. Die Zahlung erscheint einzeln auf dem Kontoauszug und lässt sich unmittelbar der Rechnung zuordnen – buchhalterisch der einfachste Fall. Achten Sie nur darauf, dass die Forderung bis zum Zahlungseingang offen geführt wird."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Was mache ich, wenn ich mehrere Zahlungsarten parallel anbiete?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Das ist der Normalfall und kein Sonderproblem. Legen Sie je Anbieter ein Konto an und behandeln Sie alle nach demselben Muster: Bruttoumsatz zu, Gebühr als Aufwand ab, Auszahlung aufs Girokonto als reine Umbuchung. Das Verfahren bleibt identisch, nur die Auszahlungsrhythmen unterscheiden sich."
+                                }
+                        },
+                        {
+                                "@type": "Question",
+                                "name": "Heißt es lexoffice oder Lexware Office?",
+                                "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Plugin-Bezeichnungen im Shopware Store und ältere Anleitungen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten."
+                                }
+                        }
+                ]
+        },
+        {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                        {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bank2Lexware",
+                                "item": "https://www.bank2lexware.de/"
+                        },
+                        {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Shopware mit Lexware verbinden",
+                                "item": "https://www.bank2lexware.de/shopware-lexware/"
+                        }
+                ]
+        },
+        {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                "name": "Shopware-Umsätze für Lexware aufbereiten",
+                "step": [
+                        {
+                                "@type": "HowToStep",
+                                "name": "Zahlungsarten auflisten",
+                                "text": "Erfassen Sie, welche Zahlungsanbieter im Shop aktiv sind – jeder wird zu einem eigenen Konto."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Payout-Berichte holen",
+                                "text": "Laden Sie je Anbieter den Auszahlungsbericht mit Bruttoumsatz, Gebühren und Erstattungen."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Sammelbeleg bilden",
+                                "text": "Je Auszahlung eine Buchung über den Bruttoumsatz, eine Gegenbuchung für die Gebühr."
+                        },
+                        {
+                                "@type": "HowToStep",
+                                "name": "Gegen die Bank prüfen",
+                                "text": "Brutto minus Gebühren minus Erstattungen muss exakt der Gutschrift entsprechen."
+                        }
+                ]
+        }
+]
+    </script>
+    <link rel="preload" href="../shared/styles.css" as="style">
+    <link rel="stylesheet" href="../shared/styles.css">
+
+    <!-- Cookie consent gate: loads Google Analytics only after opt-in. See /shared/consent.js -->
+    <script src="/shared/consent.js" defer></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900">
+    <main class="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-6 sm:py-8 md:px-6">
+        <div class="flex items-center justify-between">
+            <a href="../" class="inline-flex items-center gap-2 text-sm font-medium text-[#003087] transition-colors hover:text-[#002569]"><span>←</span><span>Zur Übersicht</span></a>
+            <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Shop-Anbindung</span>
+        </div>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-12">
+            <p class="text-sm font-semibold uppercase tracking-[0.22em] text-[#003087]">Shopware zu Lexware</p>
+            <h1 class="mt-4 max-w-3xl text-4xl font-black tracking-tight text-slate-900 md:text-6xl">Shopware mit Lexware verbinden</h1>
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Shopware kennt Ihre Bestellungen, aber nicht Ihre Gebühren. Die Zahlen, die am Ende in Lexware Office (früher lexoffice) stimmen müssen, entstehen beim Zahlungsanbieter – bei Stripe, Klarna, Mollie oder PayPal. Dort liegt auch die Datei, die den Bankabgleich rettet.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a href="../zahlungsanbieter-lexware/" class="inline-flex items-center rounded-2xl bg-[#003087] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#002569]">Zahlungsanbieter buchen</a>
+                <a href="../stripe/" class="inline-flex items-center rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white">Stripe-Workflow ansehen</a>
+            </div>
+        </section>
+
+        <section class="grid gap-4 md:grid-cols-2">
+            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Wann Sie diese Seite brauchen</h2><p class="mt-3 text-sm leading-7 text-slate-600">Ihr Shopware-Shop läuft, die Bestellungen stimmen – aber auf dem Bankkonto kommen andere Beträge an, weil Stripe, Klarna oder Mollie gesammelt und nach Abzug auszahlen.</p></article>
+            <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-lg font-bold text-slate-900">Buchhaltungsproblem</h2><p class="mt-3 text-sm leading-7 text-slate-600">Shopware ist eine Shop-Software, keine Abrechnungsquelle. Wer nur Bestelldaten überträgt, hat Umsätze ohne Gebühren – und einen Bankabgleich, der nie aufgeht.</p></article>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Nicht Shopware ist die Datenquelle, sondern der Zahlungsanbieter</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Anders als bei gehosteten Marktplätzen gibt es bei Shopware keine zentrale Abrechnung. Shopware wickelt keine Zahlungen ab – das übernimmt die Payment-App, die Sie installiert haben. Für die Buchhaltung heißt das: Der Shop liefert Rechnungs- und Bestelldaten, das Geld und die Gebühren kommen von woanders.</p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Das erklärt die häufigste Verwirrung. Die Bestellübersicht in der Administration zeigt Bruttobeträge, auf dem Bankkonto landen andere Zahlen. Die Differenz entsteht vollständig beim Zahlungsanbieter und lässt sich in Shopware selbst gar nicht finden.</p>
+            <div class="mt-6 grid gap-4 md:grid-cols-3">
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="font-bold text-slate-900">Aus Shopware</h3><p class="mt-2 text-sm leading-7 text-slate-600">Bestellungen, Rechnungsnummern, Kunden, Steuersätze und Artikel.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="font-bold text-slate-900">Vom Zahlungsanbieter</h3><p class="mt-2 text-sm leading-7 text-slate-600">Tatsächliche Eingänge, Gebühren, Auszahlungen und Rückerstattungen.</p></article>
+                <article class="rounded-[1.25rem] bg-slate-50 p-5"><h3 class="font-bold text-slate-900">Vom Bankkonto</h3><p class="mt-2 text-sm leading-7 text-slate-600">Die Sammelgutschrift als Kontrollsumme über beides.</p></article>
+            </div>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Ein Konto je Zahlungsart – auch bei fünf Anbietern</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Shopware-Shops bieten häufig mehrere Zahlungsarten parallel an, und genau das lässt die Buchhaltung unübersichtlich wirken. Tatsächlich verhalten sich alle Anbieter gleich: Jeder hält Geld für Sie, zieht seine Gebühr ein und überweist später einen Saldo. Das ist das Verhalten eines Bankkontos – und so gehört jeder Anbieter in Lexware angelegt.</p>
+            <div class="mt-6 space-y-3 text-sm leading-7 text-slate-600">
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Verkauf im Shop</span><strong class="shrink-0 text-slate-900">Anbieterkonto + brutto</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Gebühr des Anbieters</span><strong class="shrink-0 text-slate-900">Aufwand, Konto −</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Rückerstattung an den Kunden</span><strong class="shrink-0 text-slate-900">Konto −</strong></div>
+                <div class="flex items-start justify-between gap-4 rounded-[1.25rem] bg-slate-50 p-5"><span>Auszahlung aufs Girokonto</span><strong class="shrink-0 text-slate-900">reine Umbuchung</strong></div>
+            </div>
+            <p class="mt-6 text-sm leading-7 text-slate-600">Die Kontrolle ist bei jedem Anbieter dieselbe: Der Saldo des Kontos in Lexware muss dem Stand im Dashboard des Anbieters entsprechen. Stimmt er, ist der Monat vollständig erfasst. Stimmt er nicht, ist die Differenz fast immer eine nicht gebuchte Gebühr oder eine übersehene Erstattung – und Sie wissen sofort, bei welchem Anbieter Sie suchen müssen, statt den ganzen Shop zu durchforsten.</p>
+            <h3 class="mt-8 text-lg font-bold text-slate-900">Wo sich die Anbieter unterscheiden</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Am Prinzip ändert sich nichts, an der Praxis schon. Klarna gewährt dem Kunden einen Zahlungsaufschub und tritt Ihnen gegenüber selbst als Schuldner auf – Ihre Forderung richtet sich ab dem Verkauf gegen Klarna, nicht gegen den Kunden. Stripe und Mollie leiten dagegen nur durch. Und die Auszahlungsrhythmen reichen von täglich bis monatlich, was bestimmt, wie viel zum Stichtag noch unterwegs ist und in die Bilanz gehört.</p>
+        </section>
+
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
+            <div class="mt-6 space-y-4">
+                <article><h3 class="text-base font-bold text-slate-900">Gibt es eine offizielle Shopware-Schnittstelle zu Lexware?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Shopware ist selbst gehostet und bringt keine feste Buchhaltungsanbindung mit. Die Verbindung entsteht über Plugins aus dem Shopware Store oder über Exporte. Welcher Weg passt, hängt weniger an Shopware als am eingesetzten Zahlungsanbieter, denn dort entstehen Gebühren und Auszahlungen.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Warum passt mein Shopware-Umsatz nicht zum Bankeingang?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Weil Shopware den Bestellwert kennt, aber nicht die Gebühr. Stripe, Klarna, Mollie oder PayPal behalten ihren Anteil ein und zahlen gesammelt aus. Die Differenz zwischen Bestellsumme und Gutschrift ist Aufwand und gehört getrennt gebucht – nicht als geringerer Umsatz.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Brauche ich pro Zahlungsart ein eigenes Konto in Lexware?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Ja, und es vereinfacht die Abstimmung erheblich. Jeder Anbieter hält Geld für Sie und hat einen eigenen Saldo. Nur mit einem eigenen Konto je Anbieter lässt sich der Stand in Lexware gegen das jeweilige Dashboard prüfen – das ist der schnellste Weg, eine Abweichung zu finden.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Wie behandle ich Kauf auf Rechnung in Shopware?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Zahlt der Kunde direkt auf Ihr Bankkonto, gibt es keinen Anbieter dazwischen und keine Gebühr. Die Zahlung erscheint einzeln auf dem Kontoauszug und lässt sich unmittelbar der Rechnung zuordnen – buchhalterisch der einfachste Fall. Achten Sie nur darauf, dass die Forderung bis zum Zahlungseingang offen geführt wird.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Was mache ich, wenn ich mehrere Zahlungsarten parallel anbiete?</h3><p class="mt-2 text-sm leading-7 text-slate-600">Das ist der Normalfall und kein Sonderproblem. Legen Sie je Anbieter ein Konto an und behandeln Sie alle nach demselben Muster: Bruttoumsatz zu, Gebühr als Aufwand ab, Auszahlung aufs Girokonto als reine Umbuchung. Das Verfahren bleibt identisch, nur die Auszahlungsrhythmen unterscheiden sich.</p></article>
+                <article><h3 class="text-base font-bold text-slate-900">Heißt es lexoffice oder Lexware Office?</h3><p class="mt-2 text-sm leading-7 text-slate-600">lexoffice wurde in Lexware Office umbenannt – es ist dasselbe Cloud-Produkt. Viele Plugin-Bezeichnungen im Shopware Store und ältere Anleitungen nutzen weiterhin den alten Namen. Davon zu unterscheiden sind die Desktop-Programme wie Lexware buchhaltung, die teilweise andere Importformate erwarten.</p></article>
+            </div>
+        </section>
+
+        <section class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="mb-4 text-lg font-bold text-slate-900">Verwandte Themen</h2>
+            <div class="grid gap-3 md:grid-cols-2">
+                <a href="../stripe/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Stripe in Lexware importieren</a>
+                <a href="../klarna-mollie-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Klarna und Mollie in Lexware verbuchen</a>
+                <a href="../zahlungsanbieter-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Zahlungsanbieter in Lexware buchen</a>
+                <a href="../woocommerce-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">WooCommerce mit Lexware verbinden</a>
+                <a href="../ecommerce-buchhaltung-lexware/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">E-Commerce Buchhaltung mit Lexware strukturieren</a>
+                <a href="../ratgeber/lexware-csv-import-formate/" class="rounded-xl border border-slate-200 p-4 text-sm font-medium text-slate-700 transition-colors hover:border-[#003087]/30 hover:bg-blue-50/20">Lexware CSV-Import: Formate und Felder</a>
+            </div>
+        </section>
+        <div class="mt-8 border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="/impressum/" class="font-medium underline">Impressum</a>
+                <span>&middot;</span>
+                <a href="/datenschutz/" class="font-medium underline">Datenschutz</a>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
