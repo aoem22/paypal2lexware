@@ -2429,7 +2429,7 @@ VISUALIZE customers TYPE line</textarea>
                     de: { amount: 0, orders: 0, countries: new Set() },
                     eu: { amount: 0, orders: 0, countries: new Set() },
                     ex: { amount: 0, orders: 0, countries: new Set() },
-                    stripe: { fees: 0, charges: 0, count: 0 },
+                    stripe: { fees: 0, charges: 0, adjustments: 0, marketplaceTax: 0, count: 0 },
                     warnings: []
                 };
             }
@@ -2568,9 +2568,11 @@ VISUALIZE customers TYPE line</textarea>
                 if (!rows.length) return;
                 const salesMonthKeys = new Set(Object.keys(months));
                 const hasSalesMonths = salesMonthKeys.size > 0;
-                const unmatchedStripeMonths = {};
+                const orphanMonths = {};
                 let parsedRows = 0;
                 let skippedRows = 0;
+                let financingRows = 0;
+                let unreconciledRows = 0;
 
                 rows.forEach(function(row) {
                     const monthKey = parseDateMonth(getVal(row, 'Payout Date', 'Payout date', 'Payout date (UTC)', 'payout_date', 'Arrival Date', 'Date', 'Datum', 'Auszahlungsdatum'));
@@ -2580,6 +2582,12 @@ VISUALIZE customers TYPE line</textarea>
                     }
                     const fees = parseAmount(getVal(row, 'Fees', 'Fee', 'Fees total', 'Fee amount', 'Gebühren', 'Gebühr'));
                     const charges = parseAmount(getVal(row, 'Charges', 'Charge', 'Gross', 'Gross amount', 'Umsätze', 'Bruttobetrag'));
+                    const refunds = parseAmount(getVal(row, 'Refunds', 'Refund', 'Erstattungen', 'Rückerstattungen'));
+                    const adjustments = parseAmount(getVal(row, 'Adjustments', 'Adjustment', 'Anpassungen', 'Korrekturen'));
+                    const marketplaceTax = parseAmount(getVal(row, 'Marketplace Sales Tax', 'Marketplace sales tax', 'Marketplace Tax', 'Marktplatz-Umsatzsteuer'));
+                    const advances = parseAmount(getVal(row, 'Advances', 'Advance', 'Vorschuss'));
+                    const reserved = parseAmount(getVal(row, 'Reserved Funds', 'Reserved funds', 'Reserve', 'Einbehalt'));
+                    const total = parseAmount(getVal(row, 'Total', 'Net', 'Payout amount', 'Auszahlungsbetrag', 'Gesamt'));
                     const currency = getVal(row, 'Currency', 'Payout Currency', 'Payout currency', 'Währung');
                     if (currency && currency.toUpperCase() !== 'EUR') {
                         warnings.push('Stripe-Zeile in ' + monthLabel(monthKey) + ' nutzt ' + currency + ' statt EUR. Gebühren wurden nicht umgerechnet.');
@@ -2588,12 +2596,28 @@ VISUALIZE customers TYPE line</textarea>
                         skippedRows += 1;
                         return;
                     }
+
+                    if (Math.abs(advances || 0) > 0.005 || Math.abs(reserved || 0) > 0.005) financingRows += 1;
+                    if (total !== null && charges !== null) {
+                        const rebuilt = charges + (refunds || 0) + (adjustments || 0) + (marketplaceTax || 0) + (advances || 0) + (reserved || 0) - fees;
+                        if (Math.abs(rebuilt - total) > 0.02) unreconciledRows += 1;
+                    }
+
+                    parsedRows += 1;
+
+                    if (hasSalesMonths && !salesMonthKeys.has(monthKey)) {
+                        const orphan = orphanMonths[monthKey] || (orphanMonths[monthKey] = { fees: 0, count: 0 });
+                        orphan.fees += fees;
+                        orphan.count += 1;
+                        return;
+                    }
+
                     const month = ensureMonth(months, monthKey);
                     month.stripe.fees += fees;
                     month.stripe.count += 1;
                     if (charges !== null) month.stripe.charges += charges;
-                    parsedRows += 1;
-                    if (hasSalesMonths && !salesMonthKeys.has(monthKey)) unmatchedStripeMonths[monthKey] = true;
+                    if (adjustments !== null) month.stripe.adjustments += adjustments;
+                    if (marketplaceTax !== null) month.stripe.marketplaceTax += marketplaceTax;
                 });
 
                 if (parsedRows === 0) {
@@ -2602,20 +2626,46 @@ VISUALIZE customers TYPE line</textarea>
                 if (skippedRows > 0) {
                     warnings.push(skippedRows + ' Stripe-Payout-Zeilen ohne Datum oder Gebührenwert übersprungen.');
                 }
-                const unmatched = Object.keys(unmatchedStripeMonths).sort();
-                if (unmatched.length) {
-                    warnings.push('Stripe-Payouts enthalten Monate ohne passende Shopify-Umsätze: ' + unmatched.map(monthLabel).join(', ') + '. Bitte denselben Zeitraum im Shopify Sales Report hochladen oder getrennt prüfen.');
+                if (financingRows > 0) {
+                    warnings.push(financingRows + ' Stripe-Zeilen enthalten Advances oder Reserved Funds. Diese Finanzierungsbewegungen erzeugen keinen Beleg und müssen separat gebucht werden.');
+                }
+                if (unreconciledRows > 0) {
+                    warnings.push(unreconciledRows + ' Stripe-Zeilen ergeben aus den bekannten Spalten nicht die Total-Spalte. Bitte den Export auf zusätzliche Spalten prüfen.');
+                }
+                const orphanKeys = Object.keys(orphanMonths).sort();
+                if (orphanKeys.length) {
+                    const orphanDetail = orphanKeys.map(function(key) {
+                        return monthLabel(key) + ' (' + formatAmount(Math.abs(orphanMonths[key].fees)) + ' EUR)';
+                    }).join(', ');
+                    warnings.push('Payout-Monate ohne passende Shopify-Umsätze: ' + orphanDetail + '. Stripe zahlt einige Tage nach dem Verkauf aus, diese Gebühren gehören daher meist in den Vormonat. Es wurde dafür keine Monatsakte angelegt. Bitte denselben Zeitraum im Shopify Sales Report nachladen oder die Gebühren getrennt buchen.');
                 }
 
                 Object.keys(months).forEach(function(monthKey) {
                     const month = months[monthKey];
+                    if (!month.stripe.count) return;
+                    const revenue = month.de.amount + month.eu.amount + month.ex.amount;
                     const charges = Math.abs(month.stripe.charges);
                     const fees = Math.abs(month.stripe.fees);
-                    if (charges > 0 && fees > 0) {
-                        const ratio = fees / charges;
+                    let coverageOk = true;
+
+                    if (hasSalesMonths && revenue > 0.005 && charges > 0.005) {
+                        const coverage = charges / revenue;
+                        if (coverage < 0.9) {
+                            coverageOk = false;
+                            month.warnings.push('Payouts decken nur ' + Math.round(coverage * 100) + '% des Shopify-Umsatzes ab (' + formatAmount(charges) + ' von ' + formatAmount(revenue) + ' EUR). Entweder fehlen Auszahlungen am Monatsrand oder ein Teil der Bestellungen läuft nicht über Shopify Payments. Die Gebühren sind dann unvollständig.');
+                        }
+                    }
+
+                    const base = (hasSalesMonths && revenue > 0.005) ? revenue : charges;
+                    if (coverageOk && base > 0.005 && fees > 0.005) {
+                        const ratio = fees / base;
                         if (ratio < 0.015 || ratio > 0.06) {
                             month.warnings.push('Stripe-Gebührenquote liegt bei ' + (ratio * 100).toFixed(1).replace('.', ',') + '%. Üblich sind grob 2-4%.');
                         }
+                    }
+
+                    if (Math.abs(month.stripe.marketplaceTax) > 0.005) {
+                        month.warnings.push('Enthält ' + formatAmount(Math.abs(month.stripe.marketplaceTax)) + ' EUR Marketplace Sales Tax. Diese Steuer führt Shopify direkt ab, sie ist kein Erlös. Die Buchung auf 4970 bitte mit dem Steuerberater abstimmen.');
                     }
                 });
             }
@@ -2701,6 +2751,29 @@ VISUALIZE customers TYPE line</textarea>
                         '4970 Nebenkosten des Geldverkehrs',
                         'Keine',
                         formatAmount(Math.abs(month.stripe.fees)),
+                        'Privat'
+                    ));
+                }
+
+                const netAdjust = month.stripe.adjustments + month.stripe.marketplaceTax;
+                if (Math.abs(netAdjust) > 0.005) {
+                    const detail = [];
+                    if (Math.abs(month.stripe.adjustments) > 0.005) {
+                        detail.push('Anpassungen ' + formatSignedAmount(month.stripe.adjustments));
+                    }
+                    if (Math.abs(month.stripe.marketplaceTax) > 0.005) {
+                        detail.push('Marketplace Sales Tax ' + formatSignedAmount(month.stripe.marketplaceTax));
+                    }
+                    belege.push(buildBeleg(
+                        netAdjust < 0 ? 'Ausgabe' : 'Einnahme',
+                        netAdjust < 0 ? 'Lieferant' : 'Kunde',
+                        'Stripe / Shopify Payments',
+                        'SHOP-ANP-' + year + '-' + monthNo,
+                        date,
+                        'Stripe/Shopify Anpassungen ' + label + ' - ' + detail.join(', '),
+                        '4970 Nebenkosten des Geldverkehrs',
+                        'Keine',
+                        formatAmount(Math.abs(netAdjust)),
                         'Privat'
                     ));
                 }
