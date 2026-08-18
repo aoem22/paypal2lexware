@@ -26,6 +26,9 @@
 
     <link rel="stylesheet" href="../shared/styles.css">
 
+    <link rel="preconnect" href="https://stats.adlerlicht.de" crossorigin>
+    <!-- Cookieless Reichweitenmessung (Umami, eigene Instanz) — no consent gate needed. See /shared/analytics.js -->
+    <script src="/shared/analytics.js" defer></script>
     <!-- Cookie consent gate: loads Google Analytics only after opt-in. See /shared/consent.js -->
     <script src="/shared/consent.js" defer></script>
 </head>
@@ -55,7 +58,7 @@
                     Transaktionsdateien werden ausschließlich lokal in Ihrem Browser verarbeitet und niemals an
                     einen Server übertragen.</strong>
                 </p>
-                <p class="mt-4 text-sm leading-7 text-slate-600">Stand: 31. Juli 2026</p>
+                <p class="mt-4 text-sm leading-7 text-slate-600">Stand: 18. August 2026</p>
             </div>
         </section>
 
@@ -160,9 +163,78 @@
             </p>
         </section>
 
-        <!-- ============================ 4. Google Analytics ============================ -->
+        <!-- ============================ 4. Umami ============================ -->
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
-            <h2 class="text-2xl font-bold tracking-tight text-slate-900">4. Google Analytics – nur mit Einwilligung</h2>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">4. Reichweitenmessung mit Umami – ohne Cookies</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+                Um zu verstehen, welche Seiten und Konverter genutzt werden, setzen wir <strong>Umami</strong>
+                ein, eine Open-Source-Software zur Reichweitenmessung. Wir betreiben Umami auf einer
+                <strong>eigenen Instanz</strong> unter <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">stats.adlerlicht.de</code>. Es handelt sich
+                also nicht um den Analysedienst eines Drittanbieters: Die Daten verlassen unsere eigene
+                Infrastruktur nicht, werden nicht mit anderen Datenquellen zusammengeführt, nicht für Werbung
+                verwendet und nicht an Dritte weitergegeben. Eine Drittlandübermittlung findet nicht statt.
+            </p>
+            <div class="mt-6 rounded-[1.25rem] bg-slate-50 p-5">
+                <h3 class="text-base font-bold text-slate-900">Keine Cookies, keine Wiedererkennung</h3>
+                <p class="mt-2 text-sm leading-7 text-slate-600">
+                    Umami setzt <strong>keine Cookies</strong> und legt keine Daten auf Ihrem Endgerät ab. Es
+                    wird kein seitenübergreifendes Profil gebildet, und über den laufenden Tag hinaus werden
+                    Sie nicht wiedererkannt. Weil dabei weder Informationen auf Ihrem Endgerät gespeichert
+                    noch dort gespeicherte Informationen ausgelesen werden, ist dafür keine Einwilligung
+                    erforderlich – das Skript wird deshalb, anders als Google Analytics (Ziffer 5), auf allen
+                    Seiten geladen.
+                </p>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+                <strong>Verarbeitete Daten:</strong> aufgerufene Seite, verweisende Seite (Referrer),
+                Zeitpunkt des Aufrufs, Browser, Betriebssystem, Gerätetyp, Bildschirmauflösung,
+                Spracheinstellung sowie das aus der IP-Adresse abgeleitete Land. Hinzu kommen Ereignisse zur
+                Toolnutzung (z. B. Öffnen eines Konverters, erfolgreiche Konvertierung, Fehler) samt Anzahl
+                der erzeugten Zeilen. Diese Ereignisse enthalten <strong>keine Inhalte Ihrer Dateien</strong>
+                – Ihre Kontoauszüge verlassen Ihren Browser nicht (siehe Ziffer 2).
+            </p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+                <strong>Ihre IP-Adresse wird nicht gespeichert.</strong> Sie wird ausschließlich flüchtig
+                verarbeitet, um daraus zusammen mit Browserkennung und Domain einen <strong>täglich
+                wechselnden Hash-Wert</strong> zu berechnen. Er dient allein dazu, mehrere Seitenaufrufe
+                desselben Tages zu einem Besuch zusammenzufassen, und wird mit dem Tageswechsel wertlos. Die
+                IP-Adresse selbst wird weder protokolliert noch gespeichert.
+            </p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+                <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse
+                liegt in einer datensparsamen, cookiefreien Auswertung der Websitenutzung, um unser Angebot
+                zu verbessern. § 25 Abs. 1 TDDDG ist nicht einschlägig, da kein Speichern oder Auslesen von
+                Informationen auf Ihrem Endgerät stattfindet.
+            </p>
+            <p class="mt-3 text-sm leading-7 text-slate-600">
+                <strong>Speicherdauer:</strong> Die Auswertungen werden in aggregierter Form gespeichert,
+                solange sie für die statistische Auswertung benötigt werden. Ein Personenbezug besteht
+                spätestens mit dem Wechsel des Tages-Hashes nicht mehr.
+            </p>
+            <div class="mt-6 rounded-[1.25rem] border border-slate-200 p-5">
+                <h3 class="text-base font-bold text-slate-900">Widerspruchsrecht (Art. 21 DSGVO)</h3>
+                <p class="mt-2 text-sm leading-7 text-slate-600">
+                    Sie können der Reichweitenmessung jederzeit mit Wirkung für die Zukunft widersprechen.
+                    Ein Klick auf die Schaltfläche genügt: Wir hinterlegen dann einen Schalter in Ihrem
+                    Browser (<code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">umami.disabled</code> im
+                    <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">localStorage</code>), der die Messung auf diesem Gerät vollständig
+                    abschaltet. Diese Speicherung ist zur Umsetzung Ihres Widerspruchs technisch erforderlich
+                    (§ 25 Abs. 2 Nr. 2 TDDDG) und wird nicht übertragen. Löschen Sie die Websitedaten Ihres
+                    Browsers, müssen Sie den Widerspruch erneut erklären.
+                </p>
+                <div class="mt-4 flex flex-wrap items-center gap-3">
+                    <button type="button" id="umami-optout"
+                        class="inline-flex items-center rounded-full bg-[#003087] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#002569]">
+                        Wird geladen&nbsp;…
+                    </button>
+                    <span id="umami-optout-status" class="text-sm font-medium text-slate-600" role="status" aria-live="polite"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ 5. Google Analytics ============================ -->
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">5. Google Analytics – nur mit Einwilligung</h2>
             <p class="mt-4 text-sm leading-7 text-slate-600">
                 Wir setzen <strong>Google Analytics 4</strong> (Messkennung G-P6FESMHBQ1) ein, um zu verstehen,
                 welche Konverter genutzt werden und wo Nutzer abbrechen. Anbieter ist Google Ireland Limited,
@@ -207,9 +279,9 @@
             </p>
         </section>
 
-        <!-- ============================ 5. Live-Chat ============================ -->
+        <!-- ============================ 6. Live-Chat ============================ -->
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
-            <h2 class="text-2xl font-bold tracking-tight text-slate-900">5. Live-Chat (Crisp)</h2>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">6. Live-Chat (Crisp)</h2>
             <p class="mt-4 text-sm leading-7 text-slate-600">
                 Für Support-Anfragen bieten wir einen Live-Chat des Anbieters <strong>Crisp IM SAS</strong>,
                 2 Boulevard de Launay, 44100 Nantes, Frankreich, an. Der Anbieter sitzt in der EU; die
@@ -231,10 +303,10 @@
             </p>
         </section>
 
-        <!-- ============================ 6. Anfrageformular ============================ -->
+        <!-- ============================ 7. Anfrageformular ============================ -->
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
             <h2 class="text-2xl font-bold tracking-tight text-slate-900">
-                6. Formular „Bank oder Anbieter anfragen"
+                7. Formular „Bank oder Anbieter anfragen"
             </h2>
             <p class="mt-4 text-sm leading-7 text-slate-600">
                 Über dieses Formular können Sie uns bitten, einen neuen Importpfad zu unterstützen. Die
@@ -294,9 +366,9 @@
             </p>
         </section>
 
-        <!-- ============================ 7. Wechselkurse ============================ -->
+        <!-- ============================ 8. Wechselkurse ============================ -->
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
-            <h2 class="text-2xl font-bold tracking-tight text-slate-900">7. Wechselkurs-Abruf (Frankfurter API)</h2>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">8. Wechselkurs-Abruf (Frankfurter API)</h2>
             <p class="mt-4 text-sm leading-7 text-slate-600">
                 Konverter, die Fremdwährungen in Euro umrechnen, rufen die amtlichen EZB-Referenzkurse über die
                 Schnittstelle <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">api.frankfurter.dev</code>
@@ -313,9 +385,9 @@
             </p>
         </section>
 
-        <!-- ============================ 8. Kontakt ============================ -->
+        <!-- ============================ 9. Kontakt ============================ -->
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
-            <h2 class="text-2xl font-bold tracking-tight text-slate-900">8. Kontaktaufnahme per E-Mail</h2>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">9. Kontaktaufnahme per E-Mail</h2>
             <p class="mt-4 text-sm leading-7 text-slate-600">
                 Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre Angaben ausschließlich zur Bearbeitung
                 Ihres Anliegens. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei vertragsbezogenen Anfragen
@@ -324,9 +396,9 @@
             </p>
         </section>
 
-        <!-- ============================ 9. Betroffenenrechte ============================ -->
+        <!-- ============================ 10. Betroffenenrechte ============================ -->
         <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
-            <h2 class="text-2xl font-bold tracking-tight text-slate-900">9. Ihre Rechte</h2>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900">10. Ihre Rechte</h2>
             <p class="mt-4 text-sm leading-7 text-slate-600">
                 Sie haben uns gegenüber jederzeit folgende Rechte hinsichtlich der Sie betreffenden
                 personenbezogenen Daten:
@@ -385,7 +457,7 @@
             </div>
         </section>
 
-        <!-- ============================ 10. Sonstiges ============================ -->
+        <!-- ============================ 11. Sonstiges ============================ -->
         <section class="grid gap-4 md:grid-cols-2">
             <article class="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 class="text-lg font-bold text-slate-900">Keine automatisierte Entscheidungsfindung</h2>
@@ -435,6 +507,47 @@
         </section>
     </main>
     <script src="../shared/live-chat.js" defer></script>
+    <script>
+        // Widerspruch gegen die Umami-Reichweitenmessung (Ziffer 4).
+        // The Umami tracker reads localStorage['umami.disabled'] on every page
+        // load and stays silent when it is set, so this single key is the whole
+        // opt-out — no cookie, no server round-trip, no account.
+        (function () {
+            'use strict';
+            var KEY = 'umami.disabled';
+            var btn = document.getElementById('umami-optout');
+            var status = document.getElementById('umami-optout-status');
+            if (!btn) return;
+
+            function isOff() {
+                try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+            }
+
+            function render() {
+                var off = isOff();
+                btn.textContent = off ? 'Widerspruch zurücknehmen' : 'Der Messung widersprechen';
+                status.textContent = off
+                    ? 'Die Reichweitenmessung ist auf diesem Gerät deaktiviert.'
+                    : 'Die Reichweitenmessung ist auf diesem Gerät aktiv.';
+            }
+
+            btn.addEventListener('click', function () {
+                try {
+                    if (isOff()) localStorage.removeItem(KEY);
+                    else localStorage.setItem(KEY, '1');
+                } catch (e) {
+                    // Private mode / storage blocked: nothing is stored anyway,
+                    // so say so honestly instead of pretending it worked.
+                    status.textContent = 'Ihr Browser blockiert die lokale Speicherung – '
+                        + 'der Widerspruch kann hier nicht hinterlegt werden.';
+                    return;
+                }
+                render();
+            });
+
+            render();
+        }());
+    </script>
 </body>
 
 </html>

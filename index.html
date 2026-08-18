@@ -19,6 +19,7 @@
         href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💶</text></svg>">
     <link rel="preload" href="shared/styles.css" as="style">
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="preconnect" href="https://stats.adlerlicht.de" crossorigin>
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -183,16 +184,24 @@
     </script>
 </head>
 
+<!-- Cookieless Reichweitenmessung (Umami, eigene Instanz) — no consent gate needed. See /shared/analytics.js -->
+<script src="/shared/analytics.js" defer></script>
 <!-- Cookie consent gate: loads Google Analytics (G-P6FESMHBQ1) only after opt-in. See /shared/consent.js -->
 <script src="/shared/consent.js" defer></script>
 <script>
     // ── Converter usage tracking ──────────────────────────────────
-    // One GA4 event per tool so the Events report shows which converter
-    // is actually used. action is 'open' | 'conversion' | 'error', e.g.
+    // One event per tool so the reports show which converter is actually
+    // used. action is 'open' | 'conversion' | 'error', e.g.
     // trackTool('shopify', 'conversion', { rows_generated: 42 })
     // → event name "shopify_lexware_conversion" (+ converter param).
+    //
+    // Two sinks, deliberately not gated the same way:
+    //   • Umami (cookieless, /shared/analytics.js) — fires for EVERY visitor.
+    //   • GA4 (/shared/consent.js) — only after the visitor opts in.
+    // So the Umami numbers are the complete picture and GA is the subset who
+    // accepted the banner. Expect Umami to report meaningfully more.
     function trackTool(converter, action, params) {
-        if (typeof gtag !== 'function' || !converter || !action) return;
+        if (!converter || !action) return;
         var key = String(converter).replace(/-/g, '_');
         var data = { event_category: 'tool_usage', converter: key };
         if (params) {
@@ -200,12 +209,21 @@
                 if (Object.prototype.hasOwnProperty.call(params, k)) data[k] = params[k];
             }
         }
-        gtag('event', key + '_lexware_' + action, data);
+        var name = key + '_lexware_' + action;
 
-        // On a successful conversion, ping our Telegram notifier. This sits
-        // after the consent guard above, so it only fires for visitors who
-        // accepted — and it carries no PII, just the converter + row count.
-        if (action === 'conversion') notifyConversion(key, params && params.rows_generated);
+        // Ungated: no cookie, no device storage, no consent required.
+        if (typeof b2lTrack === 'function') b2lTrack(name, data);
+
+        // Consent-gated: before opt-in gtag is undefined and this is skipped.
+        if (typeof gtag === 'function') {
+            gtag('event', name, data);
+
+            // On a successful conversion, ping our Telegram notifier. Kept
+            // inside the consent branch exactly as before Umami was added —
+            // it is an outbound call, so it stays tied to the visitor's
+            // opt-in even though it carries no PII, just converter + rows.
+            if (action === 'conversion') notifyConversion(key, params && params.rows_generated);
+        }
     }
 
     // Telegram conversion alert via our Cloudflare Worker (see
