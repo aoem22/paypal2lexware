@@ -217,7 +217,11 @@
         var name = key + '_lexware_' + action;
 
         // Ungated: no cookie, no device storage, no consent required.
+        // analytics.js is deferred, so the "open" fired while parsing (a direct
+        // landing on /#ebay) arrives before b2lTrack exists: park it and let
+        // analytics.js pick it up.
         if (typeof b2lTrack === 'function') b2lTrack(name, data);
+        else (window.__b2lQueue = window.__b2lQueue || []).push([name, data]);
 
         // Consent-gated: before opt-in gtag is undefined and this is skipped.
         if (typeof gtag === 'function') {
@@ -2703,6 +2707,10 @@ VISUALIZE customers TYPE line</textarea>
             status.className = "status-note text-xs";
             document.getElementById('requestSubject').value = "Bank2Lexware Anfrage: " + bankName;
             requestBankSubmitPending = true;
+            // The requested bank is the demand signal; no e-mail, no file name.
+            if (typeof b2lTrack === 'function') {
+                b2lTrack('bank_request_submit', { bank: bankName.slice(0, 40), has_email: email ? 1 : 0 });
+            }
             HTMLFormElement.prototype.submit.call(form);
         }
 

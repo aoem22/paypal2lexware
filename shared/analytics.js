@@ -62,6 +62,15 @@
         else queue.push([name, data]);
     };
 
+    // Events a page fired before this deferred script ran (the hub reports the
+    // tool opened by a direct /#tool landing while it is still parsing).
+    if (window.__b2lQueue && window.__b2lQueue.length) {
+        for (var i = 0; i < window.__b2lQueue.length; i++) {
+            window.b2lTrack(window.__b2lQueue[i][0], window.__b2lQueue[i][1]);
+        }
+        window.__b2lQueue.length = 0;
+    }
+
     /*
      * b2lTrackTool(converter, action, params) — tool usage from pages that do
      * not carry the hub's inline trackTool(): the standalone converter pages.
@@ -82,6 +91,72 @@
         window.b2lTrack(name, data);
         if (typeof window.gtag === 'function') window.gtag('event', name, data);
     };
+
+    /*
+     * Interaction tracking shared by every page, delegated from document so no
+     * page needs its own wiring:
+     *   <tool>_lexware_upload    a file was chosen or dropped in a converter
+     *   <tool>_lexware_download  the finished file was clicked
+     *   file_download            any other download link (sample files)
+     *   cta_click                landing page → converter on the hub
+     *   outbound_click           link to another site
+     * Only the file extension is reported, never a file name or any content.
+     */
+    function toolOf(node) {
+        if (window.B2L_CONVERTER) return window.B2L_CONVERTER;
+        var view = node && node.closest ? node.closest('[id$="-view"]') : null;
+        if (!view || view.id === 'home-view') return null;
+        return view.id.replace(/-view$/, '');
+    }
+
+    function extOf(file) {
+        var m = /\.([a-z0-9]{1,6})$/i.exec((file && file.name) || '');
+        return m ? m[1].toLowerCase() : 'none';
+    }
+
+    function reportUpload(node, files) {
+        var tool = toolOf(node);
+        if (!tool || !files || !files.length) return;
+        window.b2lTrackTool(tool, 'upload', { ext: extOf(files[0]), files: files.length });
+    }
+
+    function onClick(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var from = location.pathname;
+
+        if (a.hasAttribute('download')) {
+            var tool = toolOf(a);
+            if (tool) window.b2lTrackTool(tool, 'download');
+            else if (a.href.indexOf('blob:') !== 0) {
+                window.b2lTrack('file_download', { from: from, file: a.pathname.split('/').pop().slice(0, 60) });
+            }
+            return;
+        }
+
+        var url;
+        try { url = new URL(a.href, location.href); } catch (err) { return; }
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+
+        if (url.host !== location.host) {
+            window.b2lTrack('outbound_click', { from: from, to: (url.host + url.pathname).slice(0, 80) });
+        } else if (url.hash.length > 1 && url.pathname.replace(/index\.html$/, '') === '/' && from !== '/') {
+            window.b2lTrack('cta_click', { from: from, to: url.hash.slice(1) });
+        }
+    }
+
+    try {
+        document.addEventListener('change', function (e) {
+            var t = e.target;
+            if (t && t.type === 'file') reportUpload(t, t.files);
+        }, true);
+        document.addEventListener('drop', function (e) {
+            if (e.dataTransfer) reportUpload(e.target, e.dataTransfer.files);
+        }, true);
+        document.addEventListener('click', onClick, true);
+    } catch (e) {
+        // Analytics must never take a page down with it.
+    }
 
     var s = document.createElement('script');
     s.async = true;
