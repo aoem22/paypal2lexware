@@ -62,6 +62,27 @@
         else queue.push([name, data]);
     };
 
+    /*
+     * b2lTrackTool(converter, action, params) — tool usage from pages that do
+     * not carry the hub's inline trackTool(): the standalone converter pages.
+     * Same event names as the hub ("<converter>_lexware_<action>") so both show
+     * up as one series. Google Analytics only receives it after consent, i.e.
+     * when consent.js has defined gtag.
+     */
+    window.b2lTrackTool = function (converter, action, params) {
+        if (!converter || !action) return;
+        var key = String(converter).replace(/-/g, '_');
+        var data = { event_category: 'tool_usage', converter: key };
+        if (params) {
+            for (var k in params) {
+                if (Object.prototype.hasOwnProperty.call(params, k)) data[k] = params[k];
+            }
+        }
+        var name = key + '_lexware_' + action;
+        window.b2lTrack(name, data);
+        if (typeof window.gtag === 'function') window.gtag('event', name, data);
+    };
+
     var s = document.createElement('script');
     s.async = true;
     s.defer = true;

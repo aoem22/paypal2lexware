@@ -66,6 +66,11 @@ function showError(message) {
     statusEl.classList.remove('hidden');
     document.getElementById('loading-indicator').classList.add('hidden');
     document.getElementById('conversion-details-container').classList.add('hidden');
+    // Standalone converter pages set window.B2L_CONVERTER; only the message text
+    // (our own wording, never file content) is reported.
+    if (window.B2L_CONVERTER && typeof window.b2lTrackTool === 'function') {
+        window.b2lTrackTool(window.B2L_CONVERTER, 'error', { event_label: String(message).slice(0, 80), page: 'landing' });
+    }
 }
 
 // ─── UI helpers ─────────────────────────────────

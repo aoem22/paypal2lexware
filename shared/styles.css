@@ -1633,3 +1633,68 @@ html.theme-dark .hover\:border-\[\#3f6f2a\]\/30:hover{border-color:rgba(190,242,
 html.theme-dark .hover\:bg-red-50\/20:hover{background-color:rgba(239,68,68,.12) !important}
 html.theme-dark .hover\:bg-indigo-50\/20:hover{background-color:rgba(99,102,241,.14) !important}
 html.theme-dark .hover\:bg-green-50\/20:hover{background-color:rgba(34,197,94,.1) !important}
+
+/* ── Etsy accent (#F1641E / hover #D5561A) — same utilities as the eBay block ── */
+.bg-\[\#F1641E\]{--tw-bg-opacity:1;background-color:rgb(241 100 30/var(--tw-bg-opacity,1))}
+.bg-\[\#F1641E\]\/10{background-color:rgba(241,100,30,.1)}
+.text-\[\#F1641E\]{--tw-text-opacity:1;color:rgb(241 100 30/var(--tw-text-opacity,1))}
+.border-\[\#F1641E\]{--tw-border-opacity:1;border-color:rgb(241 100 30/var(--tw-border-opacity,1))}
+.hover\:bg-\[\#D5561A\]:hover{--tw-bg-opacity:1;background-color:rgb(213 86 26/var(--tw-bg-opacity,1))}
+.hover\:text-\[\#D5561A\]:hover{--tw-text-opacity:1;color:rgb(213 86 26/var(--tw-text-opacity,1))}
+.hover\:border-\[\#F1641E\]:hover{--tw-border-opacity:1;border-color:rgb(241 100 30/var(--tw-border-opacity,1))}
+.hover\:border-\[\#F1641E\]\/30:hover{border-color:rgba(241,100,30,.3)}
+.hover\:text-\[\#F1641E\]:hover{--tw-text-opacity:1;color:rgb(241 100 30/var(--tw-text-opacity,1))}
+.focus\:border-\[\#F1641E\]:focus{--tw-border-opacity:1;border-color:rgb(241 100 30/var(--tw-border-opacity,1))}
+.focus\:ring-\[\#F1641E\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(241 100 30/var(--tw-ring-opacity,1))}
+.focus\:ring-\[\#F1641E\]\/20:focus{--tw-ring-color:rgba(241,100,30,.2)}
+.group:hover .group-hover\:text-\[\#F1641E\]{--tw-text-opacity:1;color:rgb(241 100 30/var(--tw-text-opacity,1))}
+html.theme-dark .text-\[\#F1641E\]{color:#fdba74 !important}
+html.theme-dark .bg-\[\#F1641E\]{background-color:#ea580c !important}
+html.theme-dark .bg-\[\#F1641E\]\/10{background-color:rgba(251,146,60,.16) !important}
+html.theme-dark .border-\[\#F1641E\]{border-color:#ea580c !important}
+html.theme-dark .hover\:bg-\[\#D5561A\]:hover{background-color:#c2410c !important}
+html.theme-dark .hover\:text-\[\#D5561A\]:hover{color:#fdba74 !important}
+html.theme-dark .hover\:border-\[\#F1641E\]:hover,
+html.theme-dark .hover\:border-\[\#F1641E\]\/30:hover{border-color:rgba(253,186,116,.34) !important}
+html.theme-dark .hover\:text-\[\#F1641E\]:hover,
+html.theme-dark .group:hover .group-hover\:text-\[\#F1641E\]{color:#fdba74 !important}
+.hover\:bg-orange-50\/30:hover{background-color:rgba(255,247,237,.3)}
+.bg-orange-50\/30{background-color:rgba(255,247,237,.3)}
+html.theme-dark .hover\:bg-orange-50\/30:hover,html.theme-dark .bg-orange-50\/30{background-color:rgba(251,146,60,.1) !important}
+.brand-logo--etsy { filter: drop-shadow(0 10px 18px rgba(241, 100, 30, 0.12)); }
+.brand-logo--csv { filter: drop-shadow(0 10px 18px rgba(0, 48, 135, 0.10)); }
+html.theme-dark .brand-logo--etsy { filter: brightness(1.12) drop-shadow(0 0 20px rgba(251, 146, 60, 0.18)); }
+html.theme-dark .brand-logo--csv { filter: brightness(0) saturate(100%) invert(78%) sepia(28%) saturate(900%) hue-rotate(185deg) brightness(102%) drop-shadow(0 0 20px rgba(96, 165, 250, 0.16)); }
+
+/* ── Universal CSV converter: column mapping form ─────────────────────── */
+.b2l-map-grid{display:grid;gap:1rem;grid-template-columns:repeat(1,minmax(0,1fr))}
+@media (min-width:640px){.b2l-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.b2l-field label{display:block;font-size:.8125rem;font-weight:600;color:#374151;margin-bottom:.3rem}
+.b2l-field small{display:block;font-size:.75rem;color:#6b7280;margin-top:.25rem;line-height:1.35}
+.b2l-select{width:100%;appearance:auto;border:1px solid #d1d5db;border-radius:.5rem;background:#fff;color:#1f2937;padding:.55rem .65rem;font-size:.875rem;line-height:1.25rem}
+.b2l-select:focus{outline:2px solid rgba(0,48,135,.25);outline-offset:1px;border-color:#003087}
+.b2l-check{display:flex;align-items:flex-start;gap:.55rem;font-size:.875rem;color:#374151;line-height:1.4}
+.b2l-check input{width:1rem;height:1rem;margin-top:.15rem;accent-color:#003087;flex:none}
+.b2l-mini-table{width:100%;font-size:.75rem;text-align:left;border-collapse:collapse}
+.b2l-mini-table th{font-weight:600;color:#374151;background:#f9fafb;padding:.45rem .6rem;white-space:nowrap;border-bottom:1px solid #e5e7eb}
+.b2l-mini-table td{padding:.4rem .6rem;color:#4b5563;white-space:nowrap;max-width:16rem;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #f3f4f6}
+.b2l-mini-table th.is-mapped{color:#003087;background:#eff6ff}
+.b2l-upsell{border:1px solid rgba(0,100,210,.25);background:linear-gradient(135deg,rgba(239,246,255,.9),#fff);border-radius:1rem;padding:1.5rem;text-align:left}
+.b2l-upsell h3{font-size:1.125rem;font-weight:700;color:#1f2937}
+.b2l-upsell p{font-size:.875rem;color:#4b5563;line-height:1.55;margin-top:.4rem}
+.b2l-upsell form{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.b2l-upsell form.hidden{display:none}
+.b2l-upsell input[type=email]{flex:1 1 14rem;border:1px solid #d1d5db;border-radius:.5rem;padding:.6rem .75rem;font-size:.875rem;background:#fff;color:#1f2937}
+.b2l-upsell button{border-radius:.5rem;background:#0064D2;color:#fff;font-weight:700;font-size:.875rem;padding:.6rem 1.1rem}
+.b2l-upsell button:hover{background:#0050A8}
+.b2l-upsell .b2l-upsell__note{font-size:.75rem;color:#6b7280;margin-top:.6rem}
+html.theme-dark .b2l-field label,html.theme-dark .b2l-check{color:var(--ink) !important}
+html.theme-dark .b2l-field small,html.theme-dark .b2l-upsell .b2l-upsell__note{color:var(--muted,#94a3b8) !important}
+html.theme-dark .b2l-select,html.theme-dark .b2l-upsell input[type=email]{background:var(--surface) !important;color:var(--ink) !important;border-color:var(--line) !important}
+html.theme-dark .b2l-mini-table th{background:rgba(148,163,184,.1);color:var(--ink);border-color:var(--line)}
+html.theme-dark .b2l-mini-table td{color:#cbd5e1;border-color:var(--line)}
+html.theme-dark .b2l-mini-table th.is-mapped{color:#93c5fd;background:rgba(96,165,250,.14)}
+html.theme-dark .b2l-upsell{background:rgba(96,165,250,.08);border-color:rgba(147,197,253,.3)}
+html.theme-dark .b2l-upsell h3{color:var(--ink)}
+html.theme-dark .b2l-upsell p{color:#cbd5e1}
+html.theme-dark .b2l-upsell button{background:#2563eb}

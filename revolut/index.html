@@ -190,6 +190,7 @@
             progressMs: 200
         };
     </script>
+    <script>window.B2L_CONVERTER = 'revolut';</script>
     <script src="../shared/common.js"></script>
 
     <link rel="preconnect" href="https://stats.adlerlicht.de" crossorigin>
@@ -981,6 +982,9 @@
             }
 
             downloadLink.download = `${filenameDatePart}_revolut_lexware_import.csv`;
+            if (typeof b2lTrackTool === 'function') {
+                b2lTrackTool('revolut', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length, page: 'landing' });
+            }
 
             completeProgress();
 

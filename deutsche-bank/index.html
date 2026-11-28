@@ -114,7 +114,7 @@
                                 "name": "Wird das US-Datumsformat automatisch konvertiert?",
                                 "acceptedAnswer": {
                                         "@type": "Answer",
-                                        "text": "Ja, das Tool erkennt das US-Format (M/D/YYYY) der Deutsche Bank CSV und wandelt es automatisch ins deutsche Format (DD.MM.YYYY) für Lexware um."
+                                        "text": "Ja. Der deutsche Export (TT.MM.JJJJ) und der englische Export (M/D/YYYY) der Deutschen Bank werden beide erkannt und in das Format DD.MM.YYYY für Lexware gebracht."
                                 }
                         },
                         {
@@ -182,6 +182,9 @@
             progressMs: 100
         };
     </script>
+    <script src="../shared/b2l-core.js"></script>
+    <script src="../shared/conv-deutsche-bank.js"></script>
+    <script>window.B2L_CONVERTER = 'deutsche-bank';</script>
     <script src="../shared/common.js"></script>
 
     <link rel="preconnect" href="https://stats.adlerlicht.de" crossorigin>
@@ -334,8 +337,7 @@
                     class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#0018A8]/30 transition-colors">
                     <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">📅</span>
                         Datumskonvertierung</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">Automatische Umwandlung vom US-Format (M/D/YYYY) in
-                        das deutsche Format (DD.MM.YYYY), das Lexware benötigt.</p>
+                    <p class="text-sm text-gray-600 leading-relaxed">Der deutsche Export (Buchungstag, TT.MM.JJJJ) und der englische Export (Booking date, M/D/YYYY) werden beide erkannt und in das Datumsformat gebracht, das Lexware benötigt.</p>
                 </div>
                 <div
                     class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#0018A8]/30 transition-colors">
@@ -410,8 +412,7 @@
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                     <h3 class="font-bold text-gray-800 mb-2">Wird das US-Datumsformat automatisch konvertiert?</h3>
-                    <p class="text-sm text-gray-600">Ja, das Tool erkennt das US-Format (M/D/YYYY) der Deutsche Bank
-                        CSV und wandelt es automatisch ins deutsche Format (DD.MM.YYYY) für Lexware um.</p>
+                    <p class="text-sm text-gray-600">Ja. Der deutsche Export (TT.MM.JJJJ) und der englische Export (M/D/YYYY) der Deutschen Bank werden beide erkannt und in das Format DD.MM.YYYY für Lexware gebracht.</p>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                     <h3 class="font-bold text-gray-800 mb-2">Heißt es lexoffice oder Lexware Office?</h3>
@@ -425,7 +426,7 @@
             <div class="space-y-4 text-sm text-gray-600 leading-relaxed">
                 <div>
                     <h3 class="font-bold text-gray-800 mb-1">Datumsformat wird nicht erkannt</h3>
-                    <p>Deutsche Bank exportiert Daten im US-Format (M/D/YYYY). Lexware erwartet DD.MM.YYYY. Bank2Lexware konvertiert das Datum automatisch in das richtige Format.</p>
+                    <p>Der englische Export der Deutschen Bank nutzt das US-Datumsformat (M/D/YYYY) und Punkt als Dezimalzeichen, der deutsche Export TT.MM.JJJJ und Komma. Lexware erwartet DD.MM.YYYY mit Komma. Bank2Lexware erkennt beide Varianten und konvertiert automatisch.</p>
                 </div>
                 <div>
                     <h3 class="font-bold text-gray-800 mb-1">Beträge haben das falsche Vorzeichen</h3>
@@ -571,151 +572,42 @@
             }
         });
 
+        // Parsing and conversion live in shared/conv-deutsche-bank.js (German and
+        // English export, tested in /tests). This page only drives the UI.
+        let dbRows = [];
+        let dbSkipped = 0;
+
         function parseCSV(file) {
             const reader = new FileReader();
-            reader.onload = function (e) {
-                const text = e.target.result;
-                const lines = text.split('\n');
-
-                // Find the header row (contains "Booking date")
-                let headerIndex = -1;
-                for (let i = 0; i < lines.length; i++) {
-                    if (lines[i].includes('Booking date') || lines[i].includes('Buchungsdatum')) {
-                        headerIndex = i;
-                        break;
-                    }
-                }
-
-                if (headerIndex === -1) {
-                    showError("Keine gültige Deutsche Bank CSV-Datei erkannt. Header-Zeile mit 'Booking date' nicht gefunden.");
-                    return;
-                }
-
-                // Extract data from header onwards
-                const csvContent = lines.slice(headerIndex).join('\n');
-
-                Papa.parse(csvContent, {
-                    header: true,
-                    skipEmptyLines: true,
-                    delimiter: ';',
-                    complete: function (results) {
-                        if (results.errors.length > 0 && results.data.length === 0) {
-                            showError("Fehler beim Lesen der CSV-Datei: " + results.errors[0].message);
-                            return;
-                        }
-                        try {
-                            rawCSVData = results.data;
-                            showDateSelection(rawCSVData);
-                        } catch (err) {
-                            console.error(err);
-                            showError("Fehler bei der Datenverarbeitung: " + err.message);
-                        }
-                    },
-                    error: function (err) {
-                        showError("Parsing Fehler: " + err.message);
-                    }
-                });
+            reader.onerror = () => showError("Die Datei konnte nicht gelesen werden.");
+            reader.onload = (e) => {
+                const hint = B2LCore.fileKindHint(B2LCore.fileKind(e.target.result, file.name));
+                if (hint) { showError(hint); return; }
+                const result = B2LDeutscheBank.convert(B2LCore.decodeBytes(e.target.result));
+                if (!result.ok) { showError(result.error); return; }
+                dbRows = result.rows;
+                dbSkipped = result.skipped;
+                showDateSelection(dbRows);
             };
-            reader.readAsText(file, 'UTF-8');
+            reader.readAsArrayBuffer(file);
         }
 
-        function convertDate(dateStr) {
-            // Convert M/D/YYYY to DD.MM.YYYY
-            if (!dateStr) return null;
-
-            // Handle various formats
-            let parts;
-            if (dateStr.includes('/')) {
-                // US format: M/D/YYYY
-                parts = dateStr.split('/');
-                if (parts.length === 3) {
-                    const month = parts[0].padStart(2, '0');
-                    const day = parts[1].padStart(2, '0');
-                    const year = parts[2];
-                    return `${day}.${month}.${year}`;
-                }
-            } else if (dateStr.includes('.')) {
-                // Already German format
-                return dateStr;
-            } else if (dateStr.includes('-')) {
-                // ISO format: YYYY-MM-DD
-                parts = dateStr.split('-');
-                if (parts.length === 3) {
-                    return `${parts[2]}.${parts[1]}.${parts[0]}`;
-                }
-            }
-            return dateStr;
-        }
-
-        function toISODate(dateStr) {
-            // Convert M/D/YYYY to YYYY-MM-DD for comparison
-            if (!dateStr) return null;
-
-            if (dateStr.includes('/')) {
-                const parts = dateStr.split('/');
-                if (parts.length === 3) {
-                    const month = parts[0].padStart(2, '0');
-                    const day = parts[1].padStart(2, '0');
-                    const year = parts[2];
-                    return `${year}-${month}-${day}`;
-                }
-            } else if (dateStr.includes('.')) {
-                const parts = dateStr.split('.');
-                if (parts.length === 3) {
-                    return `${parts[2]}-${parts[1]}-${parts[0]}`;
-                }
-            }
-            return dateStr;
-        }
-
-        function getVal(row, ...keys) {
-            const rowKeys = Object.keys(row);
-
-            for (const key of keys) {
-                const exactKey = rowKeys.find(k => k.trim().toLowerCase() === key.toLowerCase());
-                if (exactKey && row[exactKey]) return row[exactKey];
-            }
-
-            for (const key of keys) {
-                const fuzzyKey = rowKeys.find(k => k.trim().toLowerCase().includes(key.toLowerCase()));
-                if (fuzzyKey && row[fuzzyKey]) return row[fuzzyKey];
-            }
-
-            return "";
-        }
-
-        function debugFirstRow(data) {
-            if (data.length > 0) {
-                console.log("=== DEBUG: First row columns ===");
-                console.log("Available columns:", Object.keys(data[0]));
-                console.log("First row data:", data[0]);
-            }
-        }
-
-        function showDateSelection(data) {
+        function showDateSelection(rows) {
             let minDate = null;
             let maxDate = null;
-
-            data.forEach(row => {
-                const dateStr = getVal(row, "Booking date", "Buchungsdatum");
-                if (dateStr) {
-                    const isoDate = toISODate(dateStr);
-                    if (isoDate) {
-                        if (!minDate || isoDate < minDate) minDate = isoDate;
-                        if (!maxDate || isoDate > maxDate) maxDate = isoDate;
-                    }
-                }
+            rows.forEach(row => {
+                if (!minDate || row.iso < minDate) minDate = row.iso;
+                if (!maxDate || row.iso > maxDate) maxDate = row.iso;
             });
-
             if (minDate && maxDate) {
+                ['startDate', 'endDate'].forEach(id => {
+                    const input = document.getElementById(id);
+                    input.min = minDate;
+                    input.max = maxDate;
+                });
                 document.getElementById('startDate').value = minDate;
                 document.getElementById('endDate').value = maxDate;
-                document.getElementById('startDate').min = minDate;
-                document.getElementById('startDate').max = maxDate;
-                document.getElementById('endDate').min = minDate;
-                document.getElementById('endDate').max = maxDate;
             }
-
             document.getElementById('date-selection-container').classList.remove('hidden');
             startConversion();
         }
@@ -723,193 +615,24 @@
         function startConversion() {
             const startDate = document.getElementById('startDate').value;
             const endDate = document.getElementById('endDate').value;
-
+            const filtered = (startDate && endDate)
+                ? dbRows.filter(row => row.iso >= startDate && row.iso <= endDate)
+                : dbRows;
+            if (filtered.length === 0) {
+                showError("Keine Transaktionen im gewählten Zeitraum gefunden.");
+                return;
+            }
             document.getElementById('status').classList.add('hidden');
             document.getElementById('loading-indicator').classList.remove('hidden');
             startProgress();
-
-            // Filter data only if dates are selected, otherwise use all data
-            let filteredData;
-            if (startDate && endDate) {
-                filteredData = rawCSVData.filter(row => {
-                    const dateStr = getVal(row, "Booking date", "Buchungsdatum");
-                    if (!dateStr) return false;
-                    const isoDate = toISODate(dateStr);
-                    return isoDate && isoDate >= startDate && isoDate <= endDate;
-                });
-            } else {
-                // No date filter - use all data
-                filteredData = rawCSVData;
-            }
-
-            if (filteredData.length === 0) {
-                showError("Keine Transaktionen gefunden.");
-                return;
-            }
-
-            setTimeout(() => {
-                processData(filteredData);
-            }, 100);
+            setTimeout(() => processData(filtered), 100);
         }
 
-        function cleanAmount(amountStr) {
-            // Convert -123.45 or 123.45 to German format (positive only)
-            if (!amountStr || amountStr.trim() === '') return '';
-
-            let amount = amountStr.trim();
-            amount = amount.replace('-', '').replace(/,/g, '');
-
-            try {
-                const num = parseFloat(amount);
-                if (isNaN(num)) return '';
-                return num.toFixed(2).replace('.', ',');
-            } catch {
-                return '';
-            }
-        }
-
-        function cleanAmountWithSign(amountStr) {
-            // Convert -123.45 or 123.45 to German format (keep sign)
-            if (!amountStr || amountStr.trim() === '') return '';
-
-            let amount = amountStr.trim();
-            const isNegative = amount.startsWith('-');
-            amount = amount.replace('-', '').replace(/,/g, '');
-
-            try {
-                const num = parseFloat(amount);
-                if (isNaN(num)) return '';
-                const formatted = num.toFixed(2).replace('.', ',');
-                return isNegative ? '-' + formatted : formatted;
-            } catch {
-                return '';
-            }
-        }
-
-        function sanitizeCSVField(field) {
-            if (!field) return '';
-            return String(field)
-                .replace(/;/g, ',')
-                .replace(/"/g, '')
-                .replace(/[\r\n]+/g, ' ')
-                .trim();
-        }
-
-        function processData(data) {
-            const outputRows = [];
-            let skipped = 0;
-
-            // Debug: show available columns
-            debugFirstRow(data);
-
-            data.forEach(row => {
-                // Skip rows without valid data
-                const bookingDate = getVal(row, "Booking date", "Buchungsdatum");
-                const beneficiary = getVal(row, "Beneficiary", "Originator", "Auftraggeber", "Empfänger");
-                const paymentDetails = getVal(row, "Payment Details", "Verwendungszweck");
-                const transactionType = getVal(row, "Transaction Type", "Transaktionsart");
-
-                // Primary: Original Amount, Fallback: Debit/Credit
-                const originalAmount = getVal(row, "Original Amount");
-                const debit = getVal(row, "Debit", "Soll");
-                const credit = getVal(row, "Credit", "Haben");
-
-                // Skip if no date
-                if (!bookingDate) {
-                    skipped++;
-                    return;
-                }
-
-                // Skip "Account balance" rows
-                if (bookingDate.toLowerCase().includes('account balance') ||
-                    bookingDate.toLowerCase().includes('kontostand')) {
-                    skipped++;
-                    return;
-                }
-
-                // Convert date
-                const datum = convertDate(bookingDate);
-
-                // Auftraggeber/Empfänger - use beneficiary, fallback to transaction type
-                let auftraggeber = beneficiary.trim();
-                if (!auftraggeber) {
-                    auftraggeber = transactionType.trim();
-                }
-
-                // Verwendungszweck - must not be empty
-                let verwendungszweck = paymentDetails.trim();
-                if (!verwendungszweck) {
-                    verwendungszweck = transactionType ? `${transactionType} - ${auftraggeber}` : auftraggeber;
-                }
-                if (!verwendungszweck) {
-                    verwendungszweck = "Keine Angabe";
-                }
-
-                // Get Betrag: prefer Original Amount, then try Debit/Credit
-                let betrag = '';
-                if (originalAmount && originalAmount.trim()) {
-                    betrag = cleanAmountWithSign(originalAmount);
-                } else if (credit && credit.trim()) {
-                    betrag = cleanAmount(credit);
-                } else if (debit && debit.trim()) {
-                    betrag = cleanAmountWithSign(debit);
-                }
-
-                // Only add if we have an amount
-                if (betrag) {
-                    outputRows.push({
-                        'Datum': datum,
-                        'Auftraggeber/Empfänger': auftraggeber,
-                        'Verwendungszweck': verwendungszweck,
-                        'Betrag': betrag
-                    });
-                } else {
-                    skipped++;
-                }
-            });
-
-            if (outputRows.length === 0) {
-                showError("Keine gültigen Transaktionen gefunden.");
-                stopProgress();
-                return;
-            }
-
-            // Keep original order from bank statement (no sorting)
-
-            // Generate CSV with the same Lexware-friendly structure, but encode as
-            // UTF-8 with BOM so umlauts render correctly in common CSV viewers/importers.
-            const header = 'Datum;Auftraggeber/Empfänger;Verwendungszweck;Betrag';
-            const lines = outputRows.map(row => {
-                const datum = row['Datum'];
-                const auftraggeber = sanitizeCSVField(row['Auftraggeber/Empfänger']);
-                const verwendungszweck = sanitizeCSVField(row['Verwendungszweck']);
-                const betrag = row['Betrag'];
-                return `${datum};${auftraggeber};${verwendungszweck};${betrag}`;
-            });
-            const csvContent = header + '\n' + lines.join('\n');
-            const utf8Bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
-            const blob = new Blob([utf8Bom, csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
+        function processData(outputRows) {
+            const blob = new Blob([B2LCore.toLatin1Bytes(B2LDeutscheBank.toCsv(outputRows))], { type: 'text/csv;charset=iso-8859-1;' });
             const downloadLink = document.getElementById('downloadLink');
-            downloadLink.href = url;
-
-            // Dynamic filename
-            let filenameDatePart = "export";
-            if (outputRows.length > 0) {
-                const firstDateParts = outputRows[0]['Datum'].split('.');
-                const lastDateParts = outputRows[outputRows.length - 1]['Datum'].split('.');
-
-                const firstDate = `${firstDateParts[2]}-${firstDateParts[1]}-${firstDateParts[0]}`;
-                const lastDate = `${lastDateParts[2]}-${lastDateParts[1]}-${lastDateParts[0]}`;
-
-                if (firstDate === lastDate) {
-                    filenameDatePart = firstDate;
-                } else {
-                    filenameDatePart = `${firstDate}_bis_${lastDate}`;
-                }
-            }
-
-            downloadLink.download = `DeutscheBank_${filenameDatePart}_lexware_import.csv`;
+            downloadLink.href = URL.createObjectURL(blob);
+            downloadLink.download = B2LDeutscheBank.fileName(outputRows);
 
             completeProgress();
 
@@ -918,12 +641,16 @@
                 document.getElementById('loading-indicator').classList.add('hidden');
 
                 let statusMsg = `${outputRows.length} Buchungen erfolgreich konvertiert.`;
-                if (skipped > 0) {
-                    statusMsg += ` (${skipped} Zeilen ohne Betrag/Datum übersprungen)`;
+                if (dbSkipped > 0) {
+                    statusMsg += ` (${dbSkipped} Zeilen ohne Betrag/Datum übersprungen)`;
                 }
                 showStatus(statusMsg, "success");
                 renderConversionDetails(outputRows);
             }, 400);
+
+            if (typeof b2lTrackTool === 'function') {
+                b2lTrackTool('deutsche-bank', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length, page: 'landing' });
+            }
         }
 
     </script>

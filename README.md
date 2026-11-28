@@ -28,7 +28,7 @@ Die Konvertierung passiert vollständig **im Browser** (`FileReader`, kein Uploa
 - [Finom](https://www.bank2lexware.de/finom-lexware/)
 - [Revolut](https://www.bank2lexware.de/revolut/)
 - [Wise](https://www.bank2lexware.de/wise/)
-- [Allgemeiner Bank-CSV-Konverter](https://www.bank2lexware.de/bank-csv-lexware/)
+- [Universal-Konverter für jede Bank-CSV](https://www.bank2lexware.de/#csv) — erkennt Trennzeichen, Datum und Betrag, Spalten frei zuordenbar ([Hintergrund](https://www.bank2lexware.de/bank-csv-lexware/))
 
 ### Zahlungsanbieter
 - [PayPal](https://www.bank2lexware.de/paypal-csv-lexware/) — inkl. [Gebührenbuchungen](https://www.bank2lexware.de/paypal-gebuehren-lexware/)
@@ -40,7 +40,7 @@ Die Konvertierung passiert vollständig **im Browser** (`FileReader`, kein Uploa
 - [Shopify](https://www.bank2lexware.de/shopify-lexware/) — inkl. [Auszahlungen](https://www.bank2lexware.de/shopify-auszahlung-lexware/) und [App-Anbindung](https://www.bank2lexware.de/lexware-shopify-app/)
 - [Amazon](https://www.bank2lexware.de/amazon-lexware/)
 - [eBay](https://www.bank2lexware.de/ebay-lexware/)
-- [Etsy](https://www.bank2lexware.de/etsy-lexware/)
+- [Etsy](https://www.bank2lexware.de/#etsy) — Monatsabrechnung, Gebühren je Tag gebündelt ([Hintergrund](https://www.bank2lexware.de/etsy-lexware/))
 - [WooCommerce](https://www.bank2lexware.de/woocommerce-lexware/)
 - [Billbee](https://www.bank2lexware.de/billbee-lexware/)
 
@@ -56,6 +56,16 @@ Die Konvertierung passiert vollständig **im Browser** (`FileReader`, kein Uploa
 ## Technik
 
 Statische Seiten, ausgeliefert über GitHub Pages. Kein Build-Schritt, kein Framework — jede Seite ist eine eigenständige `index.html`, gemeinsame Assets liegen in `shared/`. CSV-Parsing über [PapaParse](https://www.papaparse.com/), Wechselkurse über die [Frankfurter API](https://frankfurter.dev/) (EZB-Referenzkurse). Google Analytics ist opt-in und wird erst nach Einwilligung geladen.
+
+## Tests
+
+Die Umwandlungslogik der neueren Konverter liegt als reine Funktionen in `shared/b2l-core.js` und `shared/conv-*.js` und läuft unverändert unter Node:
+
+```bash
+node --test tests/converters.test.js
+```
+
+Die Testdateien sind synthetisch; echte Kontodaten gehören nicht ins Repository.
 
 ## Rechtliches
 

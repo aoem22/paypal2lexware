@@ -173,6 +173,11 @@
 
     <link rel="stylesheet" href="shared/styles.css">
     <script src="shared/papaparse.min.js"></script>
+    <script src="shared/b2l-core.js"></script>
+    <script src="shared/conv-deutsche-bank.js"></script>
+    <script src="shared/conv-wise-history.js"></script>
+    <script src="shared/conv-etsy.js"></script>
+    <script src="shared/conv-generic.js"></script>
     <script>
         (function() {
             var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
@@ -520,12 +525,76 @@
                                 <h2 class="text-2xl font-bold text-gray-800">Wise</h2>
                             </div>
                             <p class="converter-card__description text-sm text-gray-600">
-                                Wise-Kontoauszüge (Statement CSV) lokal für Lexware aufbereiten, inklusive
+                                Wise-Kontoauszüge und Transaktionsübersichten (CSV) lokal für Lexware aufbereiten, inklusive
                                 Fremdwährungen, Gebühren und Kartenumsätzen.
                             </p>
                             <div class="converter-card__chips">
                                 <span class="converter-chip bg-gray-100 text-gray-600">Mehrwährung</span>
                                 <span class="converter-chip bg-gray-100 text-gray-600">Gebühren</span>
+                                <span class="converter-chip bg-gray-100 text-gray-600">Lexware-CSV</span>
+                            </div>
+                            <div class="converter-card__action">
+                                <div class="converter-card__action-inner">
+                                    <span class="text-sm font-semibold">Konverter öffnen</span>
+                                    <span aria-hidden="true" class="text-2xl leading-none">→</span>
+                                </div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openTool('etsy')"
+                        class="converter-card surface-card group hover:-translate-y-1 hover:border-[#F1641E]/30 hover:bg-orange-50/30 focus:outline-none focus:ring-2 focus:ring-[#F1641E]/20">
+                        <div class="converter-card__header">
+                            <div class="converter-card__brand">
+                                <img src="assets/logos/etsy.svg" alt="Etsy Logo"
+                                    class="brand-logo brand-logo--etsy group-hover:scale-105" />
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-[#F1641E]/10 px-3 py-1 text-xs font-semibold text-[#F1641E]">Neu</span>
+                        </div>
+                        <div class="converter-card__body">
+                            <div class="converter-card__title">
+                                <h2 class="text-2xl font-bold text-gray-800">Etsy</h2>
+                            </div>
+                            <p class="converter-card__description text-sm text-gray-600">
+                                Etsy-Monatsabrechnung lokal aufbereiten: Verkäufe, Gebühren, Werbung, Erstattungen
+                                und Auszahlungen sauber getrennt als Lexware-CSV.
+                            </p>
+                            <div class="converter-card__chips">
+                                <span class="converter-chip bg-gray-100 text-gray-600">Gebühren gebündelt</span>
+                                <span class="converter-chip bg-gray-100 text-gray-600">Auszahlungen</span>
+                                <span class="converter-chip bg-gray-100 text-gray-600">Lexware-CSV</span>
+                            </div>
+                            <div class="converter-card__action">
+                                <div class="converter-card__action-inner">
+                                    <span class="text-sm font-semibold">Konverter öffnen</span>
+                                    <span aria-hidden="true" class="text-2xl leading-none">→</span>
+                                </div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openTool('csv')"
+                        class="converter-card surface-card group hover:-translate-y-1 hover:border-[#003087]/30 hover:bg-blue-50/30 focus:outline-none focus:ring-2 focus:ring-[#003087]/20">
+                        <div class="converter-card__header">
+                            <div class="converter-card__brand">
+                                <img src="assets/logos/csv.svg" alt="Beliebige CSV-Datei"
+                                    class="brand-logo brand-logo--csv group-hover:scale-105" />
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-[#003087]/10 px-3 py-1 text-xs font-semibold text-[#003087]">Neu</span>
+                        </div>
+                        <div class="converter-card__body">
+                            <div class="converter-card__title">
+                                <h2 class="text-2xl font-bold text-gray-800">Jede Bank-CSV</h2>
+                            </div>
+                            <p class="converter-card__description text-sm text-gray-600">
+                                Ihre Bank ist nicht dabei? Der Universal-Konverter erkennt Trennzeichen, Datum und
+                                Betrag selbst – N26, ING, DKB, Volksbank, Commerzbank und andere.
+                            </p>
+                            <div class="converter-card__chips">
+                                <span class="converter-chip bg-gray-100 text-gray-600">Spalten zuordnen</span>
+                                <span class="converter-chip bg-gray-100 text-gray-600">Alle Banken</span>
                                 <span class="converter-chip bg-gray-100 text-gray-600">Lexware-CSV</span>
                             </div>
                             <div class="converter-card__action">
@@ -1365,7 +1434,7 @@ VISUALIZE customers TYPE line</textarea>
                 <div class="grid gap-6 md:grid-cols-2">
                     <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#0018A8]/30 transition-colors">
                         <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">📅</span> Datumskonvertierung</h3>
-                        <p class="text-sm text-gray-600 leading-relaxed">Automatische Umwandlung vom US-Format (M/D/YYYY) in das deutsche Format (DD.MM.YYYY), das Lexware benötigt.</p>
+                        <p class="text-sm text-gray-600 leading-relaxed">Der deutsche Export (Buchungstag, TT.MM.JJJJ) und der englische Export (Booking date, M/D/YYYY) werden beide erkannt und in das Datumsformat gebracht, das Lexware benötigt.</p>
                     </div>
                     <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#0018A8]/30 transition-colors">
                         <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">💶</span> Einheitlicher Betrag</h3>
@@ -1818,6 +1887,23 @@ VISUALIZE customers TYPE line</textarea>
                         Lexware CSV herunterladen
                     </a>
                 </div>
+
+                <div id="ebay-automatik" class="hidden mt-8 b2l-upsell">
+                    <h3>Jeden Monat derselbe Export?</h3>
+                    <p>
+                        <strong>eBay Automatik (in Vorbereitung):</strong> eBay einmal verbinden, danach liegt die
+                        Lexware-Datei für den Vormonat jeden Monat fertig bereit – ohne Bericht im Seller Hub zu erstellen
+                        und ohne Upload. Tragen Sie sich ein, wenn Sie zum Start benachrichtigt werden möchten.
+                    </p>
+                    <form onsubmit="EBAYAUTO.submit(event)">
+                        <input type="email" name="email" required autocomplete="email" placeholder="ihre@email.de" aria-label="E-Mail-Adresse">
+                        <button type="submit">Vormerken</button>
+                    </form>
+                    <p id="ebay-automatik-note" class="b2l-upsell__note">
+                        Ihre E-Mail-Adresse wird nur für diese eine Benachrichtigung verwendet. Details in der
+                        <a href="/datenschutz/" class="underline">Datenschutzerklärung</a>.
+                    </p>
+                </div>
             </section>
 
             <section>
@@ -1908,6 +1994,374 @@ VISUALIZE customers TYPE line</textarea>
             </section>
         </div>
 
+        <!-- Etsy View -->
+        <div id="etsy-view" class="hidden">
+            <div class="max-w-3xl mx-auto text-left mb-8">
+                <button type="button" onclick="showHub()"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-[#F1641E] hover:text-[#D5561A] transition-colors">
+                    <span>←</span>
+                    <span>Zur Übersicht</span>
+                </button>
+            </div>
+
+            <header class="text-center">
+                <div class="inline-flex items-center space-x-2 text-green-600 bg-green-50 px-3 py-1 rounded-full text-xs font-medium mb-4">
+                    <span>🔒</span>
+                    <span>Konverter lokal & privat - Importdateien bleiben im Browser</span>
+                </div>
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-2 tracking-tight">
+                    <span class="text-[#F1641E]">Etsy</span><span class="text-gray-300 mx-2">2</span><span class="text-[#C40029]">Lexware</span>
+                </h2>
+            </header>
+
+            <section class="mt-12 max-w-3xl mx-auto text-center">
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    <span class="font-semibold text-[#F1641E] block mb-2">Etsy-Monatsabrechnung automatisch für Lexware aufbereiten.</span>
+                    Laden Sie hier die Monatsabrechnung Ihres Etsy-Shops (CSV) hoch. Verkäufe, Etsy-Gebühren, Werbekosten,
+                    Versandetiketten, Erstattungen und Auszahlungen werden getrennt in eine Lexware-CSV umgewandelt.
+                </p>
+                <div id="etsy-drop-zone"
+                    class="border-2 border-dashed border-gray-300 rounded-xl p-8 sm:p-16 text-center transition-all hover:border-[#F1641E] hover:bg-orange-50/30 cursor-pointer bg-white shadow-sm group">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">📂</div>
+                    <p class="text-xl font-medium text-gray-700 group-hover:text-[#F1641E] transition-colors">Etsy-Monatsabrechnung (CSV) hier ablegen</p>
+                    <p class="text-sm text-gray-400 mt-3">oder klicken zum Auswählen</p>
+                    <input type="file" id="etsy-fileInput" accept=".csv,text/csv" class="hidden" />
+                </div>
+
+                <div id="etsy-date-selection-container" class="hidden mt-8 bg-white p-6 rounded-xl shadow-sm border border-gray-200 max-w-xl mx-auto text-left">
+                    <button onclick="ETSY.toggleDateSelection()" class="flex items-center justify-between w-full text-left group focus:outline-none">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-700 group-hover:text-[#F1641E] transition-colors">Zeitraum & Optionen (Optional)</h3>
+                            <p class="text-sm text-gray-500 mt-1">Standard: gesamte Datei, Gebühren je Tag zusammengefasst.</p>
+                        </div>
+                        <span id="etsy-date-selection-icon" class="text-2xl text-gray-400 group-hover:text-[#F1641E] transition-transform transform">▼</span>
+                    </button>
+                    <div id="etsy-date-selection-content" class="hidden mt-6 transition-all duration-300 ease-in-out">
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label for="etsy-startDate" class="block text-sm font-medium text-gray-700 mb-1">Von</label>
+                                <input type="date" id="etsy-startDate" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#F1641E] focus:ring focus:ring-[#F1641E] focus:ring-opacity-50">
+                            </div>
+                            <div>
+                                <label for="etsy-endDate" class="block text-sm font-medium text-gray-700 mb-1">Bis</label>
+                                <input type="date" id="etsy-endDate" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#F1641E] focus:ring focus:ring-[#F1641E] focus:ring-opacity-50">
+                            </div>
+                        </div>
+                        <label class="b2l-check mb-6">
+                            <input type="checkbox" id="etsy-groupFees" checked>
+                            <span>Etsy-Gebühren, USt auf Gebühren und Werbung je Tag zu einer Zeile zusammenfassen
+                                (empfohlen – ein Verkauf erzeugt sonst drei bis fünf Kleinstbuchungen).</span>
+                        </label>
+                        <button onclick="ETSY.startConversion()" class="w-full px-6 py-3 rounded-lg bg-[#F1641E] text-white font-bold shadow-md hover:bg-[#D5561A] transition-all transform hover:-translate-y-0.5">
+                            Anwenden & Konvertieren
+                        </button>
+                    </div>
+                </div>
+
+                <div id="etsy-loading-indicator" class="hidden mt-8 max-w-md mx-auto">
+                    <div class="flex justify-between mb-1">
+                        <span class="text-sm font-medium text-[#F1641E]">Verarbeite Daten...</span>
+                        <span id="etsy-progress-text" class="text-sm font-medium text-[#F1641E]">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div id="etsy-progress-bar" class="bg-[#F1641E] h-2.5 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-500 animate-pulse">Trenne Umsätze, Gebühren & Auszahlungen...</p>
+                </div>
+
+                <div id="etsy-status" class="hidden mt-6 p-4 rounded-xl text-sm font-medium border-l-4"></div>
+
+                <div id="etsy-download-area" class="hidden mt-8">
+                    <a id="etsy-downloadLink" class="inline-block px-10 py-4 rounded-lg bg-[#F1641E] text-white font-bold shadow-md hover:bg-[#D5561A] transition-all transform hover:-translate-y-0.5">
+                        Lexware CSV herunterladen
+                    </a>
+                </div>
+            </section>
+
+            <section>
+                <div id="etsy-conversion-details-container" class="hidden mt-8 text-left max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden transition-all">
+                    <button onclick="ETSY.toggleDetails()" class="flex items-center justify-between w-full p-6 text-left group focus:outline-none hover:bg-gray-50 transition-colors">
+                        <div>
+                            <h3 id="etsy-details-title" class="text-lg font-bold text-gray-800 group-hover:text-[#F1641E] transition-colors">Buchungsvorschau</h3>
+                            <p id="etsy-details-subtitle" class="text-sm text-gray-500 mt-1">Hier klicken für Buchungsvorschau</p>
+                        </div>
+                        <span id="etsy-details-icon" class="text-2xl text-gray-400 group-hover:text-[#F1641E] transition-transform transform">▼</span>
+                    </button>
+                    <div id="etsy-conversion-details-content" class="hidden border-t border-gray-100">
+                        <div class="overflow-x-auto bg-white">
+                            <table class="min-w-full text-sm text-left text-gray-500">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b">
+                                    <tr>
+                                        <th class="px-4 py-3">Datum</th>
+                                        <th class="px-4 py-3">Auftraggeber/Empfänger</th>
+                                        <th class="px-4 py-3">Verwendungszweck</th>
+                                        <th class="px-4 py-3 text-right">Betrag</th>
+                                        <th class="px-4 py-3">Zusatzinfo</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="etsy-conversion-table-body" class="divide-y divide-gray-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Was dieses Tool leistet</h2>
+                <div class="grid gap-6 md:grid-cols-2">
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#F1641E]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">📊</span> Umsatz und Gebühren getrennt</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Jeder Verkauf bleibt als Einnahme in voller Höhe sichtbar. Transaktions-, Zahlungs- und Einstellgebühren stehen als eigene Ausgaben daneben – nichts wird miteinander verrechnet.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#F1641E]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">🧮</span> Kleinstbuchungen gebündelt</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Etsy bucht pro Verkauf mehrere Cent-Beträge. Auf Wunsch werden Gebühren, Umsatzsteuer auf Gebühren und Werbung je Tag zu einer Zeile zusammengefasst; die Summe bleibt identisch.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#F1641E]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">⚖️</span> Auszahlungen abstimmbar</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Überweisungen von Etsy auf Ihr Bankkonto erscheinen als eigene Zeile. So geht das Etsy-Verrechnungskonto in Lexware genau gegen den Geldeingang auf der Bank auf.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#F1641E]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">🔒</span> 100% Lokal & Privat</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Ihre Verkaufsdaten verlassen niemals Ihren Computer. Die gesamte Verarbeitung findet lokal in Ihrem Browser statt. Kein Upload, kein Server.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Anleitung: Etsy-Monatsabrechnung exportieren</h2>
+                <ol class="list-decimal list-inside space-y-3 text-sm text-gray-600 leading-relaxed">
+                    <li>Öffnen Sie den <strong>Shop-Manager</strong> und wechseln Sie zu <strong>Finanzen</strong>.</li>
+                    <li>Öffnen Sie die <strong>Monatsabrechnungen</strong> und wählen Sie den gewünschten Monat.</li>
+                    <li>Klicken Sie auf <strong>CSV herunterladen</strong> (Datei z. B. <em>etsy_statement_2026_10.csv</em>).</li>
+                    <li>Ziehen Sie die Datei oben in das Feld und laden Sie die konvertierte Datei herunter.</li>
+                    <li>Importieren Sie die Datei in Lexware in ein Offline-Konto „Etsy“ (Verrechnungskonto).</li>
+                </ol>
+                <p class="mt-4 text-xs text-gray-400">
+                    Unterstützt werden die Monatsabrechnungen in deutscher und englischer Shop-Sprache. Beträge in einer anderen
+                    Währung als Euro werden nicht umgerechnet, sondern gekennzeichnet.
+                </p>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Häufig gestellte Fragen (FAQ)</h2>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Welche Etsy-Datei brauche ich?</h3>
+                        <p class="text-sm text-gray-600">Die Monatsabrechnung als CSV (Shop-Manager → Finanzen → Monatsabrechnungen). Der Bestell-Export und der Export „Etsy Payments Verkäufe“ enthalten die Gebühren nicht vollständig und werden deshalb nicht verwendet.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Wie werden Etsy-Gebühren gebucht?</h3>
+                        <p class="text-sm text-gray-600">Gebühren, Umsatzsteuer auf Gebühren und Werbekosten erscheinen als eigene Ausgabenzeilen neben dem vollen Verkaufserlös. Standardmäßig wird je Tag und Art eine Zeile gebildet; in den Optionen lässt sich jede Einzelgebühr ausgeben.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Werden die Auszahlungen mit aufgenommen?</h3>
+                        <p class="text-sm text-gray-600">Ja. Jede Überweisung von Etsy auf Ihr Bankkonto wird als negative Buchung auf dem Etsy-Verrechnungskonto erfasst und entspricht dem Geldeingang auf dem Bankkonto.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Werden meine Daten gespeichert?</h3>
+                        <p class="text-sm text-gray-600">Nein. Die Verarbeitung erfolgt zu 100% lokal in Ihrem Browser. Ihre Verkaufsdaten verlassen niemals Ihren Computer.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Universal CSV View -->
+        <div id="csv-view" class="hidden">
+            <div class="max-w-3xl mx-auto text-left mb-8">
+                <button type="button" onclick="showHub()"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-[#003087] hover:text-[#002569] transition-colors">
+                    <span>←</span>
+                    <span>Zur Übersicht</span>
+                </button>
+            </div>
+
+            <header class="text-center">
+                <div class="inline-flex items-center space-x-2 text-green-600 bg-green-50 px-3 py-1 rounded-full text-xs font-medium mb-4">
+                    <span>🔒</span>
+                    <span>Konverter lokal & privat - Importdateien bleiben im Browser</span>
+                </div>
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-2 tracking-tight">
+                    <span class="text-[#003087]">CSV</span><span class="text-gray-300 mx-2">2</span><span class="text-[#C40029]">Lexware</span>
+                </h2>
+            </header>
+
+            <section class="mt-12 max-w-3xl mx-auto text-center">
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    <span class="font-semibold text-[#003087] block mb-2">Jeden Kontoauszug als CSV in das Lexware-Format bringen.</span>
+                    Für Banken ohne eigenen Konverter: N26, ING, DKB, Commerzbank, Volksbank, comdirect, Qonto, Finom und andere.
+                    Trennzeichen, Kodierung, Datums- und Zahlenformat werden erkannt, die Spalten ordnen Sie bei Bedarf selbst zu.
+                </p>
+                <div id="csv-drop-zone"
+                    class="border-2 border-dashed border-gray-300 rounded-xl p-8 sm:p-16 text-center transition-all hover:border-[#003087] hover:bg-blue-50/30 cursor-pointer bg-white shadow-sm group">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">📂</div>
+                    <p class="text-xl font-medium text-gray-700 group-hover:text-[#003087] transition-colors">Kontoauszug (CSV) hier ablegen</p>
+                    <p class="text-sm text-gray-400 mt-3">oder klicken zum Auswählen</p>
+                    <input type="file" id="csv-fileInput" accept=".csv,.txt,.tsv,text/csv,text/plain" class="hidden" />
+                </div>
+
+                <div id="csv-mapping-container" class="hidden mt-8 bg-white p-6 rounded-xl shadow-sm border border-gray-200 text-left">
+                    <h3 class="text-lg font-semibold text-gray-700">Spalten zuordnen</h3>
+                    <p id="csv-mapping-summary" class="text-sm text-gray-500 mt-1"></p>
+                    <div class="overflow-x-auto mt-4 border border-gray-200 rounded-lg">
+                        <table class="b2l-mini-table">
+                            <thead><tr id="csv-source-head"></tr></thead>
+                            <tbody id="csv-source-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="b2l-map-grid mt-6">
+                            <div class="b2l-field">
+                                <label for="csv-map-date">Buchungsdatum</label>
+                                <select id="csv-map-date" class="b2l-select" onchange="CSVTOOL.mappingChanged()"></select>
+                            </div>
+                            <div class="b2l-field">
+                                <label for="csv-map-amount">Betrag</label>
+                                <select id="csv-map-amount" class="b2l-select" onchange="CSVTOOL.mappingChanged()"></select>
+                                <small>Eine Spalte mit Vorzeichen. Leer lassen, wenn die Datei getrennte Soll-/Haben-Spalten hat.</small>
+                            </div>
+                            <div class="b2l-field">
+                                <label for="csv-map-debit">Soll / Ausgaben</label>
+                                <select id="csv-map-debit" class="b2l-select" onchange="CSVTOOL.mappingChanged()"></select>
+                                <small>Nur bei getrennten Spalten.</small>
+                            </div>
+                            <div class="b2l-field">
+                                <label for="csv-map-credit">Haben / Einnahmen</label>
+                                <select id="csv-map-credit" class="b2l-select" onchange="CSVTOOL.mappingChanged()"></select>
+                                <small>Nur bei getrennten Spalten.</small>
+                            </div>
+                            <div class="b2l-field">
+                                <label for="csv-map-name">Auftraggeber / Empfänger</label>
+                                <select id="csv-map-name" class="b2l-select" onchange="CSVTOOL.mappingChanged()"></select>
+                            </div>
+                            <div class="b2l-field">
+                                <label for="csv-map-nameOut">Empfänger bei Ausgaben</label>
+                                <select id="csv-map-nameOut" class="b2l-select" onchange="CSVTOOL.mappingChanged()"></select>
+                                <small>Nur wenn die Datei Zahler und Empfänger in zwei Spalten führt.</small>
+                            </div>
+                            <div class="b2l-field">
+                                <label for="csv-map-purpose">Verwendungszweck</label>
+                                <select id="csv-map-purpose" class="b2l-select" onchange="CSVTOOL.mappingChanged()"></select>
+                            </div>
+                            <div class="b2l-field">
+                                <label for="csv-map-purpose2">Verwendungszweck, 2. Spalte</label>
+                                <select id="csv-map-purpose2" class="b2l-select" onchange="CSVTOOL.mappingChanged()"></select>
+                                <small>Optional, wird mit „|“ angehängt.</small>
+                            </div>
+                    </div>
+                    <label class="b2l-check mt-6">
+                        <input type="checkbox" id="csv-map-invert" onchange="CSVTOOL.mappingChanged()">
+                        <span>Vorzeichen umkehren (z. B. Kreditkartenabrechnungen, in denen Ausgaben positiv stehen).</span>
+                    </label>
+                    <button onclick="CSVTOOL.startConversion()" class="mt-6 w-full px-6 py-3 rounded-lg bg-[#003087] text-white font-bold shadow-md hover:bg-[#002569] transition-all transform hover:-translate-y-0.5">
+                        Mit dieser Zuordnung konvertieren
+                    </button>
+                </div>
+
+                <div id="csv-loading-indicator" class="hidden mt-8 max-w-md mx-auto">
+                    <div class="flex justify-between mb-1">
+                        <span class="text-sm font-medium text-[#003087]">Verarbeite Daten...</span>
+                        <span id="csv-progress-text" class="text-sm font-medium text-[#003087]">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div id="csv-progress-bar" class="bg-[#003087] h-2.5 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-500 animate-pulse">Erkenne Format und wandle Buchungen um...</p>
+                </div>
+
+                <div id="csv-status" class="hidden mt-6 p-4 rounded-xl text-sm font-medium border-l-4"></div>
+
+                <div id="csv-download-area" class="hidden mt-8">
+                    <a id="csv-downloadLink" class="inline-block px-10 py-4 rounded-lg bg-[#003087] text-white font-bold shadow-md hover:bg-[#002569] transition-all transform hover:-translate-y-0.5">
+                        Lexware CSV herunterladen
+                    </a>
+                </div>
+            </section>
+
+            <section>
+                <div id="csv-conversion-details-container" class="hidden mt-8 text-left max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden transition-all">
+                    <button onclick="CSVTOOL.toggleDetails()" class="flex items-center justify-between w-full p-6 text-left group focus:outline-none hover:bg-gray-50 transition-colors">
+                        <div>
+                            <h3 id="csv-details-title" class="text-lg font-bold text-gray-800 group-hover:text-[#003087] transition-colors">Buchungsvorschau</h3>
+                            <p id="csv-details-subtitle" class="text-sm text-gray-500 mt-1">Hier klicken für Buchungsvorschau</p>
+                        </div>
+                        <span id="csv-details-icon" class="text-2xl text-gray-400 group-hover:text-[#003087] transition-transform transform">▼</span>
+                    </button>
+                    <div id="csv-conversion-details-content" class="hidden border-t border-gray-100">
+                        <div class="overflow-x-auto bg-white">
+                            <table class="min-w-full text-sm text-left text-gray-500">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b">
+                                    <tr>
+                                        <th class="px-4 py-3">Datum</th>
+                                        <th class="px-4 py-3">Auftraggeber/Empfänger</th>
+                                        <th class="px-4 py-3">Verwendungszweck</th>
+                                        <th class="px-4 py-3 text-right">Betrag</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="csv-conversion-table-body" class="divide-y divide-gray-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Was dieses Tool leistet</h2>
+                <div class="grid gap-6 md:grid-cols-2">
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#003087]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">🔎</span> Format wird erkannt</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Semikolon, Komma oder Tabulator, UTF-8 oder ANSI, 31.12.2026, 2026-12-31 oder 12/31/2026, 1.234,56 oder 1,234.56 – der Konverter stellt das Quellformat selbst fest und überspringt Kopfzeilen der Bank.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#003087]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">🧩</span> Spalten frei zuordnen</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Datum, Betrag, Auftraggeber und Verwendungszweck werden vorgeschlagen. Stimmt der Vorschlag nicht, wählen Sie die Spalten selbst – auch getrennte Soll-/Haben-Spalten.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#003087]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">✅</span> Genau das Lexware-Format</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Ausgabe mit Semikolon, Datum TT.MM.JJJJ, Komma als Dezimalzeichen und ANSI-Kodierung. Leere Verwendungszwecke werden gefüllt, damit Lexware keine Zeile verwirft.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:border-[#003087]/30 transition-colors">
+                        <h3 class="font-bold text-gray-800 mb-2 flex items-center"><span class="text-xl mr-2">🔒</span> 100% Lokal & Privat</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Ihre Kontodaten verlassen niemals Ihren Computer. Die gesamte Verarbeitung findet lokal in Ihrem Browser statt. Kein Upload, kein Server.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Anleitung: beliebige Bank-CSV für Lexware umwandeln</h2>
+                <ol class="list-decimal list-inside space-y-3 text-sm text-gray-600 leading-relaxed">
+                    <li>Exportieren Sie die Umsätze im Online-Banking als <strong>CSV</strong> (nicht PDF oder Excel).</li>
+                    <li>Ziehen Sie die Datei oben in das Feld. Der Konverter schlägt die Spaltenzuordnung vor und wandelt sofort um.</li>
+                    <li>Prüfen Sie die <strong>Buchungsvorschau</strong>. Passt etwas nicht, ändern Sie die Zuordnung und konvertieren erneut.</li>
+                    <li>Laden Sie die Datei herunter und importieren Sie sie in Lexware Office in Ihr <strong>Offline-Konto</strong> (Umsätze per CSV importieren).</li>
+                </ol>
+                <p class="mt-4 text-xs text-gray-400">
+                    Lexware prüft beim Import nicht auf Dubletten. Importieren Sie denselben Zeitraum deshalb nur einmal.
+                </p>
+            </section>
+
+            <section class="mt-16 text-left max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Häufig gestellte Fragen (FAQ)</h2>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Welche Banken funktionieren?</h3>
+                        <p class="text-sm text-gray-600">Jede Bank, die Umsätze als CSV mit einer Spalte für Datum und Betrag exportiert – zum Beispiel N26, ING, DKB, Commerzbank, Volks- und Raiffeisenbanken, comdirect, Postbank, Qonto, Finom, Kontist oder bunq. Für Sparkasse, Deutsche Bank, Revolut, Wise und PayPal gibt es eigene Konverter mit zusätzlicher Logik.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Was, wenn die Spalten falsch erkannt werden?</h3>
+                        <p class="text-sm text-gray-600">Unter „Spalten zuordnen“ sehen Sie die ersten Zeilen Ihrer Datei und können jede Spalte selbst wählen. Die Umwandlung startet mit einem Klick neu.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Welche Felder übernimmt Lexware Office?</h3>
+                        <p class="text-sm text-gray-600">Der CSV-Import für Kontoumsätze übernimmt Datum, Auftraggeber/Empfänger, Verwendungszweck und Betrag. Weitere Spalten wie Saldo, Kategorie oder IBAN werden von Lexware nicht importiert und deshalb nicht ausgegeben.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-2">Werden meine Daten gespeichert?</h3>
+                        <p class="text-sm text-gray-600">Nein. Die Verarbeitung erfolgt zu 100% lokal in Ihrem Browser. Ihre Kontodaten verlassen niemals Ihren Computer.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
         <!-- Wise View -->
         <div id="wise-view" class="hidden">
             <div class="max-w-3xl mx-auto text-left mb-8">
@@ -1931,12 +2385,12 @@ VISUALIZE customers TYPE line</textarea>
             <section class="mt-12 max-w-3xl mx-auto text-center">
                 <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
                     <span class="font-semibold text-[#163300] block mb-2">Wise-Kontoauszüge blitzschnell für Lexware aufbereiten.</span>
-                    Laden Sie hier Ihren Wise Statement-Export (CSV) hoch. Generieren Sie daraus automatisch eine CSV-Datei, die Sie direkt in Lexware importieren können.
+                    Laden Sie hier Ihren Wise-Export (CSV) hoch – den Kontoauszug (Statement) oder die Transaktionsübersicht. Generieren Sie daraus automatisch eine CSV-Datei, die Sie direkt in Lexware importieren können.
                 </p>
                 <div id="wise-drop-zone"
                     class="border-2 border-dashed border-gray-300 rounded-xl p-8 sm:p-16 text-center transition-all hover:border-[#163300] hover:bg-[#9FE870]/20 cursor-pointer bg-white shadow-sm group">
                     <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">📂</div>
-                    <p class="text-xl font-medium text-gray-700 group-hover:text-[#163300] transition-colors">Wise CSV-Statement hier ablegen</p>
+                    <p class="text-xl font-medium text-gray-700 group-hover:text-[#163300] transition-colors">Wise-CSV hier ablegen</p>
                     <p class="text-sm text-gray-400 mt-3">oder klicken zum Auswählen</p>
                     <input type="file" id="wise-fileInput" accept=".csv" class="hidden" />
                 </div>
@@ -2053,7 +2507,7 @@ VISUALIZE customers TYPE line</textarea>
                 <div class="space-y-4">
                     <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                         <h3 class="font-bold text-gray-800 mb-2">Welche Wise-Datei brauche ich?</h3>
-                        <p class="text-sm text-gray-600">Den <strong>Statement-Export als CSV</strong> (die Datei mit Spalten wie „TransferWise ID", „Amount", „Running Balance"). Pro Währungssaldo eine Datei. PDF-Auszüge werden nicht unterstützt.</p>
+                        <p class="text-sm text-gray-600">Den <strong>Statement-Export als CSV</strong> (die Datei mit Spalten wie „TransferWise ID", „Amount", „Running Balance"). Alternativ die <strong>Transaktionsübersicht als CSV</strong> (Spalten wie „Direction", „Source amount (after fees)") – sie enthält alle Währungssalden in einer Datei. Pro Währungssaldo eine Datei. PDF-Auszüge werden nicht unterstützt.</p>
                     </div>
                     <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                         <h3 class="font-bold text-gray-800 mb-2">Werden meine Daten gespeichert?</h3>
@@ -2121,7 +2575,7 @@ VISUALIZE customers TYPE line</textarea>
             });
         })();
 
-        var ALL_VIEWS = ['home', 'paypal', 'deutsche-bank', 'sparkasse', 'revolut', 'shopify', 'amazon-fees', 'ebay', 'wise'];
+        var ALL_VIEWS = ['home', 'paypal', 'deutsche-bank', 'sparkasse', 'revolut', 'shopify', 'amazon-fees', 'ebay', 'wise', 'etsy', 'csv'];
 
         function setActiveView(view, updateHash = true) {
             ALL_VIEWS.forEach(function(v) {
@@ -4783,14 +5237,14 @@ VISUALIZE customers TYPE line</textarea>
                 }
             }
 
-            function showError(message) {
+            function showError(message, fileKind) {
                 var statusEl = el('status');
                 statusEl.textContent = "⚠️ " + message;
                 statusEl.className = 'mt-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-[#C40029] border-l-4 border-[#C40029]';
                 statusEl.classList.remove('hidden');
                 el('loading-indicator').classList.add('hidden');
                 el('conversion-details-container').classList.add('hidden');
-                trackTool('deutsche-bank', 'error', { event_label: String(message).slice(0, 80) });
+                trackTool('deutsche-bank', 'error', { event_label: String(message).slice(0, 80), file_kind: fileKind || 'n/a' });
             }
 
             function resetUI() {
@@ -4885,90 +5339,23 @@ VISUALIZE customers TYPE line</textarea>
                 el('progress-text').textContent = '100%';
             }
 
-            function getVal(row) {
-                var keys = Array.prototype.slice.call(arguments, 1);
-                var rowKeys = Object.keys(row);
-                for (var i = 0; i < keys.length; i++) {
-                    var ek = rowKeys.find(function(k) { return k.trim().toLowerCase() === keys[i].toLowerCase(); });
-                    if (ek && row[ek]) return row[ek];
-                }
-                for (var i = 0; i < keys.length; i++) {
-                    var fk = rowKeys.find(function(k) { return k.trim().toLowerCase().includes(keys[i].toLowerCase()); });
-                    if (fk && row[fk]) return row[fk];
-                }
-                return "";
-            }
+            // Parsing and conversion live in shared/conv-deutsche-bank.js (German and
+            // English export, tested in /tests). This block only drives the UI.
+            var dbSkipped = 0;
 
-            function convertDate(dateStr) {
-                if (!dateStr) return null;
-                var parts;
-                if (dateStr.includes('/')) {
-                    parts = dateStr.split('/');
-                    if (parts.length === 3) return parts[1].padStart(2,'0') + '.' + parts[0].padStart(2,'0') + '.' + parts[2];
-                } else if (dateStr.includes('.')) {
-                    return dateStr;
-                } else if (dateStr.includes('-')) {
-                    parts = dateStr.split('-');
-                    if (parts.length === 3) return parts[2] + '.' + parts[1] + '.' + parts[0];
-                }
-                return dateStr;
-            }
-
-            function toISODate(dateStr) {
-                if (!dateStr) return null;
-                if (dateStr.includes('/')) {
-                    var parts = dateStr.split('/');
-                    if (parts.length === 3) return parts[2] + '-' + parts[0].padStart(2,'0') + '-' + parts[1].padStart(2,'0');
-                } else if (dateStr.includes('.')) {
-                    var parts = dateStr.split('.');
-                    if (parts.length === 3) return parts[2] + '-' + parts[1] + '-' + parts[0];
-                }
-                return dateStr;
-            }
-
-            function cleanAmountWithSign(amountStr) {
-                if (!amountStr || amountStr.trim() === '') return '';
-                var amount = amountStr.trim();
-                var isNeg = amount.startsWith('-');
-                amount = amount.replace('-', '').replace(/,/g, '');
-                var num = parseFloat(amount);
-                if (isNaN(num)) return '';
-                var formatted = num.toFixed(2).replace('.', ',');
-                return isNeg ? '-' + formatted : formatted;
-            }
-
-            function cleanAmount(amountStr) {
-                if (!amountStr || amountStr.trim() === '') return '';
-                var amount = amountStr.trim().replace('-', '').replace(/,/g, '');
-                var num = parseFloat(amount);
-                if (isNaN(num)) return '';
-                return num.toFixed(2).replace('.', ',');
-            }
-
-            function sanitizeCSVField(field) {
-                if (!field) return '';
-                return String(field).replace(/;/g, ',').replace(/"/g, '').replace(/[\r\n]+/g, ' ').trim();
-            }
-
-            function showDateSelection(data) {
+            function showDateSelection(rows) {
                 var minDate = null, maxDate = null;
-                data.forEach(function(row) {
-                    var dateStr = getVal(row, "Booking date", "Buchungsdatum");
-                    if (dateStr) {
-                        var isoDate = toISODate(dateStr);
-                        if (isoDate) {
-                            if (!minDate || isoDate < minDate) minDate = isoDate;
-                            if (!maxDate || isoDate > maxDate) maxDate = isoDate;
-                        }
-                    }
+                rows.forEach(function(row) {
+                    if (!minDate || row.iso < minDate) minDate = row.iso;
+                    if (!maxDate || row.iso > maxDate) maxDate = row.iso;
                 });
                 if (minDate && maxDate) {
-                    el('startDate').value = minDate;
-                    el('endDate').value = maxDate;
                     el('startDate').min = minDate;
                     el('startDate').max = maxDate;
                     el('endDate').min = minDate;
                     el('endDate').max = maxDate;
+                    el('startDate').value = minDate;
+                    el('endDate').value = maxDate;
                 }
                 el('date-selection-container').classList.remove('hidden');
                 startConversion();
@@ -4976,110 +5363,44 @@ VISUALIZE customers TYPE line</textarea>
 
             function parseCSV(file) {
                 var reader = new FileReader();
+                reader.onerror = function() { showError("Die Datei konnte nicht gelesen werden."); };
                 reader.onload = function(e) {
-                    var text = e.target.result;
-                    var lines = text.split('\n');
-                    var headerIndex = -1;
-                    for (var i = 0; i < lines.length; i++) {
-                        if (lines[i].includes('Booking date') || lines[i].includes('Buchungsdatum')) {
-                            headerIndex = i;
-                            break;
-                        }
-                    }
-                    if (headerIndex === -1) {
-                        showError("Keine gültige Deutsche Bank CSV-Datei erkannt. Header-Zeile mit 'Booking date' nicht gefunden.");
-                        return;
-                    }
-                    var csvContent = lines.slice(headerIndex).join('\n');
-                    Papa.parse(csvContent, {
-                        header: true, skipEmptyLines: true, delimiter: ';',
-                        complete: function(results) {
-                            if (results.errors.length > 0 && results.data.length === 0) {
-                                showError("Fehler beim Lesen der CSV-Datei: " + results.errors[0].message);
-                                return;
-                            }
-                            rawCSVData = results.data;
-                            showDateSelection(rawCSVData);
-                        },
-                        error: function(err) { showError("Parsing Fehler: " + err.message); }
-                    });
+                    var kind = B2LCore.fileKind(e.target.result, file.name);
+                    var hint = B2LCore.fileKindHint(kind);
+                    if (hint) { showError(hint, kind); return; }
+                    var result = B2LDeutscheBank.convert(B2LCore.decodeBytes(e.target.result));
+                    if (!result.ok) { showError(result.error, kind); return; }
+                    rawCSVData = result.rows;
+                    dbSkipped = result.skipped;
+                    showDateSelection(rawCSVData);
                 };
-                reader.readAsText(file, 'UTF-8');
+                reader.readAsArrayBuffer(file);
             }
 
             function startConversion() {
                 var startDate = el('startDate').value;
                 var endDate = el('endDate').value;
+                var filteredData = (startDate && endDate)
+                    ? rawCSVData.filter(function(row) { return row.iso >= startDate && row.iso <= endDate; })
+                    : rawCSVData;
+                if (filteredData.length === 0) { showError("Keine Transaktionen im gewählten Zeitraum gefunden."); return; }
                 el('status').classList.add('hidden');
                 el('loading-indicator').classList.remove('hidden');
                 startProgress();
-                var filteredData;
-                if (startDate && endDate) {
-                    filteredData = rawCSVData.filter(function(row) {
-                        var dateStr = getVal(row, "Booking date", "Buchungsdatum");
-                        if (!dateStr) return false;
-                        var isoDate = toISODate(dateStr);
-                        return isoDate && isoDate >= startDate && isoDate <= endDate;
-                    });
-                } else {
-                    filteredData = rawCSVData;
-                }
-                if (filteredData.length === 0) { showError("Keine Transaktionen gefunden."); return; }
                 setTimeout(function() { processData(filteredData); }, 100);
             }
 
-            function processData(data) {
-                var outputRows = [];
-                var skipped = 0;
-                data.forEach(function(row) {
-                    var bookingDate = getVal(row, "Booking date", "Buchungsdatum");
-                    var beneficiary = getVal(row, "Beneficiary", "Originator", "Auftraggeber", "Empfänger");
-                    var paymentDetails = getVal(row, "Payment Details", "Verwendungszweck");
-                    var transactionType = getVal(row, "Transaction Type", "Transaktionsart");
-                    var originalAmount = getVal(row, "Original Amount");
-                    var debit = getVal(row, "Debit", "Soll");
-                    var credit = getVal(row, "Credit", "Haben");
-                    if (!bookingDate) { skipped++; return; }
-                    if (bookingDate.toLowerCase().includes('account balance') || bookingDate.toLowerCase().includes('kontostand')) { skipped++; return; }
-                    var datum = convertDate(bookingDate);
-                    var auftraggeber = beneficiary.trim() || transactionType.trim();
-                    var verwendungszweck = paymentDetails.trim();
-                    if (!verwendungszweck) verwendungszweck = transactionType ? transactionType + ' - ' + auftraggeber : auftraggeber;
-                    if (!verwendungszweck) verwendungszweck = "Keine Angabe";
-                    var betrag = '';
-                    if (originalAmount && originalAmount.trim()) betrag = cleanAmountWithSign(originalAmount);
-                    else if (credit && credit.trim()) betrag = cleanAmount(credit);
-                    else if (debit && debit.trim()) betrag = cleanAmountWithSign(debit);
-                    if (betrag) {
-                        outputRows.push({ 'Datum': datum, 'Auftraggeber/Empfänger': auftraggeber, 'Verwendungszweck': verwendungszweck, 'Betrag': betrag });
-                    } else { skipped++; }
-                });
-                if (outputRows.length === 0) { showError("Keine gültigen Transaktionen gefunden."); stopProgress(); return; }
-                var header = 'Datum;Auftraggeber/Empfänger;Verwendungszweck;Betrag';
-                var lines = outputRows.map(function(row) {
-                    return row['Datum'] + ';' + sanitizeCSVField(row['Auftraggeber/Empfänger']) + ';' + sanitizeCSVField(row['Verwendungszweck']) + ';' + row['Betrag'];
-                });
-                var csvContent = header + '\n' + lines.join('\n');
-                var utf8Bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
-                var blob = new Blob([utf8Bom, csvContent], { type: 'text/csv;charset=utf-8;' });
-                var url = URL.createObjectURL(blob);
+            function processData(outputRows) {
+                var blob = new Blob([B2LCore.toLatin1Bytes(B2LDeutscheBank.toCsv(outputRows))], { type: 'text/csv;charset=iso-8859-1;' });
                 var downloadLink = el('downloadLink');
-                downloadLink.href = url;
-                var filenameDatePart = "export";
-                if (outputRows.length > 0) {
-                    var fp = outputRows[0]['Datum'].split('.');
-                    var lp = outputRows[outputRows.length - 1]['Datum'].split('.');
-                    var firstDate = fp[2] + '-' + fp[1] + '-' + fp[0];
-                    var lastDate = lp[2] + '-' + lp[1] + '-' + lp[0];
-                    filenameDatePart = firstDate === lastDate ? firstDate : firstDate + '_bis_' + lastDate;
-                }
-                downloadLink.download = 'DeutscheBank_' + filenameDatePart + '_lexware_import.csv';
+                downloadLink.href = URL.createObjectURL(blob);
+                downloadLink.download = B2LDeutscheBank.fileName(outputRows);
                 completeProgress();
                 setTimeout(function() {
                     el('download-area').classList.remove('hidden');
                     el('loading-indicator').classList.add('hidden');
                     var statusMsg = outputRows.length + ' Buchungen erfolgreich konvertiert.';
-                    if (skipped > 0) statusMsg += ' (' + skipped + ' Zeilen ohne Betrag/Datum übersprungen)';
+                    if (dbSkipped > 0) statusMsg += ' (' + dbSkipped + ' Zeilen ohne Betrag/Datum übersprungen)';
                     showStatus(statusMsg, "success");
                     renderConversionDetails(outputRows);
                 }, 400);
@@ -6052,7 +6373,7 @@ VISUALIZE customers TYPE line</textarea>
                 }
             }
 
-            function showError(message) {
+            function showError(message, fileKind) {
                 var statusEl = el('status');
                 statusEl.textContent = "⚠️ " + message;
                 statusEl.className = 'mt-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-[#C40029] border-l-4 border-[#C40029]';
@@ -6061,10 +6382,11 @@ VISUALIZE customers TYPE line</textarea>
                 statusEl.classList.remove('hidden');
                 el('loading-indicator').classList.add('hidden');
                 el('conversion-details-container').classList.add('hidden');
-                trackTool('ebay', 'error', { event_label: String(message).slice(0, 80) });
+                trackTool('ebay', 'error', { event_label: String(message).slice(0, 80), file_kind: fileKind || 'n/a' });
             }
 
             function resetUI() {
+                if (window.EBAYAUTO) EBAYAUTO.hide();
                 el('status').classList.add('hidden');
                 el('download-area').classList.add('hidden');
                 el('date-selection-container').classList.add('hidden');
@@ -6289,12 +6611,12 @@ VISUALIZE customers TYPE line</textarea>
                 return rates;
             }
 
-            function readFileText(file) {
+            function readFileBuffer(file) {
                 return new Promise(function(resolve, reject) {
                     var reader = new FileReader();
                     reader.onload = function() { resolve(reader.result); };
                     reader.onerror = function() { reject(reader.error); };
-                    reader.readAsText(file, 'UTF-8');
+                    reader.readAsArrayBuffer(file);
                 });
             }
 
@@ -6302,7 +6624,11 @@ VISUALIZE customers TYPE line</textarea>
             // header. Locate the header row, then parse only from there.
             async function parseCSV(file) {
                 try {
-                    var text = await readFileText(file);
+                    var buffer = await readFileBuffer(file);
+                    var kind = B2LCore.fileKind(buffer, file.name);
+                    var kindHint = B2LCore.fileKindHint(kind);
+                    if (kindHint) { showError(kindHint, kind); return; }
+                    var text = B2LCore.decodeBytes(buffer);
                     var lines = text.split(/\r?\n/);
                     var hIdx = lines.findIndex(function(l) {
                         var t = l.replace(/^﻿/, '');
@@ -6310,12 +6636,21 @@ VISUALIZE customers TYPE line</textarea>
                             (t.indexOf('Transaktionsnummer') !== -1 && t.indexOf('Bestellnummer') !== -1);
                     });
                     if (hIdx === -1) {
-                        showError("Diese Datei scheint kein eBay-Transaktionsbericht zu sein. Bitte den CSV-Transaktionsbericht aus dem eBay Seller Hub hochladen.");
+                        var otherReport = /Transaction creation date|Order number/i.test(text.slice(0, 4000)) ? 'ebay_english'
+                            : (/Verkaufsprotokollnummer|Sales record number/i.test(text.slice(0, 4000)) ? 'ebay_orders' : 'csv_other');
+                        showError(otherReport === 'ebay_english'
+                            ? "Dieser eBay-Bericht ist auf Englisch. Unterstützt wird aktuell der deutschsprachige Transaktionsbericht von ebay.de (Seller Hub → Zahlungen → Berichte)."
+                            : (otherReport === 'ebay_orders'
+                                ? "Das ist der eBay-Bestellbericht. Benötigt wird der Transaktionsbericht: Seller Hub → Zahlungen → Berichte → Transaktionsbericht (CSV)."
+                                : "Diese Datei scheint kein eBay-Transaktionsbericht zu sein. Bitte den CSV-Transaktionsbericht aus dem eBay Seller Hub hochladen."),
+                            otherReport);
                         return;
                     }
                     var sliced = lines.slice(hIdx).join('\n');
+                    // The report is ';'-separated on ebay.de but ','-separated when the
+                    // account language/site differs; a fixed ';' silently yields 0 rows.
                     Papa.parse(sliced, {
-                        header: true, skipEmptyLines: true, delimiter: ';',
+                        header: true, skipEmptyLines: true, delimiter: B2LCore.sniffDelimiter(lines[hIdx]),
                         complete: function(results) {
                             rawCSVData = (results.data || []).filter(function(r) {
                                 return getVal(r, 'Typ') && getVal(r, 'Datum der Transaktionserstellung');
@@ -6574,6 +6909,7 @@ VISUALIZE customers TYPE line</textarea>
                     if (notes.length) msg += ' Hinweis: ' + notes.join('; ') + '.';
                     showStatus(msg, "success");
                     renderConversionDetails(conversionLogs);
+                    if (window.EBAYAUTO) EBAYAUTO.show();
                 }, 600);
 
                 trackTool('ebay', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length });
@@ -6632,7 +6968,10 @@ VISUALIZE customers TYPE line</textarea>
                 }
             }
 
-            function showError(message) {
+            var wiseSource = 'statement';
+            var wiseSkipNote = '';
+
+            function showError(message, fileKind) {
                 var statusEl = el('status');
                 statusEl.textContent = "⚠️ " + message;
                 statusEl.className = 'mt-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-[#C40029] border-l-4 border-[#C40029]';
@@ -6641,7 +6980,7 @@ VISUALIZE customers TYPE line</textarea>
                 statusEl.classList.remove('hidden');
                 el('loading-indicator').classList.add('hidden');
                 el('conversion-details-container').classList.add('hidden');
-                trackTool('wise', 'error', { event_label: String(message).slice(0, 80) });
+                trackTool('wise', 'error', { event_label: String(message).slice(0, 80), file_kind: fileKind || 'n/a' });
             }
 
             function resetUI() {
@@ -6929,33 +7268,50 @@ VISUALIZE customers TYPE line</textarea>
                 startConversion();
             }
 
+            // Wise has two CSV downloads: the balance statement and the transaction
+            // history. History rows are rewritten into statement shape
+            // (shared/conv-wise-history.js) so one pipeline handles both.
             function parseCSV(file) {
-                Papa.parse(file, {
-                    header: true, skipEmptyLines: true, encoding: "UTF-8",
-                    complete: async function(results) {
-                        if (results.errors.length > 0 && results.data.length === 0) {
-                            showError("Fehler beim Lesen der CSV-Datei: " + results.errors[0].message);
-                            return;
-                        }
-                        var fields = (results.meta && results.meta.fields)
-                            ? results.meta.fields.map(normalizeKey) : [];
-                        function hasField() {
-                            for (var i = 0; i < arguments.length; i++) {
-                                if (fields.indexOf(normalizeKey(arguments[i])) !== -1) return true;
+                var reader = new FileReader();
+                reader.onerror = function() { showError("Parsing Fehler: File could not be read", 'unreadable'); };
+                reader.onload = function(e) {
+                    var kind = B2LCore.fileKind(e.target.result, file.name);
+                    var hint = B2LCore.fileKindHint(kind);
+                    if (hint) { showError(hint, kind); return; }
+                    Papa.parse(B2LCore.decodeBytes(e.target.result), {
+                        header: true, skipEmptyLines: true,
+                        complete: function(results) {
+                            if (results.errors.length > 0 && results.data.length === 0) {
+                                showError("Fehler beim Lesen der CSV-Datei: " + results.errors[0].message, 'csv_unparsable');
+                                return;
                             }
-                            return false;
-                        }
-                        var looksWise = hasField('TransferWise ID', 'Wise ID') ||
-                            (hasField('Amount') && hasField('Running Balance') && hasField('Transaction Type'));
-                        if (!looksWise) {
-                            showError("Diese Datei scheint kein Wise Statement-CSV zu sein.");
-                            return;
-                        }
-                        rawCSVData = results.data;
-                        showDateSelection(rawCSVData);
-                    },
-                    error: function(err) { showError("Parsing Fehler: " + err.message); }
-                });
+                            var fields = (results.meta && results.meta.fields) || [];
+                            if (B2LWiseHistory.isStatement(fields)) {
+                                wiseSource = 'statement';
+                                wiseSkipNote = '';
+                                rawCSVData = results.data;
+                            } else if (B2LWiseHistory.isHistory(fields)) {
+                                var converted = B2LWiseHistory.toStatementRows(results.data, fields);
+                                wiseSource = 'history';
+                                var notes = [];
+                                if (converted.skipped.notCompleted) notes.push(converted.skipped.notCompleted + ' nicht abgeschlossene/stornierte Transaktion(en) übersprungen');
+                                if (converted.skipped.internal) notes.push(converted.skipped.internal + ' interne Umbuchung(en) ohne Währungswechsel übersprungen');
+                                wiseSkipNote = notes.join('; ');
+                                rawCSVData = converted.rows;
+                                if (rawCSVData.length === 0) {
+                                    showError("Die Wise-Transaktionsübersicht enthält keine abgeschlossenen Transaktionen.", 'wise_history_empty');
+                                    return;
+                                }
+                            } else {
+                                showError("Diese Datei scheint kein Wise-Export zu sein. Unterstützt werden der Kontoauszug (Statement CSV) und die Transaktionsübersicht (CSV).", 'csv_other_' + fields.length + 'cols');
+                                return;
+                            }
+                            showDateSelection(rawCSVData);
+                        },
+                        error: function(err) { showError("Parsing Fehler: " + err.message, 'csv_unparsable'); }
+                    });
+                };
+                reader.readAsArrayBuffer(file);
             }
 
             async function startConversion() {
@@ -7087,13 +7443,14 @@ VISUALIZE customers TYPE line</textarea>
                 if (fxUnconverted > 0) {
                     successMsg += ' Achtung: ' + fxUnconverted + ' Fremdwährungszeile(n) ohne EZB-Kurs - bitte manuell prüfen.';
                 }
+                if (wiseSkipNote) successMsg += ' Hinweis: ' + wiseSkipNote + '.';
                 setTimeout(function() {
                     el('download-area').classList.remove('hidden');
                     el('loading-indicator').classList.add('hidden');
                     showStatus(successMsg, "success");
                     renderConversionDetails(conversionLogs);
                 }, 600);
-                trackTool('wise', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length });
+                trackTool('wise', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length, source: wiseSource });
             }
 
             // Init drag/drop
@@ -7112,6 +7469,363 @@ VISUALIZE customers TYPE line</textarea>
             });
 
             return { toggleDetails: toggleDetails, toggleDateSelection: toggleDateSelection, startConversion: startConversion };
+        })();
+
+        // ═══════════════════════════════════════════════
+        // SHARED UI FOR THE ETSY + UNIVERSAL CSV CONVERTERS
+        // Conversion logic lives in shared/conv-*.js (tested in /tests);
+        // the blocks below only connect it to the page.
+        // ═══════════════════════════════════════════════
+        function b2lToolUI(prefix, tool, accent) {
+            function el(id) { return document.getElementById(prefix + '-' + id); }
+            var progressInterval;
+
+            function escapeHtml(value) {
+                return String(value == null ? '' : value)
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+
+            function showSuccess(message) {
+                el('status').classList.add('hidden');
+                var container = el('conversion-details-container');
+                container.classList.remove('hidden');
+                container.className = "mt-8 text-left max-w-4xl mx-auto bg-green-50 rounded-xl shadow-sm border border-green-200 overflow-hidden transition-all";
+                el('details-title').textContent = '✅ ' + message;
+                el('details-title').className = "text-lg font-bold text-green-800 flex items-center";
+                el('details-subtitle').textContent = "Hier klicken für Buchungsvorschau";
+                el('details-subtitle').className = "text-sm text-green-600 mt-1";
+            }
+
+            function showError(message, fileKind) {
+                var statusEl = el('status');
+                statusEl.textContent = "⚠️ " + message;
+                statusEl.className = 'mt-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-[#C40029] border-l-4 border-[#C40029]';
+                statusEl.classList.remove('hidden');
+                el('loading-indicator').classList.add('hidden');
+                el('download-area').classList.add('hidden');
+                el('conversion-details-container').classList.add('hidden');
+                stopProgress();
+                trackTool(tool, 'error', { event_label: String(message).slice(0, 80), file_kind: fileKind || 'n/a' });
+            }
+
+            function resetUI() {
+                el('status').classList.add('hidden');
+                el('download-area').classList.add('hidden');
+                el('loading-indicator').classList.add('hidden');
+                stopProgress();
+                el('conversion-details-container').classList.add('hidden');
+                el('conversion-details-content').classList.add('hidden');
+                el('details-icon').style.transform = 'rotate(0deg)';
+                el('conversion-table-body').innerHTML = '';
+            }
+
+            function toggle(contentId, iconId) {
+                var content = el(contentId);
+                var open = content.classList.contains('hidden');
+                content.classList.toggle('hidden', !open);
+                el(iconId).style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+
+            function renderRows(rows, withExtra) {
+                var tbody = el('conversion-table-body');
+                var cols = withExtra ? 5 : 4;
+                var html = rows.slice(0, 50).map(function(row) {
+                    var betrag = row['Betrag'] || '';
+                    var cls = betrag.charAt(0) === '-' ? 'text-red-600 font-medium' : 'text-green-600 font-medium';
+                    return '<tr class="bg-white hover:bg-gray-50 transition-colors">' +
+                        '<td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">' + escapeHtml(row['Buchungsdatum']) + '</td>' +
+                        '<td class="px-4 py-3 text-gray-600 max-w-xs truncate">' + escapeHtml(row['Auftraggeber/Empfänger']) + '</td>' +
+                        '<td class="px-4 py-3 text-gray-600 max-w-sm truncate">' + escapeHtml(row['Verwendungszweck']) + '</td>' +
+                        '<td class="px-4 py-3 text-right whitespace-nowrap ' + cls + '">' + escapeHtml(betrag) + '</td>' +
+                        (withExtra ? '<td class="px-4 py-3 text-gray-500 whitespace-nowrap">' + escapeHtml(row['Zusatzinfo']) + '</td>' : '') +
+                        '</tr>';
+                }).join('');
+                if (rows.length > 50) {
+                    html += '<tr><td colspan="' + cols + '" class="px-4 py-3 text-center text-gray-500 italic">... und ' + (rows.length - 50) + ' weitere Buchungen</td></tr>';
+                }
+                tbody.innerHTML = html;
+            }
+
+            function startProgress() {
+                var width = 0;
+                el('progress-bar').style.width = '0%';
+                el('progress-text').textContent = '0%';
+                el('loading-indicator').classList.remove('hidden');
+                clearInterval(progressInterval);
+                progressInterval = setInterval(function() {
+                    if (width >= 90) { clearInterval(progressInterval); return; }
+                    width = Math.min(90, width + Math.random() * 20);
+                    el('progress-bar').style.width = width + '%';
+                    el('progress-text').textContent = Math.round(width) + '%';
+                }, 100);
+            }
+            function stopProgress() { clearInterval(progressInterval); }
+
+            // Offers the finished file and shows the success state.
+            function finish(csvText, fileName, rows, message, withExtra) {
+                var blob = new Blob([B2LCore.toLatin1Bytes(csvText)], { type: 'text/csv;charset=iso-8859-1;' });
+                var link = el('downloadLink');
+                if (link.href && link.href.indexOf('blob:') === 0) URL.revokeObjectURL(link.href);
+                link.href = URL.createObjectURL(blob);
+                link.download = fileName;
+                stopProgress();
+                el('progress-bar').style.width = '100%';
+                el('progress-text').textContent = '100%';
+                setTimeout(function() {
+                    el('loading-indicator').classList.add('hidden');
+                    el('download-area').classList.remove('hidden');
+                    showSuccess(message);
+                    renderRows(rows, withExtra);
+                }, 300);
+            }
+
+            function readFile(file, onText) {
+                var reader = new FileReader();
+                reader.onerror = function() { showError("Die Datei konnte nicht gelesen werden.", 'unreadable'); };
+                reader.onload = function(e) {
+                    var kind = B2LCore.fileKind(e.target.result, file.name);
+                    var hint = B2LCore.fileKindHint(kind);
+                    if (hint) { showError(hint, kind); return; }
+                    onText(B2LCore.decodeBytes(e.target.result));
+                };
+                reader.readAsArrayBuffer(file);
+            }
+
+            function bindDropZone(onFile) {
+                var dropZone = el('drop-zone');
+                var fileInput = el('fileInput');
+                var hoverClasses = ['border-[' + accent + ']', 'bg-blue-50/30'];
+                dropZone.addEventListener('click', function() { fileInput.click(); });
+                dropZone.addEventListener('dragover', function(e) { e.preventDefault(); dropZone.classList.add.apply(dropZone.classList, hoverClasses); });
+                dropZone.addEventListener('dragleave', function() { dropZone.classList.remove.apply(dropZone.classList, hoverClasses); });
+                dropZone.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    dropZone.classList.remove.apply(dropZone.classList, hoverClasses);
+                    if (e.dataTransfer.files.length) { resetUI(); onFile(e.dataTransfer.files[0]); }
+                });
+                fileInput.addEventListener('change', function(e) {
+                    if (e.target.files.length) { resetUI(); onFile(e.target.files[0]); }
+                    fileInput.value = ''; // same file can be chosen again
+                });
+            }
+
+            return {
+                el: el, escapeHtml: escapeHtml, showError: showError, resetUI: resetUI, toggle: toggle,
+                startProgress: startProgress, finish: finish, readFile: readFile, bindDropZone: bindDropZone
+            };
+        }
+
+        // ═══════════════════════════════════════════════
+        // ETSY CONVERTER (namespaced)
+        // ═══════════════════════════════════════════════
+        window.ETSY = (function() {
+            var ui = b2lToolUI('etsy', 'etsy', '#F1641E');
+            var el = ui.el;
+            var sourceText = '';
+
+            function run(useRange) {
+                var options = { groupFees: el('groupFees').checked };
+                if (useRange) {
+                    options.startDate = el('startDate').value || undefined;
+                    options.endDate = el('endDate').value || undefined;
+                }
+                var result = B2LEtsy.convert(sourceText, options);
+                if (!result.ok) { ui.showError(result.error, 'csv'); return null; }
+                return result;
+            }
+
+            function convertAndShow(result) {
+                ui.startProgress();
+                var s = result.stats;
+                var message = result.rows.length + ' Zeilen erfolgreich generiert (' + s.sales + ' Verkäufe, ' +
+                    (s.fees + s.taxes + s.marketing) + ' Gebührenposten, ' + s.refunds + ' Erstattungen, ' + s.payouts + ' Auszahlungen).';
+                var notes = [];
+                if (result.foreign > 0) notes.push(result.foreign + ' Zeile(n) in Fremdwährung nicht umgerechnet');
+                if (result.skippedDates > 0) notes.push(result.skippedDates + ' Zeile(n) ohne lesbares Datum übersprungen');
+                if (notes.length) message += ' Hinweis: ' + notes.join('; ') + '.';
+                ui.finish(B2LEtsy.toCsv(result.rows), B2LEtsy.fileName(result.rows), result.rows, message, true);
+                trackTool('etsy', 'conversion', { event_label: 'conversion_success', rows_generated: result.rows.length, grouped: el('groupFees').checked ? 1 : 0 });
+            }
+
+            function onFile(file) {
+                ui.readFile(file, function(text) {
+                    sourceText = text;
+                    var result = run(false);
+                    if (!result) return;
+                    ['startDate', 'endDate'].forEach(function(id) {
+                        el(id).min = result.minDate;
+                        el(id).max = result.maxDate;
+                    });
+                    el('startDate').value = result.minDate;
+                    el('endDate').value = result.maxDate;
+                    el('date-selection-container').classList.remove('hidden');
+                    convertAndShow(result);
+                });
+            }
+
+            function startConversion() {
+                if (!sourceText) return;
+                ui.resetUI();
+                var result = run(true);
+                if (result) convertAndShow(result);
+            }
+
+            ui.bindDropZone(function(file) {
+                el('date-selection-container').classList.add('hidden');
+                onFile(file);
+            });
+
+            return {
+                startConversion: startConversion,
+                toggleDetails: function() { ui.toggle('conversion-details-content', 'details-icon'); },
+                toggleDateSelection: function() { ui.toggle('date-selection-content', 'date-selection-icon'); }
+            };
+        })();
+
+        // ═══════════════════════════════════════════════
+        // UNIVERSAL CSV CONVERTER (namespaced)
+        // ═══════════════════════════════════════════════
+        window.CSVTOOL = (function() {
+            var ui = b2lToolUI('csv', 'csv', '#003087');
+            var el = ui.el;
+            var analysis = null;
+            var ROLES = ['date', 'amount', 'debit', 'credit', 'name', 'nameOut', 'purpose', 'purpose2'];
+
+            function readMapping() {
+                function val(role) { return el('map-' + role).value || null; }
+                return {
+                    date: val('date'), amount: val('amount'), debit: val('debit'), credit: val('credit'),
+                    name: val('name'), nameOut: val('nameOut'),
+                    purpose: [val('purpose'), val('purpose2')].filter(Boolean),
+                    invert: el('map-invert').checked
+                };
+            }
+
+            function fillSelects(guess) {
+                var chosen = {
+                    date: guess.date, amount: guess.amount, debit: guess.debit, credit: guess.credit,
+                    name: guess.name, nameOut: guess.nameOut, purpose: guess.purpose[0] || null, purpose2: guess.purpose[1] || null
+                };
+                ROLES.forEach(function(role) {
+                    var select = el('map-' + role);
+                    select.innerHTML = '';
+                    var none = document.createElement('option');
+                    none.value = ''; none.textContent = '– nicht verwendet –';
+                    select.appendChild(none);
+                    analysis.fields.forEach(function(field) {
+                        var option = document.createElement('option');
+                        option.value = field; option.textContent = field;
+                        if (chosen[role] === field) option.selected = true;
+                        select.appendChild(option);
+                    });
+                });
+                el('map-invert').checked = false;
+            }
+
+            function renderSource() {
+                var map = readMapping();
+                var mapped = [map.date, map.amount, map.debit, map.credit, map.name, map.nameOut].concat(map.purpose);
+                el('source-head').innerHTML = analysis.fields.map(function(field) {
+                    return '<th' + (mapped.indexOf(field) !== -1 ? ' class="is-mapped"' : '') + '>' + ui.escapeHtml(field) + '</th>';
+                }).join('');
+                el('source-body').innerHTML = analysis.preview.map(function(row) {
+                    return '<tr>' + analysis.fields.map(function(field) {
+                        return '<td>' + ui.escapeHtml(row[field]) + '</td>';
+                    }).join('') + '</tr>';
+                }).join('');
+            }
+
+            function convert(auto) {
+                var map = readMapping();
+                var result = B2LGeneric.convert(analysis, map);
+                if (!result.ok) { ui.showError(result.error, auto ? 'csv_auto_failed' : 'csv_manual_failed'); return; }
+                ui.startProgress();
+                var message = result.rows.length + ' Buchungen erfolgreich konvertiert.';
+                var skippedTotal = result.skipped.date + result.skipped.amount;
+                if (skippedTotal > 0) message += ' (' + skippedTotal + ' Zeilen ohne Datum/Betrag übersprungen)';
+                ui.finish(B2LGeneric.toCsv(result.rows), B2LGeneric.fileName(result.rows), result.rows, message, false);
+                trackTool('csv', 'conversion', {
+                    event_label: 'conversion_success', rows_generated: result.rows.length,
+                    mapping: auto ? 'auto' : 'manual', columns: analysis.fields.length,
+                    amount_mode: map.amount ? 'single' : 'debit_credit'
+                });
+            }
+
+            function onFile(file) {
+                el('mapping-container').classList.add('hidden');
+                ui.readFile(file, function(text) {
+                    analysis = B2LGeneric.analyze(text);
+                    if (!analysis.ok) { ui.showError(analysis.error, 'csv_no_table'); analysis = null; return; }
+                    fillSelects(analysis.guess);
+                    renderSource();
+                    var delimiterName = { ';': 'Semikolon', ',': 'Komma', '\t': 'Tabulator', '|': 'Pipe' }[analysis.delimiter];
+                    el('mapping-summary').textContent = analysis.rows.length + ' Zeilen, ' + analysis.fields.length +
+                        ' Spalten, Trennzeichen ' + delimiterName +
+                        (analysis.skippedLines > 0 ? ', ' + analysis.skippedLines + ' Kopfzeile(n) der Bank übersprungen' : '') +
+                        (analysis.hasHeader ? '' : ', keine Spaltenüberschriften gefunden') +
+                        '. Markierte Spalten werden übernommen.';
+                    el('mapping-container').classList.remove('hidden');
+                    var map = readMapping();
+                    if (map.date && (map.amount || map.debit || map.credit)) {
+                        convert(true);
+                    } else {
+                        ui.showError("Datum oder Betrag konnten nicht automatisch erkannt werden. Bitte die Spalten unten zuordnen und auf „Konvertieren“ klicken.", 'csv_needs_mapping');
+                    }
+                });
+            }
+
+            ui.bindDropZone(onFile);
+
+            return {
+                startConversion: function() { if (analysis) { ui.resetUI(); convert(false); } },
+                mappingChanged: function() { if (analysis) renderSource(); },
+                toggleDetails: function() { ui.toggle('conversion-details-content', 'details-icon'); }
+            };
+        })();
+
+        // ═══════════════════════════════════════════════
+        // EBAY AUTOMATIK: interest list shown after a successful eBay conversion
+        // ═══════════════════════════════════════════════
+        window.EBAYAUTO = (function() {
+            var shown = false;
+            function show() {
+                var box = document.getElementById('ebay-automatik');
+                if (!box) return;
+                box.classList.remove('hidden');
+                if (!shown) { shown = true; trackTool('ebay-automatik', 'view'); }
+            }
+            function hide() {
+                var box = document.getElementById('ebay-automatik');
+                if (box) box.classList.add('hidden');
+            }
+            function submit(event) {
+                event.preventDefault();
+                var form = event.target;
+                var note = document.getElementById('ebay-automatik-note');
+                var email = form.elements.email.value.trim();
+                if (!email) return;
+                var button = form.querySelector('button');
+                button.disabled = true;
+                trackTool('ebay-automatik', 'signup');
+                fetch('https://formsubmit.co/ajax/f4fb92703617e8f65e0062748953b549', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        _subject: 'Bank2Lexware: eBay Automatik vormerken',
+                        email: email,
+                        Hinweis: 'Interesse an der automatischen eBay-Lexware-Anbindung'
+                    })
+                }).then(function(response) {
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    form.classList.add('hidden');
+                    note.textContent = 'Vielen Dank – Sie erhalten eine E-Mail, sobald die Automatik startet.';
+                }).catch(function() {
+                    button.disabled = false;
+                    note.textContent = 'Das hat leider nicht geklappt. Bitte später erneut versuchen.';
+                    trackTool('ebay-automatik', 'error', { event_label: 'signup_failed' });
+                });
+            }
+            return { show: show, hide: hide, submit: submit };
         })();
     </script>
     <script src="shared/live-chat.js" defer></script>

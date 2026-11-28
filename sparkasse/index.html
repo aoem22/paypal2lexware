@@ -186,6 +186,7 @@
             progressMs: 100
         };
     </script>
+    <script>window.B2L_CONVERTER = 'sparkasse';</script>
     <script src="../shared/common.js"></script>
 
     <link rel="preconnect" href="https://stats.adlerlicht.de" crossorigin>
@@ -843,6 +844,9 @@
             var lastDate = lp[2] + '-' + lp[1] + '-' + lp[0];
             var filenameDatePart = firstDate === lastDate ? firstDate : firstDate + '_bis_' + lastDate;
             downloadLink.download = 'Sparkasse_' + filenameDatePart + '_lexware_import.csv';
+            if (typeof b2lTrackTool === 'function') {
+                b2lTrackTool('sparkasse', 'conversion', { event_label: 'conversion_success', rows_generated: outputRows.length, page: 'landing' });
+            }
 
             completeProgress();
             var statusMsg = outputRows.length + ' Buchungen erfolgreich konvertiert.';
